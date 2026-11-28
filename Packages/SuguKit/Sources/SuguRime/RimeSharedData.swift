@@ -44,7 +44,8 @@ public enum RimeSharedData {
     }
 
     /// OpenCC has no Simplified → Japanese kanji configuration; this chains
-    /// its Simplified → Traditional tables with its Japanese variant table.
+    /// its Simplified → Traditional tables with the table its t2jp uses
+    /// (JPVariants until OpenCC 1.4).
     static let japaneseFormsConfig = "s2jp.json"
     static let japaneseForms = """
     {
@@ -52,7 +53,7 @@ public enum RimeSharedData {
       "segmentation": {"type": "mmseg", "dict": {"type": "ocd2", "file": "STPhrases.ocd2"}},
       "conversion_chain": [
         {"dict": {"type": "group", "dicts": [{"type": "ocd2", "file": "STPhrases.ocd2"}, {"type": "ocd2", "file": "STCharacters.ocd2"}]}},
-        {"dict": {"type": "ocd2", "file": "JPVariants.ocd2"}}
+        {"dict": {"type": "ocd2", "file": "JPShinjitaiCharactersRev.ocd2"}}
       ]
     }
 

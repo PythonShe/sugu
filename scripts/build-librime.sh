@@ -158,7 +158,9 @@ cat > "$OUT/Info.plist" <<'EOF'
 </plist>
 EOF
 
-# OpenCC conversion tables used by the Simplified/Traditional filters.
+# OpenCC conversion tables used by the Simplified/Traditional filters. Emptied
+# first: a table an older OpenCC left would hide one this one no longer makes.
+rm -rf "$ROOT/.vendor/opencc"
 mkdir -p "$ROOT/.vendor/opencc"
 cp "$PREFIX"/share/opencc/*.json "$PREFIX"/share/opencc/*.ocd2 "$ROOT/.vendor/opencc/"
 
