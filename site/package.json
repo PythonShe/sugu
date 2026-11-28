@@ -2,7 +2,7 @@
   "name": "sugu-site",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=24"
   },
@@ -13,13 +13,13 @@
     "check": "astro check"
   },
   "dependencies": {
-    "astro": "7.3.5"
+    "astro": "7.4.13"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10",
-    "@cloudflare/workers-types": "5.20261005.1",
-    "@types/node": "24.19.1",
+    "@astrojs/check": "0.9.12",
+    "@cloudflare/workers-types": "5.20261127.1",
+    "@types/node": "24.19.4",
     "typescript": "6.0.3",
-    "wrangler": "4.147.0"
+    "wrangler": "4.169.0"
   }
 }

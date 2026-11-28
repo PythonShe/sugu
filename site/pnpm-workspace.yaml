@@ -6,3 +6,11 @@ allowBuilds:
   workerd: true
 
 engineStrict: true
+
+overrides:
+  # @napi-rs/wasm-runtime accepts emnapi 2.0 betas as a peer, and the
+  # language server behind `astro check` then gets runtime 2.0.0-beta.2 with
+  # core 1.11.3, which fails at load (this.bridge.setLastError is not a
+  # function). Hold both to 1.x until the 2.0 line is released.
+  '@emnapi/core': ^1.11.3
+  '@emnapi/runtime': ^1.11.3
