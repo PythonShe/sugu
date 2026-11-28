@@ -9,12 +9,12 @@ struct ZhuyinTests {
         return ((try? String(contentsOf: url, encoding: .utf8)) ?? "").split(separator: "\n").map(String.init)
     }()
 
-    /// Every syllable but the nasal interjections (m, n, ng) has one
+    /// Every syllable but the nasal interjections (hm, m, n, ng) has one
     /// spelling, which reads back as the same pinyin.
     @Test func everySyllableHasOneZhuyinSpelling() throws {
         try #require(!syllabary.isEmpty)
         let spelled = Zhuyin.syllables(of: syllabary)
-        #expect(Set(syllabary.filter { spelled[$0] == nil }) == ["m", "n", "ng"])
+        #expect(Set(syllabary.filter { spelled[$0] == nil }) == ["hm", "m", "n", "ng"])
         for (pinyin, syllable) in spelled {
             #expect(Zhuyin.Syllable(syllable.symbols)?.pinyin == pinyin)
         }

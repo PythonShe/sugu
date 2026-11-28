@@ -1,5 +1,5 @@
 default	w	我 为 握 万 问 外 未 位 无 往
-default	wx	我想 微信 文学 文献 威胁 危险 ⚡ 无限 无需 卫星
+default	wx	我想 微信 文学 文献 威胁 危险 ⚡ 无限 无须 卫星
 default	wxq	微信群 我想起 玩下去 我想去 我想请 我心情 外星球 我下去 我先前 伪需求
 default	s	是 上 👆 说 所 随 数 书 📚 三
 default	sj	时间 数据 设计 世界 🌍 手机 📱 实际 事件 书籍
@@ -9,7 +9,7 @@ default	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
 default	wox	我想 我先 我写 我县 我校 我选 我学 卧雪 我心 我乡
 default	woxq	我想起 我想去 我想请 我心情 我下去 我先前 我相亲 我想求 我先去 我嫌弃
 default	w	我 为 握 万 问 外 未 位 无 往
-default	wx	我想 微信 文学 文献 威胁 危险 ⚡ 无限 无需 卫星
+default	wx	我想 微信 文学 文献 威胁 危险 ⚡ 无限 无须 卫星
 default	wxi	维系 惋惜 无锡 吻戏 往西 温习 婉兮 往昔 皖系 吴曦
 default	wxia	往下 🔽 武侠 无暇 问下 文夏 玩下 晚霞 弯下 微瑕
 default	wxian	文献 危险 ⚡ 无限 我先 我县 无线 🛜 外线 网线
@@ -74,7 +74,7 @@ default	chan	产 馋 缠 禅 阐 颤 铲 蝉 潺 掺
 default	chang	常 长 场 尝 唱 厂 肠 畅 倡 敞
 default	changa	常啊 常 长 场 尝 唱 厂 肠 畅 倡
 default	changan	长按 长安 常 长 场 尝 唱 厂 肠 畅
-default	changanj	长安街 长安居 长安君 长按 长安 查纳甘 长安呢 长安女 长安宁 常爱
+default	changanj	长安街 长安居 长安君 铲干净 长按 长安 查纳甘 长安呢 长安女 长安宁
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xia	下 👇 夏 虾 🦐 瞎 辖 侠 吓 厦
@@ -91,7 +91,7 @@ default	fa	发 法 乏 罚 伐 阀 筏 發 珐 砝
 default	fan	反 返 饭 范 翻 犯 泛 烦 凡 繁
 default	fang	放 方 房 防 访 仿 肪 芳 纺 坊
 default	fanga	放啊 放 方 房 防 访 仿 肪 芳 纺
-default	fangan	方案 反感 放 方 房 防 访 仿 肪 芳
+default	fangan	方案 反感 返干 放 方 房 防 访 仿 肪
 default	j	就 将 及 叫 九 玖 即 加 ➕ 家
 default	ji	及 即 既 计 急 积 几 暨 季 集
 default	jia	加 ➕ 家 价 架 假 佳 驾 甲 夹
@@ -111,7 +111,7 @@ default	xiane	限额 险恶 咸鹅 先 现 线 🧵 显 西安 险
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zg	这个 中国 ¥ 整个 足够 最高 做过 做个 找个 主管
 default	zgr	中国人 这个人 整个人 张国荣 在个人 中国日 找个人 照顾人 整过容 撰稿人
-default	zgrm	中国人民 扎根人民 争冠热门 植根人民 祖国人民 最高人民 中国人 这个人 整个人 张国荣
+default	zgrm	中国人民 扎根人民 争冠热门 植根人民 祖国人民 最高人民 中国人民大学 中国人 这个人 整个人
 default	b	把 吧 被 爸 比 八 不 并 本 办
 default	bj	比较 毕竟 不仅 北京 笔记 📔 背景 编辑 编剧 布局
 default	bjd	比较多 比较大 比较低 北京的 背景的 不觉得 不见得 不记得 悲剧的 不间断
@@ -135,9 +135,9 @@ default	ga	尬 咖 噶 嘎 伽 旮 尕 钆 尜 轧
 default	gan	干 感 敢 赶 甘 肝 杆 橄 赣 竿
 default	gang	刚 港 钢 岗 纲 冈 杠 缸 肛 罡
 default	ganga	尴尬 🫢 刚 港 钢 岗 纲 冈 杠 缸
-default	gangan	港安 敢干 干干 赶赶 尴尬 🫢 刚 港 钢 岗
+default	gangan	港安 敢干 干干 赶赶 杆感 尴尬 🫢 刚 港 钢
 default	gangang	尴尬嗯 尴尬 🫢 刚 港 钢 岗 纲 冈 杠
-default	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+default	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 default	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
 default	ana	阿娜 按 安 案 暗 俺 岸 氨 黯 胺
 default	anan	暗暗 阿楠 阿南 阿难 阿娜 按 安 案 暗 俺
@@ -167,16 +167,16 @@ default	zho	中欧 种藕 中 这 之后 最后 只 找 知乎 展
 default	zhon	中 种 重 众 终 钟 仲 忠 衷 肿
 default	zhong	中 种 重 众 终 钟 仲 忠 衷 肿
 default	zhongh	中华 中行 终会 钟会 中汇 重活 中和 中火 中环 种花
-default	zhonghu	中户 中湖 中 种 重 众 终 钟 仲 忠
-default	zhonghua	中华 种花 重话 中化 钟华 中户 中湖 中 种 重
+default	zhonghu	中户 中湖 重呼 中 种 重 众 终 钟 仲
+default	zhonghua	中华 种花 重话 中化 钟华 中户 中湖 重呼 中 种
 default	zhonghuar	中国华融 种花人 中华 种花 中国话 中国画 藏红花 中国化 重话 中国花
-default	zhonghuare	中华热 中华 种花 重话 中化 钟华 中户 中湖 中 种
-default	zhonghuaren	种花人 中华 种花 重话 中化 钟华 中户 中湖 中 种
-default	zhonghuarenm	中华人呒 种花人 中华 种花 重话 中化 钟华 中户 中湖 中
-default	zhonghuarenmi	中华人米 种花人 中华 种花 重话 中化 钟华 中户 中湖 中
+default	zhonghuare	中华热 中华 种花 重话 中化 钟华 中户 中湖 重呼 中
+default	zhonghuaren	种花人 中华 种花 重话 中化 钟华 中户 中湖 重呼 中
+default	zhonghuarenm	中华人呒 种花人 中华 种花 重话 中化 钟华 中户 中湖 重呼
+default	zhonghuarenmi	中华人米 种花人 中华 种花 重话 中化 钟华 中户 中湖 重呼
 default	zhonghuarenmin	中华人民 中华人民共和国 种花人 中华 种花 重话 中化 钟华 中户 中湖
-default	zhonghuarenming	中华任命 种花人 中华 种花 重话 中化 钟华 中户 中湖 中
-default	zhonghuarenmingo	中华任命哦 种花人 中华 种花 重话 中化 钟华 中户 中湖 中
+default	zhonghuarenming	中华任命 种花人 中华 种花 重话 中化 钟华 中户 中湖 重呼
+default	zhonghuarenmingo	中华任命哦 种花人 中华 种花 重话 中化 钟华 中户 中湖 重呼
 default	zhonghuarenmingon	中华人民工 中华人民共和国 中华人民 种花人 中华 种花 重话 中化 钟华 中户
 default	zhonghuarenmingong	中华人民工 中华人民共和国 中华人民 种花人 中华 种花 重话 中化 钟华 中户
 default	zhonghuarenmingongh	中华人民工会 中华人民共和国 中华人民 种花人 中国华融 中华 种花 中国话 中国画 藏红花
@@ -231,10 +231,10 @@ default	gongyua	公寓啊 公寓 龚宇 工于 共育 共浴 工余 公域 公�
 default	gongyuan	公园 🏞️ 公元 贡院 共圆 工院 宫院 宫苑 宫园 宫怨
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
-default	sa	撒 洒 仨 飒 萨 卅 隡 潵 靸 糁
-default	san	三 叁 散 伞 ☂️ 馓 糁 傘 毵 繖
+default	sa	撒 洒 仨 飒 萨 卅 隡 潵 糁 靸
+default	san	三 叁 散 伞 ☂️ 馓 糁 毵 傘 繖
 default	sanb	三本 散步 三杯 三遍 三步 三部 三百 散布 散播 三包
-default	sanbu	散步 三步 三部 散布 三不 三 叁 散 伞 ☂️
+default	sanbu	散步 三步 三部 散布 三不 伞布 三 叁 散 伞
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
 default	zhe	这 者 着 折 浙 哲 遮 褶 這 蔗
@@ -251,8 +251,8 @@ default	b	把 吧 被 爸 比 八 不 并 本 办
 default	bi	比 必 毕 避 币 笔 🖊️ 逼 闭 鼻
 default	bij	比较 毕竟 笔记 📔 必将 笔尖 ✒️ 逼近 比价 鼻尖
 default	biji	笔记 📔 笔迹 逼急 碧姬 比及 闭集 避忌 碧鸡 比
-default	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲 鼻痂 臂架
-default	bijiao	比较 必叫 比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲
+default	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 壁架 闭架 鼻甲
+default	bijiao	比较 必叫 笔胶 逼叫 比价 笔记啊 必加 币价 比甲 笔架
 default		
 default	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
 default	fu	服 复 府 富 福 负 付 副 幅 符
@@ -294,12 +294,12 @@ default	xiang	想 相 向 像 项 香 响 象 享 乡
 default		
 default	m	呒 呣
 default	ma	吗 马 🐎 码 妈 麻 嘛 玛 骂 蚂
-default	mai	买 卖 麦 脉 迈 埋 霾 買 劢 唛
+default	mai	买 卖 麦 脉 迈 埋 霾 劢 買 唛
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yit	一天 一条 一套 一台 一同 意图 一体 一头 一坨 一听
-default	yita	以他 一塔 以 一 已 壹 乙 姨 意 宜
+default	yita	以他 一塔 易塌 以 一 已 壹 乙 姨 意
 default	yitai	一台 一胎 以太 姨太 仪态 亿台 一抬 意态 怡泰 以
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
@@ -307,8 +307,8 @@ default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xin	新 🆕 心 信 辛 欣 薪 芯 馨 昕
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	di	地 第 低 底 递 敌 弟 的 抵 帝
-default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+default	di	地 第 低 底 递 敌 弟 抵 帝 滴
+default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 default	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 default	diann	点嗯 点 电 店 典 殿 垫 淀 颠 奠
 default	dianna	迪安娜 狄安娜 蒂安娜 迪安纳 点哪 点 电 店 典 殿
@@ -317,18 +317,18 @@ default	t	他 她 它 天 图 挺 听 提 太 同
 default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
 default	dax	大学 大小 大型 🦣 大象 🐘 大虾 大笑 😄 打新
-default	daxu	大虚 打 大 达 答 搭 嗒 達 妲 瘩
-default	daxue	大学 大雪 大穴 大削 大虚 打 大 达 答 搭
+default	daxu	大虚 打虚 打 大 达 答 搭 嗒 達 妲
+default	daxue	大学 大雪 大穴 大削 大虚 打虚 打 大 达 答
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xu	需 续 许 序 须 虚 绪 徐 旭 恤
-default	xue	学 血 雪 穴 削 薛 靴 鳕 學 噱
+default	xue	学 血 雪 穴 削 薛 靴 學 鳕 噱
 default	xuex	学习 📚 学校 🏫 学学 血型 🅰️ 血腥 血性 血洗
 default	xuexi	学习 📚 血洗 学系 学戏 学 血 雪 穴 削
 default		
@@ -349,7 +349,7 @@ default	ji	及 即 既 计 急 积 几 暨 季 集
 default	jia	加 ➕ 家 价 架 假 佳 驾 甲 夹
 default		
 default	c	从 才 葱 吃 出 次 此 车 成 查
-default	ca	擦 嚓 礤 囃 攃 礸 遪 拆 䃰 𤄖
+default	ca	擦 嚓 礤 囃 攃 礸 遪 拆 䟃 䵽
 default	can	参 餐 残 惨 灿 蚕 惭 璨 參 粲
 default	cant	餐厅 惨痛 参透 参投 残体 参团 残土 参天 孱头 长安塔
 default	canti	残体 参 餐 残 惨 灿 蚕 惭 璨 參
@@ -360,22 +360,22 @@ default	d	的 得 🉐 地 对 但 等 都 到 多
 default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 default		
 default	c	从 才 葱 吃 出 次 此 车 成 查
-default	ca	擦 嚓 礤 囃 攃 礸 遪 拆 䃰 𤄖
+default	ca	擦 嚓 礤 囃 攃 礸 遪 拆 䟃 䵽
 default	cai	才 菜 财 采 材 彩 裁 猜 蔡 踩
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 default	haoc	好处 号称 好吃 😋 好车 好菜 豪车 好穿 好差 好扯
 default	haoch	好处 号称 好吃 😋 好车 豪车 好穿 好差 好扯 好撑
 default	haochi	好吃 😋 皓齿 好 号 豪 毫 耗 薅 浩
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
-default	hui	会 回 惠 汇 挥 灰 辉 恢 徽 悔
+default	hui	会 回 惠 汇 挥 灰 辉 悔 徽 恢
 default	huiy	会有 会议 会员 回应 回忆 会用 会以 会与 会越 会因
 default	huiyi	会议 回忆 会以 会意 悔意 回以 回译 灰衣 会 回
 default		
@@ -395,8 +395,8 @@ default	xiaw	下午 下文 下位 夏娃 虾丸 下围 峡湾 虾味 瞎玩 下�
 default	xiawu	下午 下无 霞鹜 下雾 下 👇 夏 虾 🦐 瞎
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
-default	sa	撒 洒 仨 飒 萨 卅 隡 潵 靸 糁
-default	san	三 叁 散 伞 ☂️ 馓 糁 傘 毵 繖
+default	sa	撒 洒 仨 飒 萨 卅 隡 潵 糁 靸
+default	san	三 叁 散 伞 ☂️ 馓 糁 毵 傘 繖
 default	sand	三大 三点 🕒 散点 三代 三到 三段 散打 三挡 散的
 default	sandi	三地 三滴 三弟 三低 三 叁 散 伞 ☂️ 馓
 default	sandia	三弟啊 三地 三滴 三弟 三低 三 叁 散 伞 ☂️
@@ -444,8 +444,8 @@ default	j	就 将 及 叫 九 玖 即 加 ➕ 家
 default	ji	及 即 既 计 急 积 几 暨 季 集
 default	jic	基础 几次 继承 机场 基层 集成 几场 极差 挤出 鸡翅
 default	jich	基础 继承 机场 集成 几场 极差 挤出 鸡翅 几处 机车
-default	jicha	极差 稽查 级差 基差 冀察 缉查 绩差 几茬 及 即
-default	jichan	急产 极差 稽查 级差 基差 冀察 缉查 绩差 几茬 及
+default	jicha	极差 稽查 级差 基差 冀察 缉查 绩差 几茬 机插 及
+default	jichan	急产 极差 稽查 级差 基差 冀察 缉查 绩差 几茬 机插
 default	jichang	机场 几场 鸡场 机厂 饥肠 极长 鸡肠 集场 姬昌 即场
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
@@ -455,7 +455,7 @@ default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xie	写 些 谢 协 鞋 械 蟹 🦀 携 泄
 default	xiex	谢谢 写下 些许 谐星 写写 写信 楔形 谢逊 斜线 卸下
 default	xiexi	歇息 写 些 谢 协 鞋 械 蟹 🦀 携
-default	xiexie	谢谢 写写 歇歇 写些 斜斜 泄泻 谢燮 歇息 写 些
+default	xiexie	谢谢 写写 歇歇 写些 斜斜 泄泻 谢燮 斜楔 歇息 写
 default		
 default	n	嗯 㕶 𠮾
 default	ni	你 泥 拟 腻 逆 尼 妮 匿 倪 昵
@@ -506,7 +506,7 @@ default	qin	亲 侵 琴 勤 秦 覃 寝 钦 沁 擒
 default	qing	请 情 清 轻 青 庆 倾 卿 擎 顷
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
@@ -578,11 +578,11 @@ default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	li	里 离 理 力 利 梨 🍐 李 立 历
-default	liu	六 陆 刘 留 流 柳 浏 瘤 溜 硫
+default	liu	六 刘 留 流 柳 浏 瘤 陆 溜 硫
 default	liul	流量 浏览 流泪 溜了 流浪 榴莲 留恋 流利 遛了 琉璃
 default	liuli	流利 琉璃 流离 六里 瑠璃 六礼 六厘 六粒 留力 留利
 default	z	在 再 载 灾 中 这 做 最 则 只
@@ -605,8 +605,8 @@ default	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
 default	kan	看 刊 堪 砍 槛 坎 侃 勘 龛 嵌
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	di	地 第 低 底 递 敌 弟 的 抵 帝
-default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+default	di	地 第 低 底 递 敌 弟 抵 帝 滴
+default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 default	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 default	diany	电影 🎥 电压 电源 🔋 店员 电音 典雅 电一 电仪
 default	dianyi	电一 电仪 电椅 典仪 奠仪 点 电 店 典 殿
@@ -634,11 +634,11 @@ default	ji	及 即 既 计 急 积 几 暨 季 集
 default	jie	姐 借 饥饿 接 结 🪢 解 节 界 届
 default	jieg	结果 结构 接梗 接过 接管 解构 借给 秸秆 接轨 解雇
 default	jiegu	解雇 借故 接骨 截骨 羯鼓 姐 借 饥饿 接 结
-default	jieguo	结果 接过 结过 借过 揭锅 解雇 借故 接骨 截骨 羯鼓
+default	jieguo	结果 接过 结过 借过 揭锅 接锅 解雇 借故 接骨 截骨
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	m	呒 呣
 default	ma	吗 马 🐎 码 妈 麻 嘛 玛 骂 蚂
@@ -650,7 +650,7 @@ default	go	干呕 古偶 乖哦 光耦 个 给 跟 更 过 改
 default	gon	工 共 公 供 功 攻 宫 巩 拱 贡
 default	gong	工 共 公 供 功 攻 宫 巩 拱 贡
 default	gongs	公司 公式 共识 工伤 公示 攻势 公升 公事 工时 工商
-default	gongsi	公司 公私 攻丝 工 共 公 供 功 攻 宫
+default	gongsi	公司 公私 攻丝 弓丝 工 共 公 供 功 攻
 default		
 default	j	就 将 及 叫 九 玖 即 加 ➕ 家
 default	ji	及 即 既 计 急 积 几 暨 季 集
@@ -658,7 +658,7 @@ default	jin	进 金 近 今 仅 紧 尽 津 禁 🈲
 default	jinn	进嗯 进 金 近 今 仅 紧 尽 津 禁
 default	jinni	金泥 金猊 进 金 近 今 仅 紧 尽 津
 default	jinnia	金泥啊 金泥 金猊 进 金 近 今 仅 紧 尽
-default	jinnian	今年 近年 金泥 金猊 进 金 近 今 仅 紧
+default	jinnian	今年 近年 紧捻 金泥 金猊 进 金 近 今 仅
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
@@ -666,10 +666,10 @@ default
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	ye	也 业 夜 野 叶 页 液 爷 耶 冶
 default	yej	也就 业绩 业界 也叫 也将 夜间 野鸡 夜景 🌉 也即
-default	yeji	业绩 野鸡 也即 叶集 夜机 也 业 夜 野 叶
+default	yeji	业绩 野鸡 也即 叶集 夜机 液击 也 业 夜 野
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	ze	则 择 责 泽 啧 仄 咋 赜 沢 則
+default	ze	则 择 责 泽 啧 仄 咋 赜 沢 侧
 default	zen	怎 谮 譖 㻸 撍 䫈 𪯘 则 择 责
 default	zeng	增 赠 曾 憎 甑 锃 缯 増 罾 贈
 default	zengz	增长 增值 增重 增至 增资 增殖 曾子 增涨 增置 增筑
@@ -691,7 +691,7 @@ default	zhu	祝 ㊗️ 住 朱 主 煮 注 助 著 筑
 default	zhuy	主要 注意 ☝️ 住院 主页 主意 💡 主演 主义 主语
 default	zhuyi	注意 ☝️ 主意 💡 主义 逐一 助益 属意 主翼 助医
 default		
-default	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+default	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 default	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
 default	anq	安全 🛟 案情 按其 按期 安琪 安庆 暗器 氨气 暗棋
 default	anqu	俺去 暗渠 暗区 按 安 案 暗 俺 岸 氨
@@ -722,7 +722,7 @@ default	zhunquexing	准确性 准确 准 準 谆 肫 窀 衠 凖 埻
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
@@ -785,7 +785,7 @@ default	ch	吃 出 车 成 查 差 纯 超 才会 吹
 default	chu	出 处 除 ➗ 初 础 触 储 楚 畜
 default	chuc	出场 出差 储存 处处 出处 出错 出彩 初次 出产 出厂
 default	chuch	出场 出差 处处 出处 出产 出厂 橱窗 出城 初春 初创
-default	chucha	出岔 初查 出 处 除 ➗ 初 础 触 储
+default	chucha	出岔 初查 储茶 出 处 除 ➗ 初 础 触
 default	chuchai	出差 出 处 除 ➗ 初 础 触 储 楚
 default		
 default	q	去 其 却 前 且 区 请 全 切 取
@@ -815,7 +815,7 @@ default	fang'a	放啊 放 方 房 防 访 仿 肪 芳 纺
 default	fang'an	方案 放 方 房 防 访 仿 肪 芳 纺
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hai	还 海 孩 害 嗨 🙋 亥 咳 骸 還
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
@@ -854,7 +854,7 @@ default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xia	下 👇 夏 虾 🦐 瞎 辖 侠 吓 厦
 default	xiay	下游 下雨 🌧️ 下一 下有 狭义 下呀 下移 侠义 下药
-default	xiayu	下雨 🌧️ 夏雨 下狱 夏禹 辖域 夏宇 虾鱼 下愚 下
+default	xiayu	下雨 🌧️ 夏雨 下狱 夏禹 辖域 夏宇 虾鱼 下愚 夏羽
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
@@ -869,8 +869,8 @@ default	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
 default	dai	带 代 待 贷 戴 袋 呆 歹 黛 大
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
-default	sa	撒 洒 仨 飒 萨 卅 隡 潵 靸 糁
-default	san	三 叁 散 伞 ☂️ 馓 糁 傘 毵 繖
+default	sa	撒 洒 仨 飒 萨 卅 隡 潵 糁 靸
+default	san	三 叁 散 伞 ☂️ 馓 糁 毵 傘 繖
 default	t	他 她 它 天 图 挺 听 提 太 同
 default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 default		
@@ -881,7 +881,7 @@ default
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xih	喜欢 😻 喜好 细化 稀罕 熄火 西湖 西环 嘻哈 西化
-default	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 浠湖 系
+default	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 洗壶 浠湖
 default	xihua	细化 西化 细滑 系花 西画 西华 洗化 习画 惜花 戏画
 default	xihuan	喜欢 😻 西环 西湖岸 西幻 洗换 细化 西化 细滑 系花
 default		
@@ -980,15 +980,15 @@ default	d	的 得 🉐 地 对 但 等 都 到 多
 default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	di	地 第 低 底 递 敌 弟 的 抵 帝
-default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+default	di	地 第 低 底 递 敌 弟 抵 帝 滴
+default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 default	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 default	dianh	电话 ☎️ 电荷 点火 点后 电弧 点会 电汇 点红 滇红
 default	dianhu	电弧 佃户 点 电 店 典 殿 垫 淀 颠
 default	dianhua	电话 ☎️ 点化 电化 碘化 点画 店花 垫话 点花 电弧
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 default	haom	好呒 好 号 豪 毫 耗 薅 浩 皓 蒿
 default	haoma	好吗 号码 好嘛 好麻 好马 好 号 豪 毫 耗
@@ -1011,8 +1011,8 @@ default	yo	哟 唷 喲 嚛 𪠸
 default	you	有 🈶 又 由 右 👉 呦 游 友 油
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	di	地 第 低 底 递 敌 弟 的 抵 帝
-default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+default	di	地 第 低 底 递 敌 弟 抵 帝 滴
+default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 default	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 default		
 default	g	个 给 跟 更 过 改 该 搞 高 刚
@@ -1067,7 +1067,7 @@ default	b	把 吧 被 爸 比 八 不 并 本 办
 default	ba	把 吧 爸 八 扒 捌 巴 拔 霸 罢
 default	bao	包 报 薄 保 宝 爆 暴 抱 堡 曝
 default	baoh	保护 🪬 包含 ∋ 饱和 爆火 爆红 饱含 包好 包涵
-default	baohu	保护 🪬 保户 宝湖 包 报 薄 保 宝 爆
+default	baohu	保护 🪬 保户 宝湖 爆护 报胡 包 报 薄 保
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
@@ -1076,7 +1076,7 @@ default	huan	换 还 欢 环 患 缓 湖岸 幻 唤 桓
 default	huanj	环境 缓解 环节 幻觉 幻境 换季 换机 缓缴 还击 还价
 default	huanji	换季 换机 还击 缓急 换 还 欢 环 患 缓
 default	huanjin	换进 换季 换机 还击 缓急 换 还 欢 环 患
-default	huanjing	环境 幻境 环京 幻镜 换景 幻景 换季 换机 还击 缓急
+default	huanjing	环境 幻境 环京 幻镜 换景 幻景 换镜 换季 换机 还击
 default	r	人 让 日 如 任 认 入 若 鈤 肉
 default	ru	如 入 乳 辱 儒 汝 茹 蠕 孺 濡
 default	rua	挼 入啊 如 入 乳 辱 儒 汝 茹 蠕
@@ -1160,7 +1160,7 @@ default	jianyi	建议 简易 检疫 坚毅 简意 减一 简一 健一 谏议 �
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yo	哟 唷 喲 嚛 𪠸
@@ -1177,7 +1177,7 @@ default	w	我 为 握 万 问 外 未 位 无 往
 default	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
@@ -1226,7 +1226,7 @@ default	jiaotong	交通 🚸 绞痛 脚痛 教统 焦桐 狡童 胶桶 叫 交
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
 default	fa	发 法 乏 罚 伐 阀 筏 發 珐 砝
@@ -1235,7 +1235,7 @@ default	fang	放 方 房 防 访 仿 肪 芳 纺 坊
 default	fangb	方便 🛗 防备 方波 方博 防爆 方伯 房补 方步 反光板
 default	fangbi	放笔 方笔 放 方 房 防 访 仿 肪 芳
 default	fangbia	放笔啊 放笔 方笔 放 方 房 防 访 仿 肪
-default	fangbian	方便 🛗 访遍 放笔 方笔 放 方 房 防 访
+default	fangbian	方便 🛗 方边 访遍 放边 放笔 方笔 放 方 房
 default	n	嗯 㕶 𠮾
 default	ni	你 泥 拟 腻 逆 尼 妮 匿 倪 昵
 default		
@@ -1277,14 +1277,14 @@ default	j	就 将 及 叫 九 玖 即 加 ➕ 家
 default	ji	及 即 既 计 急 积 几 暨 季 集
 default	jie	姐 借 饥饿 接 结 🪢 解 节 界 届
 default	jieh	结合 结婚 💒 接货 接回 结核 接话 界画 接环 解红
-default	jiehu	截胡 介乎 嗟乎 戒护 姐 借 饥饿 接 结 🪢
-default	jiehun	结婚 💒 截胡 介乎 嗟乎 戒护 姐 借 饥饿 接
+default	jiehu	截胡 介乎 嗟乎 戒护 结户 姐 借 饥饿 接 结
+default	jiehun	结婚 💒 截胡 介乎 嗟乎 戒护 结户 姐 借 饥饿
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yis	以上 医生 😷 意思 艺术 🎭 意识 仪式 一生 一首
 default	yish	以上 医生 😷 艺术 🎭 意识 仪式 一生 一首 一升
 default	yishe	已设 衣舍 一设 意舍 一社 艺设 一射 一舍 以 一
-default	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 怡神 已甚
+default	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 衣身 怡神
 default	yisheng	医生 😷 一生 一升 一声 益生 一胜 易生 一省 已生
 default		
 default	j	就 将 及 叫 九 玖 即 加 ➕ 家
@@ -1308,7 +1308,7 @@ default	xiux	休息 休闲 修行 修仙 休学 修习 羞羞 修心 修形 休�
 default	xiuxi	休息 修习 溴系 修 秀 休 袖 羞 绣 锈
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xu	需 续 许 序 须 虚 绪 徐 旭 恤
-default	xue	学 血 雪 穴 削 薛 靴 鳕 學 噱
+default	xue	学 血 雪 穴 削 薛 靴 學 鳕 噱
 default	xues	学生 🧑‍🎓 学术 学说 雪山 🏔️ 学士 学识 学硕 学神
 default	xuesh	学生 🧑‍🎓 学术 学说 雪山 🏔️ 学生会 学士 学识 学硕
 default	xueshe	学舌 学社 学舍 学 血 雪 穴 削 薛 靴
@@ -1320,7 +1320,7 @@ default	me	么 麼 嚒 嚜 麽 嚰 庅 濹 呒 呣
 default	men	门 🚪 们 闷 焖 扪 門 懑 钔 𫞩
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	t	他 她 它 天 图 挺 听 提 太 同
@@ -1336,7 +1336,7 @@ default
 default	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
 default	fu	服 复 府 富 福 负 付 副 幅 符
 default	fux	复习 复兴 浮现 腹泻 腐朽 复现 辅修 付息 伏羲 父系
-default	fuxi	复习 付息 伏羲 父系 附息 复吸 福喜 福兮 浮洗 服
+default	fuxi	复习 付息 伏羲 父系 附息 复吸 福喜 福兮 复洗 妇洗
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
 default	zhe	这 者 着 折 浙 哲 遮 褶 這 蔗
@@ -1355,8 +1355,8 @@ default	d	的 得 🉐 地 对 但 等 都 到 多
 default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	di	地 第 低 底 递 敌 弟 的 抵 帝
-default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+default	di	地 第 低 底 递 敌 弟 抵 帝 滴
+default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 default	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 default	dianc	电池 🔋 电厂 电车 🚃 点此 点菜 点餐 电场 点出
 default	dianch	电池 🔋 电厂 电车 🚃 电场 点出 典出 点处 点触
@@ -1364,7 +1364,7 @@ default	dianchi	电池 🔋 滇池 点 电 店 典 殿 垫 淀
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	n	嗯 㕶 𠮾
 default	na	那 哪 拿 纳 娜 呐 钠 内 南 捺
@@ -1388,7 +1388,7 @@ default	yinl	引力 引流 饮料 ☕ 音量 引领 引来 银联 阴历 一年�
 default	yinli	引力 阴历 引理 尹力 殷离 引例 银粒 铟粒 隐篱 因
 default	yinlia	引力啊 引力 阴历 引理 尹力 殷离 引例 银粒 铟粒 隐篱
 default	yinlian	银联 银链 阴廉 引力 阴历 引理 尹力 殷离 引例 银粒
-default	yinliang	音量 阴凉 银两 印量 银亮 引力 阴历 引理 尹力 殷离
+default	yinliang	音量 阴凉 银两 印量 银亮 音梁 引力 阴历 引理 尹力
 default		
 default	t	他 她 它 天 图 挺 听 提 太 同
 default	ti	提 体 题 替 梯 踢 蹄 剔 涕 題
@@ -1426,7 +1426,7 @@ default
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xih	喜欢 😻 喜好 细化 稀罕 熄火 西湖 西环 嘻哈 西化
-default	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 浠湖 系
+default	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 洗壶 浠湖
 default	xihua	细化 西化 细滑 系花 西画 西华 洗化 习画 惜花 戏画
 default	xihuan	喜欢 😻 西环 西湖岸 西幻 洗换 细化 西化 细滑 系花
 default		
@@ -1434,7 +1434,7 @@ default	h	和 好 会 后 或 还 很 回 厚 花
 default	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
 default	hua	花 话 画 化 华 划 滑 桦 哗 猾
 default	huah	画画 🎨 花花 滑滑 划痕 花卉 花好 化合 花火 花活
-default	huahu	花湖 画虎 花 话 画 化 华 划 滑 桦
+default	huahu	花湖 画虎 划弧 画弧 画糊 花 话 画 化 华
 default	huahua	画画 🎨 花花 滑滑 哗哗 花滑 划花 画花 花湖 画虎
 default	w	我 为 握 万 问 外 未 位 无 往
 default	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
@@ -1450,9 +1450,9 @@ default	c	从 才 葱 吃 出 次 此 车 成 查
 default	ch	吃 出 车 成 查 差 纯 超 才会 吹
 default	cha	查 差 茶 察 插 叉 ❌ 岔 诧 茬
 default	chan	产 馋 缠 禅 阐 颤 铲 蝉 潺 掺
-default	chanp	产品 ™️ 铲平 产婆 查尼皮 储安平 长按 产 馋 出汗
-default	chanpi	产皮 产 馋 缠 禅 阐 颤 铲 蝉 潺
-default	chanpin	产品 ™️ 产 馋 缠 禅 阐 颤 铲 蝉
+default	chanp	产品 ™️ 铲平 铲皮 产婆 查尼皮 查鸟谱 储安平 长按 产
+default	chanpi	铲皮 产 馋 缠 禅 阐 颤 铲 蝉 潺
+default	chanpin	产品 ™️ 铲皮 产 馋 缠 禅 阐 颤 铲
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
@@ -1483,7 +1483,7 @@ default	qian	前 千 仟 欠 钱 签 嵌 铅 潜 迁
 default	qiant	前提 前台 💁 前途 前天 潜艇 前头 嵌套 欠条 浅谈
 default	qianti	前提 前体 前蹄 嵌体 前 千 仟 欠 钱 签
 default	qiantia	前提啊 前提 前体 前蹄 嵌体 前 千 仟 欠 钱
-default	qiantian	前天 前田 前提啊 前提 前体 前蹄 嵌体 前 千 仟
+default	qiantian	前天 前田 欠填 前提啊 前提 前体 前蹄 嵌体 前 千
 default		
 default	w	我 为 握 万 问 外 未 位 无 往
 default	wa	哇 瓦 挖 娃 蛙 袜 洼 娲 佤 窊
@@ -1515,7 +1515,7 @@ default	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xu	需 续 许 序 须 虚 绪 徐 旭 恤
-default	xue	学 血 雪 穴 削 薛 靴 鳕 學 噱
+default	xue	学 血 雪 穴 削 薛 靴 學 鳕 噱
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
 default	zhe	这 者 着 折 浙 哲 遮 褶 這 蔗
@@ -1529,7 +1529,7 @@ default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	lu	路 录 陆 露 鲁 卢 炉 鹿 🦌 禄
 default		
 default	t	他 她 它 天 图 挺 听 提 太 同
-default	to	退欧 脱欧 痛殴 土偶 他 她 它 天 图 挺
+default	to	退欧 脱欧 痛殴 土偶 陶偶 他 她 它 天 图
 default	ton	同 通 统 痛 😧 童 桶 🪣 铜 筒
 default	tong	同 通 统 痛 😧 童 桶 🪣 铜 筒
 default		
@@ -1562,21 +1562,21 @@ default	gongz	工作 工资 公主 👸 公众 公子 共振 公正 ⚖️ 公�
 default	gongzu	拱卒 共组 公族 公祖 工 共 公 供 功 攻
 default	gongzuo	工作 供作 共座 拱卒 共组 公族 公祖 工 共 公
 default		
-default	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+default	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 default	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
-default	anp	安排 安培 岸坡 安平 安瓶 安贫 暗盘 按钮旁 岸炮 按批
+default	anp	安排 安培 岸坡 安平 安瓶 安贫 暗盘 按钮旁 岸炮 暗牌
 default	anpa	按怕 按 安 案 暗 俺 岸 氨 黯 胺
-default	anpai	安排 按 安 案 暗 俺 岸 氨 黯 胺
+default	anpai	安排 暗牌 按 安 案 暗 俺 岸 氨 黯
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yu	与 于 语 预 雨 玉 余 域 鱼 🐟
@@ -1611,7 +1611,7 @@ default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xie	写 些 谢 协 鞋 械 蟹 🦀 携 泄
 default	xiex	谢谢 写下 些许 谐星 写写 写信 楔形 谢逊 斜线 卸下
 default	xiexi	歇息 写 些 谢 协 鞋 械 蟹 🦀 携
-default	xiexie	谢谢 写写 歇歇 写些 斜斜 泄泻 谢燮 歇息 写 些
+default	xiexie	谢谢 写写 歇歇 写些 斜斜 泄泻 谢燮 斜楔 歇息 写
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
@@ -1652,7 +1652,7 @@ default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yin	因 音 引 银 印 饮 隐 阴 ⛅ 姻
 default	yinh	银行 🏦 银河 🌌 隐患 一年后 银魂 隐晦 引号 '
 default	yinha	因哈 因 音 引 银 印 饮 隐 阴 ⛅
-default	yinhan	隐含 阴寒 银汉 银蚶 因 音 引 银 印 饮
+default	yinhan	隐含 阴寒 银汉 银蚶 银焊 因 音 引 银 印
 default	yinhang	银行 🏦 引航 引吭 尹航 因 音 引 银 印
 default		
 default	q	去 其 却 前 且 区 请 全 切 取
@@ -1680,21 +1680,21 @@ default
 default	n	嗯 㕶 𠮾
 default	ne	呢 讷 哪 疒 呐 訥 抐 眲 吶 㕯
 default	nei	内 內 馁 哪 那 餒 娞 腇 脮 鯘
-default	neir	内容 内弱 内热 内燃 内人 内 內 馁 哪 那
-default	neiro	内容哦 内容 内弱 内热 内燃 内人 内 內 馁 哪
+default	neir	内容 内弱 内热 内刃 内燃 内人 内 內 馁 哪
+default	neiro	内容哦 内容 内弱 内热 内刃 内燃 内人 内 內 馁
 default	neiron	内容 内 內 馁 哪 那 餒 娞 腇 脮
 default	neirong	内容 内 內 馁 哪 那 餒 娞 腇 脮
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
 default	fe	份额 飞蛾 反俄 访俄 飞鹅 扶额 奉恩 芬恩 阀轭 肥鹅
 default	fen	分 ¢ 份 粉 纷 奋 氛 焚 粪 芬
 default	feng	风 丰 封 峰 锋 凤 疯 冯 奉 逢
 default	fengf	丰富 风范 峰峰 风风 风帆 冯飞 丰肥 风府 缝缝 封封
-default	fengfu	丰富 风府 风赋 风 丰 封 峰 锋 凤 疯
+default	fengfu	丰富 风府 风赋 蜂服 风 丰 封 峰 锋 凤
 default	t	他 她 它 天 图 挺 听 提 太 同
 default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 default		
@@ -1712,8 +1712,8 @@ default	b	把 吧 被 爸 比 八 不 并 本 办
 default	bi	比 必 毕 避 币 笔 🖊️ 逼 闭 鼻
 default	bij	比较 毕竟 笔记 📔 必将 笔尖 ✒️ 逼近 比价 鼻尖
 default	biji	笔记 📔 笔迹 逼急 碧姬 比及 闭集 避忌 碧鸡 比
-default	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲 鼻痂 臂架
-default	bijiao	比较 必叫 比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲
+default	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 壁架 闭架 鼻甲
+default	bijiao	比较 必叫 笔胶 逼叫 比价 笔记啊 必加 币价 比甲 笔架
 default		
 default	n	嗯 㕶 𠮾
 default	ne	呢 讷 哪 疒 呐 訥 抐 眲 吶 㕯
@@ -1747,7 +1747,7 @@ default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yix	一些 一下 以下 一项 医学 💉 一线 异性 一心 一向
 default	yixi	乙烯 以西 依稀 议席 议息 一吸 一夕 一洗 一席 一息
-default	yixia	一下 以下 意下 一夏 遗下 一吓 义侠 乙烯 以西 依稀
+default	yixia	一下 以下 意下 一夏 遗下 一吓 椅下 义侠 乙烯 以西
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
@@ -1773,7 +1773,7 @@ default	go	干呕 古偶 乖哦 光耦 个 给 跟 更 过 改
 default	gon	工 共 公 供 功 攻 宫 巩 拱 贡
 default	gong	工 共 公 供 功 攻 宫 巩 拱 贡
 default	gongs	公司 公式 共识 工伤 公示 攻势 公升 公事 工时 工商
-default	gongsi	公司 公私 攻丝 工 共 公 供 功 攻 宫
+default	gongsi	公司 公私 攻丝 弓丝 工 共 公 供 功 攻
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
@@ -1799,7 +1799,7 @@ default
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yu	与 于 语 预 雨 玉 余 域 鱼 🐟
 default	yua	雨啊 与 于 语 预 雨 玉 余 域 鱼
-default	yuan	原 ⊶ 元 缘 员 袁 院 源 远 园
+default	yuan	原 ⊶ 元 缘 员 圆 袁 院 源 远
 default	yuang	与昂 雨啊 与 于 语 预 雨 玉 余 域
 default	yuango	与昂哦 雨啊 与 于 语 预 雨 玉 余 域
 default	yuangon	员工 圆拱 元公 远攻 远公 元功 原 ⊶ 元 缘
@@ -1851,7 +1851,7 @@ default	yizh	一种 一直 一张 一周 一只 一致 抑制 一阵 一站 已�
 default	yizhi	一直 一只 一致 抑制 已知 移植 一支 意志 遗址 以致
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	n	嗯 㕶 𠮾
@@ -1873,10 +1873,10 @@ default	zheg	这个 这跟 这股 这根 这歌 这该 遮盖 这给 这关 这�
 default	zhege	这个 这歌 这哥 这 者 着 折 浙 哲 遮
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	di	地 第 低 底 递 敌 弟 的 抵 帝
+default	di	地 第 低 底 递 敌 弟 抵 帝 滴
 default	dif	地方 敌方 低分 低粉 提防 地府 底分 笛福 地肤 地伏
 default	difa	蒂法 敌法 底阀 地 第 低 底 递 敌 弟
-default	difan	地反 蒂法 敌法 底阀 地 第 低 底 递 敌
+default	difan	低番 底番 蒂法 敌法 底阀 地 第 低 底 递
 default	difang	地方 敌方 提防 堤防 蒂法 敌法 底阀 地 第 低
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
@@ -1887,8 +1887,8 @@ default	fe	份额 飞蛾 反俄 访俄 飞鹅 扶额 奉恩 芬恩 阀轭 肥鹅
 default	fen	分 ¢ 份 粉 纷 奋 氛 焚 粪 芬
 default	feng	风 丰 封 峰 锋 凤 疯 冯 奉 逢
 default	fengj	风景 🏞️ 封建 封禁 风机 凤姐 奉节 风级 风急 风卷
-default	fengji	风机 风级 风急 风季 风疾 风纪 封基 风 丰 封
-default	fengjin	封禁 风紧 风机 风级 风急 风季 风疾 风纪 封基 风
+default	fengji	风机 风级 风急 风季 风疾 风纪 封基 风积 风 丰
+default	fengjin	封禁 风紧 风机 风级 风急 风季 风疾 风纪 封基 风积
 default	fengjing	风景 🏞️ 枫泾 冯婧 风镜 封景 峰景 枫景 风静 冯静
 default		
 default	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
@@ -1898,7 +1898,7 @@ default	feic	非常 飞船 废除 费城 废黜 废柴 肥肠 飞车 翡翠 飞�
 default	feich	非常 飞船 非常好 废除 费城 废黜 废柴 肥肠 飞车 飞驰
 default	feicha	肥叉 非 ¬ 费 飞 肥 废 菲 啡 肺
 default	feichan	飞铲 肥叉 非 ¬ 费 飞 肥 废 菲 啡
-default	feichang	非常 肥肠 腓肠 肺肠 肥叉 非 ¬ 费 飞 肥
+default	feichang	非常 肥肠 腓肠 肺肠 飞场 肥叉 非 ¬ 费 飞
 default		
 default	m	呒 呣
 default	me	么 麼 嚒 嚜 麽 嚰 庅 濹 呒 呣
@@ -1944,7 +1944,7 @@ default	qin	亲 侵 琴 勤 秦 覃 寝 钦 沁 擒
 default	qing	请 情 清 轻 青 庆 倾 卿 擎 顷
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
@@ -1986,7 +1986,7 @@ default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yis	以上 医生 😷 意思 艺术 🎭 意识 仪式 一生 一首
 default	yish	以上 医生 😷 艺术 🎭 意识 仪式 一生 一首 一升
 default	yishe	已设 衣舍 一设 意舍 一社 艺设 一射 一舍 以 一
-default	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 怡神 已甚
+default	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 衣身 怡神
 default	yisheng	医生 😷 一生 一升 一声 益生 一胜 易生 一省 已生
 default	w	我 为 握 万 问 外 未 位 无 往
 default	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
@@ -2043,8 +2043,8 @@ default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	di	地 第 低 底 递 敌 弟 的 抵 帝
-default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+default	di	地 第 低 底 递 敌 弟 抵 帝 滴
+default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 default	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 default	dianh	电话 ☎️ 电荷 点火 点后 电弧 点会 电汇 点红 滇红
 default	dianhu	电弧 佃户 点 电 店 典 殿 垫 淀 颠
@@ -2059,8 +2059,8 @@ default
 default	k	看 可 🉑 靠 开 快 考 款 卡 烤
 default	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
 default	kao	靠 考 烤 拷 铐 犒 尻 栲 洘 攷
-default	kaos	考试 💯 考生 考上 靠山 烤熟 靠手 烤薯 考索 犒赏
-default	kaosh	考试 💯 考生 考上 靠山 烤熟 靠手 烤薯 烤生蚝 犒赏
+default	kaos	考试 💯 考生 考上 靠山 靠手 烤熟 烤薯 考索 犒赏
+default	kaosh	考试 💯 考生 考上 靠山 靠手 烤熟 烤薯 烤生蚝 犒赏
 default	kaoshi	考试 💯 考室 靠实 烤食 考释 靠 考 烤 拷
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
@@ -2076,10 +2076,10 @@ default	chengji	成绩 城际 乘积 × 乘机 承继 成记 城记 成纪 成�
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 default	q	去 其 却 前 且 区 请 全 切 取
 default	qi	其 七 柒 妻 气 器 齐 起 骑 祁
@@ -2092,9 +2092,9 @@ default	gua	挂 瓜 🍈 刮 卦 寡 褂 剐 呱 胍
 default	guan	关 管 观 官 馆 惯 冠 灌 贯 罐
 default	guans	灌输 官司 关上 灌水 关税 观赏 关锁 关索 管事 馆所
 default	guansh	灌输 关上 灌水 关税 观赏 管事 关市 官杀 官守 官商
-default	guansha	官杀 关 管 观 官 馆 惯 冠 灌 贯
-default	guanshan	关山 观山 官山 冠山 官杀 关 管 观 官 馆
-default	guanshang	关上 观赏 官商 冠上 管上 灌上 官杀 关 管 观
+default	guansha	官杀 管纱 关 管 观 官 馆 惯 冠 灌
+default	guanshan	关山 观山 官山 冠山 官杀 管纱 关 管 观 官
+default	guanshang	关上 观赏 官商 冠上 管上 灌上 官杀 管纱 关 管
 default		
 default	c	从 才 葱 吃 出 次 此 车 成 查
 default	ch	吃 出 车 成 查 差 纯 超 才会 吹
@@ -2127,7 +2127,7 @@ default	jinbu	进步 进补 禁捕 进 金 近 今 仅 紧 尽
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	k	看 可 🉑 靠 开 快 考 款 卡 烤
 default	ku	库 苦 哭 😢 酷 🆒 裤 枯 窟 骷
@@ -2139,7 +2139,7 @@ default
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xih	喜欢 😻 喜好 细化 稀罕 熄火 西湖 西环 嘻哈 西化
-default	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 浠湖 系
+default	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 洗壶 浠湖
 default	xihua	细化 西化 细滑 系花 西画 西华 洗化 习画 惜花 戏画
 default	xihuan	喜欢 😻 西环 西湖岸 西幻 洗换 细化 西化 细滑 系花
 default		
@@ -2150,7 +2150,7 @@ default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	lv	率 旅 律 虑 绿 屡 驴 🫏 氯 缕
 default	lvc	绿茶 旅程 屡次 绿草 葎草 绿窗 率差 滤出 滤除 铝材
 default	lvch	绿茶 旅程 绿窗 率差 滤出 滤除 驴车 驴唇 绿春 吕产
-default	lvcha	绿茶 率差 率 旅 律 虑 绿 屡 驴 🫏
+default	lvcha	绿茶 率差 滤茶 率 旅 律 虑 绿 屡 驴
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
 default	zhe	这 者 着 折 浙 哲 遮 褶 這 蔗
@@ -2169,8 +2169,8 @@ default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yo	哟 唷 喲 嚛 𪠸
 default	you	有 🈶 又 由 右 👉 呦 游 友 油
 default	youd	有点 有的 优点 有多 又到 有毒 诱导 又得 有得 诱多
-default	youdi	有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 有 🈶 又
-default	youdia	有滴啊 有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 有 🈶
+default	youdi	有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 釉滴 釉底 有
+default	youdia	有滴啊 有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 釉滴 釉底
 default	youdian	有点 优点 有电 ⚡ 邮电 有店 油电 油点 右点 油店
 default		
 default	c	从 才 葱 吃 出 次 此 车 成 查
@@ -2233,9 +2233,9 @@ default	c	从 才 葱 吃 出 次 此 车 成 查
 default	ch	吃 出 车 成 查 差 纯 超 才会 吹
 default	cha	查 差 茶 察 插 叉 ❌ 岔 诧 茬
 default	chan	产 馋 缠 禅 阐 颤 铲 蝉 潺 掺
-default	chanp	产品 ™️ 铲平 产婆 查尼皮 储安平 长按 产 馋 出汗
-default	chanpi	产皮 产 馋 缠 禅 阐 颤 铲 蝉 潺
-default	chanpin	产品 ™️ 产 馋 缠 禅 阐 颤 铲 蝉
+default	chanp	产品 ™️ 铲平 铲皮 产婆 查尼皮 查鸟谱 储安平 长按 产
+default	chanpi	铲皮 产 馋 缠 禅 阐 颤 铲 蝉 潺
+default	chanpin	产品 ™️ 铲皮 产 馋 缠 禅 阐 颤 铲
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
@@ -2251,10 +2251,10 @@ default	zhiliang	质量 志良 直梁 智亮 治理 智力 智利 直立 之力 
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 default	w	我 为 握 万 问 外 未 位 无 往
 default	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
@@ -2274,8 +2274,8 @@ default	me	么 麼 嚒 嚜 麽 嚰 庅 濹 呒 呣
 default	mei	没 美 每 媒 妹 梅 煤 莓 霉 玫
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	di	地 第 低 底 递 敌 弟 的 抵 帝
-default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+default	di	地 第 低 底 递 敌 弟 抵 帝 滴
+default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 default	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
@@ -2289,8 +2289,8 @@ default	jin	进 金 近 今 仅 紧 尽 津 禁 🈲
 default	jing	经 精 竟 京 景 境 警 净 竞 静
 default	jingc	经常 警察 👮 精彩 经超 京城 警车 🚓 经查 精粹
 default	jingch	经常 警察 👮 经常会 经超 京城 警车 🚓 经查 经常和
-default	jingcha	警察 👮 经查 惊诧 敬茶 京察 经 精 竟 京
-default	jingchan	惊颤 警察 👮 经查 惊诧 敬茶 京察 经 精 竟
+default	jingcha	警察 👮 经查 惊诧 敬茶 京察 茎插 经 精 竟
+default	jingchan	惊颤 警察 👮 经查 惊诧 敬茶 京察 茎插 经 精
 default	jingchang	经常 净长 井场 井畅 警察 👮 经查 惊诧 敬茶 京察
 default		
 default	q	去 其 却 前 且 区 请 全 切 取
@@ -2334,7 +2334,7 @@ default	che	车 彻 撤 扯 澈 掣 砗 車 坼 㬚
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	du	度 ° 读 独 毒 都 督 赌 肚 杜
@@ -2355,7 +2355,7 @@ default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yu	与 于 语 预 雨 玉 余 域 鱼 🐟
 default	yuy	语言 语音 预约 预言 🥠 语义 愉悦 予以 寓意 寓言
 default	yuyu	鱼鱼 郁郁 欲与 俞渝 遇雨 寓于 欲语 余裕 玉宇 语域
-default	yuyue	预约 愉悦 逾越 鱼跃 于越 御岳 羽月 俞樾 余玥 鱼鱼
+default	yuyue	预约 愉悦 逾越 鱼跃 于越 御岳 羽月 俞樾 玉钺 余玥
 default	t	他 她 它 天 图 挺 听 提 太 同
 default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 default		
@@ -2376,12 +2376,12 @@ default	she	设 社 摄 射 涉 舍 舌 蛇 🐍 慑
 default	shen	神 伸 深 沈 甚 审 申 🈸 身 肾
 default	sheng	生 省 升 声 胜 圣 盛 剩 牲 笙
 default	shengy	声音 生意 生涯 剩余 声援 声誉 生育 生于 生硬 声乐
-default	shengyi	生意 圣衣 生疑 圣意 胜义 生医 省医 胜意 生益 盛意
+default	shengyi	生意 圣衣 生疑 圣意 胜义 生医 省医 省移 胜意 生益
 default	shengyin	声音 圣印 升音 省音 生意 圣衣 生疑 圣意 胜义 生医
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
@@ -2408,11 +2408,11 @@ default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	ya	呀 亚 压 牙 雅 鸭 涯 崖 丫 鸦
 default	yan	言 研 验 演 眼 严 炎 沿 岩 艳
 default	yans	颜色 眼神 延伸 严肃 演示 衍生 掩饰 岩石 🪨 延时
-default	yanse	颜色 眼色 艳色 焰色 言 研 验 演 眼 严
+default	yanse	颜色 眼色 艳色 焰色 烟色 验色 眼涩 言 研 验
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	p	排 跑 片 怕 喷 破 配 盘 皮 票
 default	pi	皮 批 披 匹 疲 脾 啤 屁 譬 辟
@@ -2422,17 +2422,17 @@ default	piaol	漂亮 🦋 漂流 飘了 嘌呤 飘落 飘零 飘来 飘流 飘�
 default	piaoli	皮奥利 票 🎫 飘 漂 朴 嫖 瓢 瞟 缥
 default	piaolia	皮奥利啊 皮奥利 票 🎫 飘 漂 朴 嫖 瓢 瞟
 default	piaolian	票连 皮奥利 票 🎫 飘 漂 朴 嫖 瓢 瞟
-default	piaoliang	漂亮 🦋 皮奥利 票 🎫 飘 漂 朴 嫖 瓢
+default	piaoliang	漂亮 🦋 票量 皮奥利 票 🎫 飘 漂 朴 嫖
 default	w	我 为 握 万 问 外 未 位 无 往
 default	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xu	需 续 许 序 须 虚 绪 徐 旭 恤
-default	xue	学 血 雪 穴 削 薛 靴 鳕 學 噱
+default	xue	学 血 雪 穴 削 薛 靴 學 鳕 噱
 default		
 default	k	看 可 🉑 靠 开 快 考 款 卡 烤
 default	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
@@ -2459,7 +2459,7 @@ default	wan	万 碗 完 玩 晚 湾 丸 萬 卍 弯
 default	wang	往 网 旺 望 王 忘 亡 汪 妄 枉
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	j	就 将 及 叫 九 玖 即 加 ➕ 家
@@ -2479,8 +2479,8 @@ default
 default	j	就 将 及 叫 九 玖 即 加 ➕ 家
 default	ji	及 即 既 计 急 积 几 暨 季 集
 default	jih	机会 几乎 计划 集合 ∈ 激活 几何 记号 饥荒 忌讳
-default	jihu	几乎 几户 疾呼 极狐 基弧 几壶 及 即 既 计
-default	jihua	计划 激化 极化 机化 即化 吉化 际华 畸化 季华 吉华
+default	jihu	几乎 几户 疾呼 极狐 基弧 几壶 鸡胡 及 即 既
+default	jihua	计划 激化 极化 机化 即化 剞花 吉化 际华 畸化 季华
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xu	需 续 许 序 须 虚 绪 徐 旭 恤
@@ -2512,13 +2512,13 @@ default	laoshi	老是 老师 🧑‍🏫 老实 老式 老湿 劳氏 老石 老�
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	ya	呀 亚 压 牙 雅 鸭 涯 崖 丫 鸦
 default	yan	言 研 验 演 眼 严 炎 沿 岩 艳
 default	yang	样 养 阳 央 洋 杨 羊 扬 氧 仰
-default	yange	严格 阉割 闫哥 沿革 演歌 严哥 养鹅 演个 艳歌 样
+default	yange	严格 阉割 闫哥 沿革 演歌 严哥 养鹅 演个 艳歌 岩鸽
 default	t	他 她 它 天 图 挺 听 提 太 同
 default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 default		
@@ -2526,8 +2526,8 @@ default	z	在 再 载 灾 中 这 做 最 则 只
 default	zu	组 足 族 租 祖 阻 卒 ♟️ 诅 俎
 default	zui	最 罪 嘴 👄 醉 蕞 槜 晬 觜 酔
 default	zuij	最近 最佳 嘴角 最具 醉酒 醉驾 嘴贱 最忌 最贱 最久
-default	zuiji	最忌 罪己 醉鸡 最挤 最急 最 罪 嘴 👄 醉
-default	zuijin	最近 最紧 最忌 罪己 醉鸡 最挤 最急 最 罪 嘴
+default	zuiji	最忌 罪己 醉鸡 最挤 最急 嘴基 最 罪 嘴 👄
+default	zuijin	最近 最紧 最忌 罪己 醉鸡 最挤 最急 嘴基 最 罪
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
 default	sh	是 上 👆 说 数 书 📚 生活 谁 时
@@ -2544,7 +2544,7 @@ default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 default	tai	太 台 态 泰 胎 抬 汰 苔 钛 大
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 default	q	去 其 却 前 且 区 请 全 切 取
 default	qi	其 七 柒 妻 气 器 齐 起 骑 祁
@@ -2555,7 +2555,7 @@ default	n	嗯 㕶 𠮾
 default	ni	你 泥 拟 腻 逆 尼 妮 匿 倪 昵
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
@@ -2568,7 +2568,7 @@ default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yib	一般 一边 以便 一本 一波 一把 一半 一比 一遍 一步
 default	yibi	一比 一笔 一逼 一臂 译笔 一币 意笔 一壁 亦必 已毕
 default	yibia	一比啊 一比 一笔 一逼 一臂 译笔 一币 意笔 一壁 亦必
-default	yibian	一边 以便 一遍 异变 已变 一变 一辩 易变 一鞭 一比啊
+default	yibian	一边 以便 一遍 异变 已变 一变 一辩 易变 一鞭 溢边
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
 default	zhe	这 者 着 折 浙 哲 遮 褶 這 蔗
@@ -2597,7 +2597,7 @@ default	lishi	历史 历时 离世 理事 立时 力士 立式 李氏 立誓 里
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yo	哟 唷 喲 嚛 𪠸
@@ -2647,7 +2647,7 @@ default	jianyi	建议 简易 检疫 坚毅 简意 减一 简一 健一 谏议 �
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yo	哟 唷 喲 嚛 𪠸
@@ -2683,7 +2683,7 @@ default	ch	吃 出 车 成 查 差 纯 超 才会 吹
 default	chu	出 处 除 ➗ 初 础 触 储 楚 畜
 default	chuc	出场 出差 储存 处处 出处 出错 出彩 初次 出产 出厂
 default	chuch	出场 出差 处处 出处 出产 出厂 橱窗 出城 初春 初创
-default	chucha	出岔 初查 出 处 除 ➗ 初 础 触 储
+default	chucha	出岔 初查 储茶 出 处 除 ➗ 初 础 触
 default	chuchai	出差 出 处 除 ➗ 初 础 触 储 楚
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
@@ -2708,18 +2708,18 @@ default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yis	以上 医生 😷 意思 艺术 🎭 意识 仪式 一生 一首
 default	yish	以上 医生 😷 艺术 🎭 意识 仪式 一生 一首 一升
 default	yishe	已设 衣舍 一设 意舍 一社 艺设 一射 一舍 以 一
-default	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 怡神 已甚
+default	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 衣身 怡神
 default	yisheng	医生 😷 一生 一升 一声 益生 一胜 易生 一省 已生
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yo	哟 唷 喲 嚛 𪠸
 default	you	有 🈶 又 由 右 👉 呦 游 友 油
 default	youx	游戏 ⛹️ 有些 优秀 有效 有限 优先 邮箱 📮 有幸
-default	youxi	游戏 ⛹️ 有戏 有喜 又细 有希 由西 又系 右席 由希
+default	youxi	游戏 ⛹️ 有戏 有喜 又细 有希 由西 又系 右席 油隙
 default	youxiu	优秀 有 🈶 又 由 右 👉 呦 游 友
 default	q	去 其 却 前 且 区 请 全 切 取
 default	qi	其 七 柒 妻 气 器 齐 起 骑 祁
@@ -2752,7 +2752,7 @@ default	meitia	媒体啊 媒体 美体 没提 每题 没 美 每 媒 妹
 default	meitian	每天 梅田 没填 煤田 媒体啊 媒体 美体 没提 每题 没
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zao	早 造 遭 噪 燥 糟 澡 枣 灶 藻
 default	zaos	早上 遭受 噪声 早市 早睡 早死 早熟 造势 灶神 早膳
 default	zaosh	早上 遭受 噪声 早市 早睡 早熟 造势 灶神 早膳 造神
@@ -2761,7 +2761,7 @@ default	zaoshan	早膳 凿山 造山 遭杀 早 造 遭 噪 燥 糟
 default	zaoshang	早上 灶上 遭杀 早 造 遭 噪 燥 糟 澡
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 default	dou	都 豆 🫘 斗 痘 抖 逗 兜 窦 陡
 default		
 default	p	排 跑 片 怕 喷 破 配 盘 皮 票
@@ -2784,16 +2784,16 @@ default	fan	反 返 饭 范 翻 犯 泛 烦 凡 繁
 default	fang	放 方 房 防 访 仿 肪 芳 纺 坊
 default	fangj	房间 🚪 放假 放进 房价 坊间 放姜 方将 方姐 房姐
 default	fangji	方剂 防己 方技 芳基 房基 纺机 房脊 放 方 房
-default	fangjia	放假 房价 方家 放价 房家 防假 防夹 方剂 防己 方技
+default	fangjia	放假 房价 方家 放价 房家 防假 方甲 防夹 方剂 防己
 default	fangjian	房间 🚪 坊间 房建 方见 放箭 仿建 防溅 放假 房价
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
-default	sa	撒 洒 仨 飒 萨 卅 隡 潵 靸 糁
-default	san	三 叁 散 伞 ☂️ 馓 糁 傘 毵 繖
+default	sa	撒 洒 仨 飒 萨 卅 隡 潵 糁 靸
+default	san	三 叁 散 伞 ☂️ 馓 糁 毵 傘 繖
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	lo	咯
@@ -2872,7 +2872,7 @@ default	yinyue	音乐 ♪ 隐约 银月 音悦 阴月 殷悦 阴雨 隐喻 阴�
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	g	个 给 跟 更 过 改 该 搞 高 刚
 default	ga	尬 咖 噶 嘎 伽 旮 尕 钆 尜 轧
@@ -2895,7 +2895,7 @@ default	zhu	祝 ㊗️ 住 朱 主 煮 注 助 著 筑
 default	zhuy	主要 注意 ☝️ 住院 主页 主意 💡 主演 主义 主语
 default	zhuyi	注意 ☝️ 主意 💡 主义 逐一 助益 属意 主翼 助医
 default		
-default	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+default	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 default	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
 default	anq	安全 🛟 案情 按其 按期 安琪 安庆 暗器 氨气 暗棋
 default	anqu	俺去 暗渠 暗区 按 安 案 暗 俺 岸 氨
@@ -2924,10 +2924,10 @@ default	guowai	国外 过 国 果 锅 郭 裹 過 帼 國
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	li	里 离 理 力 利 梨 🍐 李 立 历
-default	liu	六 陆 刘 留 流 柳 浏 瘤 溜 硫
+default	liu	六 刘 留 流 柳 浏 瘤 陆 溜 硫
 default	liux	留下 流行 留学 流向 刘秀 留香 留些 流血 流星 🌠
-default	liuxu	刘旭 柳絮 溜须 六 陆 刘 留 流 柳 浏
-default	liuxue	留学 流血 六学 刘旭 柳絮 溜须 六 陆 刘 留
+default	liuxu	刘旭 柳絮 溜须 六 刘 留 流 柳 浏 瘤
+default	liuxue	留学 流血 六学 刘旭 柳絮 溜须 六 刘 留 流
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
 default	zhe	这 者 着 折 浙 哲 遮 褶 這 蔗
@@ -2935,15 +2935,15 @@ default	zheg	这个 这跟 这股 这根 这歌 这该 遮盖 这给 这关 这�
 default	zhege	这个 这歌 这哥 这 者 着 折 浙 哲 遮
 default		
 default	c	从 才 葱 吃 出 次 此 车 成 查
-default	ca	擦 嚓 礤 囃 攃 礸 遪 拆 䃰 𤄖
+default	ca	擦 嚓 礤 囃 攃 礸 遪 拆 䟃 䵽
 default	cai	才 菜 财 采 材 彩 裁 猜 蔡 踩
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yo	哟 唷 喲 嚛 𪠸
 default	you	有 🈶 又 由 右 👉 呦 游 友 油
 default	youd	有点 有的 优点 有多 又到 有毒 诱导 又得 有得 诱多
-default	youdi	有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 有 🈶 又
-default	youdia	有滴啊 有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 有 🈶
+default	youdi	有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 釉滴 釉底 有
+default	youdia	有滴啊 有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 釉滴 釉底
 default	youdian	有点 优点 有电 ⚡ 邮电 有店 油电 油点 右点 油店
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
@@ -2957,13 +2957,13 @@ default	wome	我么 我 握 沃 卧 窝 涡 蜗 挝 渥
 default	women	我们 我么 我 握 沃 卧 窝 涡 蜗 挝
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	m	呒 呣
 default	me	么 麼 嚒 嚜 麽 嚰 庅 濹 呒 呣
 default	men	门 🚪 们 闷 焖 扪 門 懑 钔 𫞩
-default	menk	门槛 门口 门框 门客 门坎 门扣 门卡 门开 门控 门
+default	menk	门槛 门口 门框 门客 门坎 门扣 门卡 门开 门控 门宽
 default	menko	门槛哦 门槛 门口 门框 门客 门坎 门扣 门卡 门开 门控
 default	menkou	门口 门扣 门 🚪 们 闷 焖 扪 門 懑
 default		
@@ -3001,7 +3001,7 @@ default	xiaolv	效率 小绿 小驴 小吕 小 笑 效 消 校 销
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	g	个 给 跟 更 过 改 该 搞 高 刚
 default	ga	尬 咖 噶 嘎 伽 旮 尕 钆 尜 轧
@@ -3048,7 +3048,7 @@ default	meitia	媒体啊 媒体 美体 没提 每题 没 美 每 媒 妹
 default	meitian	每天 梅田 没填 煤田 媒体啊 媒体 美体 没提 每题 没
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zao	早 造 遭 噪 燥 糟 澡 枣 灶 藻
 default	zaos	早上 遭受 噪声 早市 早睡 早死 早熟 造势 灶神 早膳
 default	zaosh	早上 遭受 噪声 早市 早睡 早熟 造势 灶神 早膳 造神
@@ -3097,8 +3097,8 @@ default	p	排 跑 片 怕 喷 破 配 盘 皮 票
 default	pa	怕 帕 爬 啪 葩 趴 琶 杷 筢 钯
 default	pas	怕是 爬山 爬上 怕死 怕生 怕说 爬树 🦥 怕啥 爬梳
 default	pash	怕是 爬山 爬上 怕生 怕说 爬树 🦥 怕啥 爬梳 怕水
-default	pasha	怕啥 怕 帕 爬 啪 葩 趴 琶 杷 筢
-default	pashan	爬山 怕啥 怕 帕 爬 啪 葩 趴 琶 杷
+default	pasha	怕啥 帕沙 帕莎 怕 帕 爬 啪 葩 趴 琶
+default	pashan	爬山 怕啥 帕沙 帕莎 怕 帕 爬 啪 葩 趴
 default		
 default	b	把 吧 被 爸 比 八 不 并 本 办
 default	ba	把 吧 爸 八 扒 捌 巴 拔 霸 罢
@@ -3121,19 +3121,19 @@ default	ji	及 即 既 计 急 积 几 暨 季 集
 default	jin	进 金 近 今 仅 紧 尽 津 禁 🈲
 default	jing	经 精 竟 京 景 境 警 净 竞 静
 default	jingy	经验 经营 精英 惊艳 惊讶 😲 静音 🔇 鲸鱼 🐋
-default	jingya	惊讶 😲 静雅 净雅 静压 精雅 精氩 经 精 竟
+default	jingya	惊讶 😲 静雅 净雅 静压 精雅 晶芽 精氩 经 精
 default	jingyan	经验 惊艳 精盐 竞演 精研 经筵 井盐 竞艳 景琰 井研
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
 default	fe	份额 飞蛾 反俄 访俄 飞鹅 扶额 奉恩 芬恩 阀轭 肥鹅
 default	fen	分 ¢ 份 粉 纷 奋 氛 焚 粪 芬
 default	feng	风 丰 封 峰 锋 凤 疯 冯 奉 逢
 default	fengf	丰富 风范 峰峰 风风 风帆 冯飞 丰肥 风府 缝缝 封封
-default	fengfu	丰富 风府 风赋 风 丰 封 峰 锋 凤 疯
+default	fengfu	丰富 风府 风赋 蜂服 风 丰 封 峰 锋 凤
 default	q	去 其 却 前 且 区 请 全 切 取
 default	qi	其 七 柒 妻 气 器 齐 起 骑 祁
 default	qin	亲 侵 琴 勤 秦 覃 寝 钦 沁 擒
@@ -3161,13 +3161,13 @@ default	d	的 得 🉐 地 对 但 等 都 到 多
 default	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
 default	day	大约 大于 > 大一 打印 大爷 大呀 答应 打野 大衣
 default	dayi	大一 大衣 大意 答疑 打一 大姨 大义 大益 达意 大易
-default	dayin	打印 达因 大音 大隐 大印 打银 大一 大衣 大意 答疑
+default	dayin	打印 达因 大音 大隐 大印 达音 打银 大一 大衣 大意
 default		
 default	c	从 才 葱 吃 出 次 此 车 成 查
 default	ch	吃 出 车 成 查 差 纯 超 才会 吹
 default	chu	出 处 除 ➗ 初 础 触 储 楚 畜
 default	chul	除了 出来 处理 出了 出路 初恋 出力 出炉 储量 出落
-default	chula	出落 出 处 除 ➗ 初 础 触 储 楚
+default	chula	出落 除蜡 出 处 除 ➗ 初 础 触 储
 default	chulai	出来 初来 出 处 除 ➗ 初 础 触 储
 default	w	我 为 握 万 问 外 未 位 无 往
 default	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
@@ -3180,7 +3180,7 @@ default	go	干呕 古偶 乖哦 光耦 个 给 跟 更 过 改
 default	gon	工 共 公 供 功 攻 宫 巩 拱 贡
 default	gong	工 共 公 供 功 攻 宫 巩 拱 贡
 default	gongs	公司 公式 共识 工伤 公示 攻势 公升 公事 工时 工商
-default	gongsi	公司 公私 攻丝 工 共 公 供 功 攻 宫
+default	gongsi	公司 公私 攻丝 弓丝 工 共 公 供 功 攻
 default		
 default	m	呒 呣
 default	mi	米 密 迷 秘 ㊙️ 蜜 弥 泌 咪 觅
@@ -3212,7 +3212,7 @@ default	geg	各个 哥哥 各国 个股 个个 个够 咯咯 个鬼 各股 各�
 default	gege	各个 哥哥 个个 咯咯 格格 割割 铬革 个 哥 格
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
@@ -3220,7 +3220,7 @@ default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yin	因 音 引 银 印 饮 隐 阴 ⛅ 姻
 default	yinh	银行 🏦 银河 🌌 隐患 一年后 银魂 隐晦 引号 '
 default	yinha	因哈 因 音 引 银 印 饮 隐 阴 ⛅
-default	yinhan	隐含 阴寒 银汉 银蚶 因 音 引 银 印 饮
+default	yinhan	隐含 阴寒 银汉 银蚶 银焊 因 音 引 银 印
 default	yinhang	银行 🏦 引航 引吭 尹航 因 音 引 银 印
 default		
 default	g	个 给 跟 更 过 改 该 搞 高 刚
@@ -3263,7 +3263,7 @@ default	jiefa	解法 揭发 接发 结发 解乏 接法 结法 姐 借 饥饿
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	j	就 将 及 叫 九 玖 即 加 ➕ 家
 default	ji	及 即 既 计 急 积 几 暨 季 集
@@ -3271,7 +3271,7 @@ default	jia	加 ➕ 家 价 架 假 佳 驾 甲 夹
 default	jian	见 间 建 件 简 健 键 减 ➖ 尖
 default	jiand	简单 见到 监督 加拿大 🍁 鉴定 坚定 舰队 剪刀 ✂️
 default	jianda	简答 建大 渐大 健达 建达 见 间 建 件 简
-default	jiandan	简单 煎蛋 🍳 减淡 简淡 简答 建大 渐大 健达 建达
+default	jiandan	简单 煎蛋 🍳 减淡 简淡 捡蛋 简答 建大 渐大 健达
 default	c	从 才 葱 吃 出 次 此 车 成 查
 default	ch	吃 出 车 成 查 差 纯 超 才会 吹
 default	chu	出 处 除 ➗ 初 础 触 储 楚 畜
@@ -3293,7 +3293,7 @@ default	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
 default	hua	花 话 画 化 华 划 滑 桦 哗 猾
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 default	dou	都 豆 🫘 斗 痘 抖 逗 兜 窦 陡
 default		
 default	k	看 可 🉑 靠 开 快 考 款 卡 烤
@@ -3319,7 +3319,7 @@ default
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zi	字 自 子 资 咨 紫 姿 滋 渍 籽
 default	zix	咨询 自学 自信 自行 仔细 字形 资讯 自选 自习 紫霞
-default	zixi	仔细 自习 自吸 自西 自喜 孳息 子息 资溪 紫溪 字
+default	zixi	仔细 自习 自吸 自西 自喜 孳息 子息 紫洗 资溪 紫溪
 default	zixin	自信 资信 自新 自心 子辛 紫心 💜 紫鑫 仔细 自习
 default	zixing	自行 字形 自省 字型 自性 子星 自刑 资兴 子姓 紫星
 default	zixingc	自行车 🚲 自行 字形 自省 字型 自性 子星 自刑 自信感
@@ -3357,7 +3357,7 @@ default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yix	一些 一下 以下 一项 医学 💉 一线 异性 一心 一向
 default	yixi	乙烯 以西 依稀 议席 议息 一吸 一夕 一洗 一席 一息
-default	yixia	一下 以下 意下 一夏 遗下 一吓 义侠 乙烯 以西 依稀
+default	yixia	一下 以下 意下 一夏 遗下 一吓 椅下 义侠 乙烯 以西
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
@@ -3385,13 +3385,13 @@ default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 default	tao	套 讨 淘 逃 桃 🍑 萄 陶 涛 掏
 default	taol	讨论 套路 逃离 套利 套了 掏了 套牢 讨了 韬略 淘来
 default	taolu	套路 套 讨 淘 逃 桃 🍑 萄 陶 涛
-default	taolun	讨论 套路 套 讨 淘 逃 桃 🍑 萄 陶
+default	taolun	讨论 陶轮 套路 套 讨 淘 逃 桃 🍑 萄
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yix	一些 一下 以下 一项 医学 💉 一线 异性 一心 一向
 default	yixi	乙烯 以西 依稀 议席 议息 一吸 一夕 一洗 一席 一息
-default	yixia	一下 以下 意下 一夏 遗下 一吓 义侠 乙烯 以西 依稀
+default	yixia	一下 以下 意下 一夏 遗下 一吓 椅下 义侠 乙烯 以西
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yu	与 于 语 预 雨 玉 余 域 鱼 🐟
@@ -3413,15 +3413,15 @@ default	sha	啥 杀 沙 傻 莎 砂 厦 纱 煞 刹
 default	shan	山 ⛰️ 善 删 闪 陕 扇 擅 膳 衫
 default	shang	上 👆 商 伤 尚 赏 熵 汤 殇 晌
 default	shangd	上的 上帝 商店 🏪 商都 上达 上到 伤到 上当 商贷
-default	shangdi	上帝 上地 上底 伤敌 上 👆 商 伤 尚 赏
-default	shangdia	上帝啊 上帝 上地 上底 伤敌 上 👆 商 伤 尚
+default	shangdi	上帝 上地 上底 伤敌 绱底 上 👆 商 伤 尚
+default	shangdia	上帝啊 上帝 上地 上底 伤敌 绱底 上 👆 商 伤
 default	shangdian	商店 🏪 上点 上电 商电 上殿 上帝啊 上帝 上地 上底
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 default	don	动 东 懂 冬 董 洞 🕳️ 冻 栋 咚
 default	dong	动 东 懂 冬 董 洞 🕳️ 冻 栋 咚
 default	dongx	东西 洞穴 动向 东线 洞悉 动心 动效 动线 东兴 东行
@@ -3429,14 +3429,14 @@ default	dongxi	东西 洞悉 东溪 董袭 动 东 懂 冬 董 洞
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	p	排 跑 片 怕 喷 破 配 盘 皮 票
 default	pi	皮 批 披 匹 疲 脾 啤 屁 譬 辟
 default	pia	皮啊 皮 批 披 匹 疲 脾 啤 屁 譬
 default	pian	片 偏 篇 骗 骈 便 谝 翩 騙 胼
 default	piany	便宜 偏移 偏远 偏要 片源 偏硬 片鱼 偏油 偏于 偏又
-default	pianyi	便宜 偏移 偏倚 偏宜 片 偏 篇 骗 骈 便
+default	pianyi	便宜 偏移 偏倚 偏宜 偏义 片 偏 篇 骗 骈
 default	t	他 她 它 天 图 挺 听 提 太 同
 default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 default		
@@ -3452,7 +3452,7 @@ default	lishi	历史 历时 离世 理事 立时 力士 立式 李氏 立誓 里
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yo	哟 唷 喲 嚛 𪠸
@@ -3462,7 +3462,7 @@ default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	ya	呀 亚 压 牙 雅 鸭 涯 崖 丫 鸦
 default	yan	言 研 验 演 眼 严 炎 沿 岩 艳
 default	yanj	研究 眼睛 👁️ 演讲 严禁 🚫 演技 眼镜 👓 眼界
-default	yanji	演技 眼疾 烟机 延吉 验机 眼肌 言及 阉鸡 盐鸡 延及
+default	yanji	演技 眼疾 烟机 延吉 验机 眼肌 言及 阉鸡 盐鸡 腌鸡
 default	yanjiu	研究 烟酒 厌旧 盐酒 验旧 言 研 验 演 眼
 default	j	就 将 及 叫 九 玖 即 加 ➕ 家
 default	ji	及 即 既 计 急 积 几 暨 季 集
@@ -3477,7 +3477,7 @@ default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
-default	hui	会 回 惠 汇 挥 灰 辉 恢 徽 悔
+default	hui	会 回 惠 汇 挥 灰 辉 悔 徽 恢
 default	huiy	会有 会议 会员 回应 回忆 会用 会以 会与 会越 会因
 default	huiyi	会议 回忆 会以 会意 悔意 回以 回译 灰衣 会 回
 default		
@@ -3507,8 +3507,8 @@ default	d	的 得 🉐 地 对 但 等 都 到 多
 default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	di	地 第 低 底 递 敌 弟 的 抵 帝
-default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+default	di	地 第 低 底 递 敌 弟 抵 帝 滴
+default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 default	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 default	diann	点嗯 点 电 店 典 殿 垫 淀 颠 奠
 default	dianna	迪安娜 狄安娜 蒂安娜 迪安纳 点哪 点 电 店 典 殿
@@ -3516,7 +3516,7 @@ default	diannao	电脑 💻 迪安娜 狄安娜 蒂安娜 迪安纳 点哪 点 �
 default		
 default	t	他 她 它 天 图 挺 听 提 太 同
 default	tu	图 土 突 途 徒 涂 吐 兔 秃 屠
-default	tur	突然 土壤 途锐 突入 徒然 土人 兔肉 途人 吐蕊 图
+default	tur	突然 土壤 途锐 突入 徒然 土人 兔肉 途人 吐蕊 兔绒
 default	tura	突然啊 突然 土壤 途锐 突入 徒然 土人 兔肉 途人 吐蕊
 default	turan	突然 徒然 图 土 突 途 徒 涂 吐 兔
 default		
@@ -3528,7 +3528,7 @@ default
 default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hai	还 海 孩 害 嗨 🙋 亥 咳 骸 還
 default	haiz	孩子 👼 还在 还真 海镇 海子 海贼 还占 海中 还早
 default	haizi	孩子 👼 海子 海自 还 海 孩 害 嗨 🙋
@@ -3537,7 +3537,7 @@ default	haizime	孩子么 孩子 👼 海子 海自 还 海 孩 害 嗨
 default	haizimen	孩子们 孩子 👼 海子 海自 还 海 孩 害 嗨
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	g	个 给 跟 更 过 改 该 搞 高 刚
@@ -3563,9 +3563,9 @@ default	fen	分 ¢ 份 粉 纷 奋 氛 焚 粪 芬
 default	feng	风 丰 封 峰 锋 凤 疯 冯 奉 逢
 default	fengz	封装 峰值 疯子 风筝 🪁 风阻 封住 风中 峰中 缝中
 default	fengzh	封装 峰值 风筝 🪁 封住 风中 峰中 缝中 疯转 疯涨
-default	fengzhe	封着 蜂蜇 风 丰 封 峰 锋 凤 疯 冯
-default	fengzhen	缝针 风疹 丰镇 风振 封着 蜂蜇 风 丰 封 峰
-default	fengzheng	风筝 🪁 封着 蜂蜇 风 丰 封 峰 锋 凤
+default	fengzhe	封着 蜂蜇 峰折 风 丰 封 峰 锋 凤 疯
+default	fengzhen	缝针 风疹 丰镇 风振 封针 封着 蜂蜇 峰折 风 丰
+default	fengzheng	风筝 🪁 封着 蜂蜇 峰折 风 丰 封 峰 锋
 default	q	去 其 却 前 且 区 请 全 切 取
 default	qi	其 七 柒 妻 气 器 齐 起 骑 祁
 default	qin	亲 侵 琴 勤 秦 覃 寝 钦 沁 擒
@@ -3584,11 +3584,11 @@ default	baoc	保持 保存 报酬 报仇 爆出 爆仓 爆炒 报错 包车 宝�
 default	baoch	保持 报酬 报仇 爆出 爆炒 包车 宝钗 报出 包抄 包场
 default	baochi	保持 抱持 包吃 鲍翅 包 报 薄 保 宝 爆
 default		
-default	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+default	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 default	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
 default	anj	按键 ⌨️ 安静 🤫 案件 安检 🛂 安吉 按揭 俺家
 default	anji	安吉 氨基 按季 案几 岸基 暗记 暗疾 胺基 按级 按
-default	anjin	暗金 安吉 氨基 按季 案几 岸基 暗记 暗疾 胺基 按级
+default	anjin	暗金 按紧 按斤 安吉 氨基 按季 案几 岸基 暗记 暗疾
 default	anjing	安静 🤫 安井 安靖 暗井 安吉 氨基 按季 案几 岸基
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
@@ -3600,7 +3600,7 @@ default	s	是 上 👆 说 所 随 数 书 📚 三
 default	sh	是 上 👆 说 数 书 📚 生活 谁 时
 default	shi	是 时 十 事 拾 使 市 式 视 饰
 default	shiy	使用 实验 ⚗️ 是有 石油 适应 是要 十一 事业 是由
-default	shiya	是呀 施压 试压 失压 石崖 释压 诗雅 是 时 十
+default	shiya	是呀 施压 试压 失压 石崖 石芽 释压 诗雅 是 时
 default	shiyan	实验 ⚗️ 试验 饰演 食盐 誓言 食言 时延 十堰 失言
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
@@ -3611,11 +3611,11 @@ default	ji	及 即 既 计 急 积 几 暨 季 集
 default	jie	姐 借 饥饿 接 结 🪢 解 节 界 届
 default	jieg	结果 结构 接梗 接过 接管 解构 借给 秸秆 接轨 解雇
 default	jiegu	解雇 借故 接骨 截骨 羯鼓 姐 借 饥饿 接 结
-default	jieguo	结果 接过 结过 借过 揭锅 解雇 借故 接骨 截骨 羯鼓
+default	jieguo	结果 接过 结过 借过 揭锅 接锅 解雇 借故 接骨 截骨
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
@@ -3637,11 +3637,11 @@ default	zhongy	终于 重要 中医 中有 中央 种养 中阳 中药 中原 �
 default	zhongyu	终于 忠于 中雨 重于 种鱼 中鱼 中宇 中域 钟毓 中
 default		
 default	t	他 她 它 天 图 挺 听 提 太 同
-default	to	退欧 脱欧 痛殴 土偶 他 她 它 天 图 挺
+default	to	退欧 脱欧 痛殴 土偶 陶偶 他 她 它 天 图
 default	ton	同 通 统 痛 😧 童 桶 🪣 铜 筒
 default	tong	同 通 统 痛 😧 童 桶 🪣 铜 筒
 default	tongg	通过 🈴 通关 通告 同感 通稿 铜管 同个 佟哥 潼关
-default	tonggu	捅咕 铜鼓 通鼓 通谷 筒骨 同 通 统 痛 😧
+default	tonggu	捅咕 铜鼓 通鼓 通谷 嗵鼓 筒骨 铜觚 同 通 统
 default	tongguo	通过 🈴 铜锅 痛过 同过 通国 捅咕 铜鼓 通鼓 通谷
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
@@ -3657,8 +3657,8 @@ default
 default	k	看 可 🉑 靠 开 快 考 款 卡 烤
 default	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
 default	kao	靠 考 烤 拷 铐 犒 尻 栲 洘 攷
-default	kaos	考试 💯 考生 考上 靠山 烤熟 靠手 烤薯 考索 犒赏
-default	kaosh	考试 💯 考生 考上 靠山 烤熟 靠手 烤薯 烤生蚝 犒赏
+default	kaos	考试 💯 考生 考上 靠山 靠手 烤熟 烤薯 考索 犒赏
+default	kaosh	考试 💯 考生 考上 靠山 靠手 烤熟 烤薯 烤生蚝 犒赏
 default	kaoshi	考试 💯 考室 靠实 烤食 考释 靠 考 烤 拷
 default	w	我 为 握 万 问 外 未 位 无 往
 default	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
@@ -3689,8 +3689,8 @@ default	zhan	展 战 站 占 粘 沾 詹 斩 蘸 湛
 default	zhang	张 长 章 涨 障 掌 账 彰 仗 杖
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	di	地 第 低 底 递 敌 弟 的 抵 帝
-default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+default	di	地 第 低 底 递 敌 弟 抵 帝 滴
+default	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 default	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 default	diany	电影 🎥 电压 电源 🔋 店员 电音 典雅 电一 电仪
 default	dianyi	电一 电仪 电椅 典仪 奠仪 点 电 店 典 殿
@@ -3723,7 +3723,7 @@ default	shui	谁 水 睡 税 说 帨 稅 氺 涗 涚
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	q	去 其 却 前 且 区 请 全 切 取
 default	qi	其 七 柒 妻 气 器 齐 起 骑 祁
@@ -3752,7 +3752,7 @@ default	chan	产 馋 缠 禅 阐 颤 铲 蝉 潺 掺
 default	chang	常 长 场 尝 唱 厂 肠 畅 倡 敞
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 default	haot	好听 嚎啕 豪庭 号啕 好题 浩泰 好疼 好痛 🪼 好图
 default	haoti	好题 好 号 豪 毫 耗 薅 浩 皓 蒿
@@ -3776,7 +3776,7 @@ default	j	就 将 及 叫 九 玖 即 加 ➕ 家
 default	ji	及 即 既 计 急 积 几 暨 季 集
 default	jie	姐 借 饥饿 接 结 🪢 解 节 界 届
 default	jiey	借用 介于 ≬ 节约 戒烟 介意 借由 接应 结语 解压
-default	jieyu	介于 ≬ 结语 结余 节育 解郁 节余 婕妤 界于 劫狱
+default	jieyu	介于 ≬ 结语 结余 节育 解郁 节余 婕妤 界于 洁玉
 default	jieyue	节约 借阅 解约 皆曰 界约 阶跃 节钺 介于 ≬ 结语
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
@@ -3791,7 +3791,7 @@ default	t	他 她 它 天 图 挺 听 提 太 同
 default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	c	从 才 葱 吃 出 次 此 车 成 查
@@ -3800,7 +3800,7 @@ default	chu	出 处 除 ➗ 初 础 触 储 楚 畜
 default	chuf	除非 出发 厨房 处罚 触发 处分 处方 出分 触犯 除法
 default	chufa	出发 处罚 触发 除法 ÷ 初发 触法 出 处 除
 default	chufan	触犯 除烦 初犯 出发 处罚 触发 除法 ÷ 初发 触法
-default	chufang	厨房 处方 出访 初放 储放 初访 出发 处罚 触发 除法
+default	chufang	厨房 处方 出访 初放 储放 初访 出房 出发 处罚 触发
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	li	里 离 理 力 利 梨 🍐 李 立 历
@@ -3842,7 +3842,7 @@ default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 default	yix	一些 一下 以下 一项 医学 💉 一线 异性 一心 一向
 default	yixi	乙烯 以西 依稀 议席 议息 一吸 一夕 一洗 一席 一息
-default	yixia	一下 以下 意下 一夏 遗下 一吓 义侠 乙烯 以西 依稀
+default	yixia	一下 以下 意下 一夏 遗下 一吓 椅下 义侠 乙烯 以西
 default	m	呒 呣
 default	mi	米 密 迷 秘 ㊙️ 蜜 弥 泌 咪 觅
 default	min	民 敏 闽 闵 皿 悯 泯 抿 岷 愍
@@ -3861,14 +3861,14 @@ default	keneng	可能 肯 啃 恳 垦 龈 裉 珢 硍 掯
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
-default	hui	会 回 惠 汇 挥 灰 辉 恢 徽 悔
+default	hui	会 回 惠 汇 挥 灰 辉 悔 徽 恢
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xia	下 👇 夏 虾 🦐 瞎 辖 侠 吓 厦
 default	xiax	下线 吓醒 下限 狭小 下旬 下雪 🌨️ 下学 瞎想 下下
-default	xiaxu	下需 下 👇 夏 虾 🦐 瞎 辖 侠 吓
-default	xiaxue	下雪 🌨️ 下学 下血 夏雪 下 👇 夏 虾 🦐
+default	xiaxu	虾须 下 👇 夏 虾 🦐 瞎 辖 侠 吓
+default	xiaxue	下雪 🌨️ 下学 下血 夏雪 虾须 下 👇 夏 虾
 default	t	他 她 它 天 图 挺 听 提 太 同
 default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 default		
@@ -3913,8 +3913,8 @@ default	yo	哟 唷 喲 嚛 𪠸
 default	you	有 🈶 又 由 右 👉 呦 游 友 油
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
-default	sa	撒 洒 仨 飒 萨 卅 隡 潵 靸 糁
-default	san	三 叁 散 伞 ☂️ 馓 糁 傘 毵 繖
+default	sa	撒 洒 仨 飒 萨 卅 隡 潵 糁 靸
+default	san	三 叁 散 伞 ☂️ 馓 糁 毵 傘 繖
 default	sans	三十 三市 三摄 三岁 三四 三首 三是 三所 三思 三色
 default	sansh	三十 三市 三摄 三首 三是 三叔 三双 三刷 三生 三书
 default	sanshi	三十 三市 三是 三世 散失 三室 三时 三石 三师 三式
@@ -3924,7 +3924,7 @@ default	ge	个 哥 格 各 歌 革 隔 割 🈹 咯
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xu	需 续 许 序 须 虚 绪 徐 旭 恤
-default	xue	学 血 雪 穴 削 薛 靴 鳕 學 噱
+default	xue	学 血 雪 穴 削 薛 靴 學 鳕 噱
 default	xues	学生 🧑‍🎓 学术 学说 雪山 🏔️ 学士 学识 学硕 学神
 default	xuesh	学生 🧑‍🎓 学术 学说 雪山 🏔️ 学生会 学士 学识 学硕
 default	xueshe	学舌 学社 学舍 学 血 雪 穴 削 薛 靴
@@ -4020,7 +4020,7 @@ default	fum	服呒 服 复 府 富 福 负 付 副 幅
 default	fumu	父母 浮木 服 复 府 富 福 负 付 副
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 default	dou	都 豆 🫘 斗 痘 抖 逗 兜 窦 陡
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
@@ -4059,7 +4059,7 @@ default	q	去 其 却 前 且 区 请 全 切 取
 default	qi	其 七 柒 妻 气 器 齐 起 骑 祁
 default	qif	启发 气氛 欺负 起飞 🛫 起伏 气愤 七分 祈福 起付
 default	qife	其份额 启发 气氛 欺负 起飞 🛫 起伏 气愤 七分 祈福
-default	qifei	起飞 🛫 岂非 齐妃 其非 其 七 柒 妻 气
+default	qifei	起飞 🛫 岂非 齐妃 其非 气费 其 七 柒 妻
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
@@ -4070,7 +4070,7 @@ default	wome	我么 我 握 沃 卧 窝 涡 蜗 挝 渥
 default	women	我们 我么 我 握 沃 卧 窝 涡 蜗 挝
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	w	我 为 握 万 问 外 未 位 无 往
@@ -4085,21 +4085,21 @@ default	wangshang	网上 往上 🔼 网商 王上 网尚 网纱 网杀 枉杀 �
 default		
 default	m	呒 呣
 default	ma	吗 马 🐎 码 妈 麻 嘛 玛 骂 蚂
-default	mai	买 卖 麦 脉 迈 埋 霾 買 劢 唛
+default	mai	买 卖 麦 脉 迈 埋 霾 劢 買 唛
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
 default	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	du	度 ° 读 独 毒 都 督 赌 肚 杜
 default	duo	多 夺 朵 躲 剁 堕 惰 哆 咄 垛
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 default	don	动 东 懂 冬 董 洞 🕳️ 冻 栋 咚
 default	dong	动 东 懂 冬 董 洞 🕳️ 冻 栋 咚
 default	dongx	东西 洞穴 动向 东线 洞悉 动心 动效 动线 东兴 东行
@@ -4142,7 +4142,7 @@ default	b	把 吧 被 爸 比 八 不 并 本 办
 default	bu	不 部 布 步 补 捕 怖 哺 卜 簿
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 default	t	他 她 它 天 图 挺 听 提 太 同
 default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
@@ -4150,12 +4150,12 @@ default
 default	x	下 👇 想 小 先 新 🆕 写 学 选
 default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xih	喜欢 😻 喜好 细化 稀罕 熄火 西湖 西环 嘻哈 西化
-default	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 浠湖 系
+default	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 洗壶 浠湖
 default	xihua	细化 西化 细滑 系花 西画 西华 洗化 习画 惜花 戏画
 default	xihuan	喜欢 😻 西环 西湖岸 西幻 洗换 细化 西化 细滑 系花
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	w	我 为 握 万 问 外 未 位 无 往
@@ -4168,10 +4168,10 @@ default	wanshan	完善 丸山 晚膳 万山 万善 纨扇 玩啥 完杀 玩沙 �
 default	wanshang	晚上 🌃 腕上 玩赏 玩上 万商 腕伤 玩啥 完杀 玩沙
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
-default	sa	撒 洒 仨 飒 萨 卅 隡 潵 靸 糁
-default	san	三 叁 散 伞 ☂️ 馓 糁 傘 毵 繖
+default	sa	撒 洒 仨 飒 萨 卅 隡 潵 糁 靸
+default	san	三 叁 散 伞 ☂️ 馓 糁 毵 傘 繖
 default	sanb	三本 散步 三杯 三遍 三步 三部 三百 散布 散播 三包
-default	sanbu	散步 三步 三部 散布 三不 三 叁 散 伞 ☂️
+default	sanbu	散步 三步 三部 散布 三不 伞布 三 叁 散 伞
 default	q	去 其 却 前 且 区 请 全 切 取
 default	qi	其 七 柒 妻 气 器 齐 起 骑 祁
 default	qin	亲 侵 琴 勤 秦 覃 寝 钦 沁 擒
@@ -4192,7 +4192,7 @@ default	su	速 素 苏 诉 塑 宿 俗 酥 肃 稣
 default	suo	所 索 缩 锁 琐 梭 唆 娑 羧 唢
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
@@ -4208,7 +4208,7 @@ default	sh	是 上 👆 说 数 书 📚 生活 谁 时
 default	shi	是 时 十 事 拾 使 市 式 视 饰
 default	shiq	时期 事情 失去 使其 市区 湿气 士气 事前 逝去 实权
 default	shiqi	时期 使其 湿气 士气 十七 石器 视其 时起 时气 拾起
-default	shiqin	侍寝 事亲 世亲 时期 使其 湿气 士气 十七 石器 视其
+default	shiqin	侍寝 事亲 世亲 试琴 时期 使其 湿气 士气 十七 石器
 default	shiqing	事情 实情 诗情 世情 世青 石青 石清 世卿 十顷 食顷
 default		
 default	w	我 为 握 万 问 外 未 位 无 往
@@ -4224,7 +4224,7 @@ default	yiho	以后哦 以后 遗憾 疑惑 😕 一会 一行 一号 已回 一
 default	yihou	以后 移后 蚁后 一候 一吼 疫后 以 一 已 壹
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
@@ -4248,7 +4248,7 @@ default	xingq	兴趣 星球 星期 兴起 性侵 性情 行权 兴全 性强 型
 default	xingqi	星期 兴起 刑期 行期 腥气 行乞 行气 性器 行棋 姓祁
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 default	dou	都 豆 🫘 斗 痘 抖 逗 兜 窦 陡
 default		
 default	q	去 其 却 前 且 区 请 全 切 取
@@ -4284,7 +4284,7 @@ default	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	du	度 ° 读 独 毒 都 督 赌 肚 杜
@@ -4313,7 +4313,7 @@ default	fan	反 返 饭 范 翻 犯 泛 烦 凡 繁
 default	fang	放 方 房 防 访 仿 肪 芳 纺 坊
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
@@ -4321,7 +4321,7 @@ default	zh	中 这 之后 最后 只 找 知乎 展 真 种
 default	zhu	祝 ㊗️ 住 朱 主 煮 注 助 著 筑
 default	zhuo	桌 着 卓 捉 灼 浊 拙 酌 镯 啄
 default	zhuoz	桌子 着重 着装 捉住 卓展 濯足 再或者 卓志 镯子 中火煮
-default	zhuozi	桌子 镯子 卓资 桌 着 卓 捉 灼 浊 拙
+default	zhuozi	桌子 镯子 卓资 捉子 啄籽 桌 着 卓 捉 灼
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
 default	sh	是 上 👆 说 数 书 📚 生活 谁 时
@@ -4346,7 +4346,7 @@ default	ge	个 哥 格 各 歌 革 隔 割 🈹 咯
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	yo	哟 唷 喲 嚛 𪠸
@@ -4375,7 +4375,7 @@ default	y	也 有 🈶 与 用 要 以 一 月 🈷️
 default	ya	呀 亚 压 牙 雅 鸭 涯 崖 丫 鸦
 default	yao	要 药 邀 腰 摇 谣 耀 姚 咬 遥
 default		
-default	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+default	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 default	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
 default	ans	暗示 🎗️ 按时 暗杀 按说 安上 暗算 岸上 暗色 安帅
 default	ansh	暗示 🎗️ 按时 暗杀 按说 安上 岸上 安帅 安生 安神
@@ -4397,11 +4397,11 @@ default	renw	认为 任务 人物 人文 人为 人王 人外 壬烷 人无 任�
 default	renwu	任务 人物 人无 人武 壬午 仁武 人 任 认 仁
 default	w	我 为 握 万 问 外 未 位 无 往
 default	wa	哇 瓦 挖 娃 蛙 袜 洼 娲 佤 窊
-default	wai	外 歪 崴 喎 呙 竵 㖞 咼 瀤 㗏
-default	waim	外呒 外 歪 崴 喎 呙 竵 㖞 咼 瀤
-default	waimi	外米 外 歪 崴 喎 呙 竵 㖞 咼 瀤
-default	waimia	外米啊 外 歪 崴 喎 呙 竵 㖞 咼 瀤
-default	waimian	外面 外 歪 崴 喎 呙 竵 㖞 咼 瀤
+default	wai	外 歪 崴 喎 呙 竵 𠰻 顡 㨤 䠿
+default	waim	外呒 外 歪 崴 喎 呙 竵 𠰻 顡 㨤
+default	waimi	外米 外 歪 崴 喎 呙 竵 𠰻 顡 㨤
+default	waimia	外米啊 外 歪 崴 喎 呙 竵 𠰻 顡 㨤
+default	waimian	外面 外 歪 崴 喎 呙 竵 𠰻 顡 㨤
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
@@ -4413,7 +4413,7 @@ default	feng	风 丰 封 峰 锋 凤 疯 冯 奉 逢
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
 default	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
@@ -4429,7 +4429,7 @@ default	meitia	媒体啊 媒体 美体 没提 每题 没 美 每 媒 妹
 default	meitian	每天 梅田 没填 煤田 媒体啊 媒体 美体 没提 每题 没
 default		
 default	d	的 得 🉐 地 对 但 等 都 到 多
-default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+default	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 default	dou	都 豆 🫘 斗 痘 抖 逗 兜 窦 陡
 default		
 default	l	了 来 里 乐 啦 拉 连 类 离 老
@@ -4437,13 +4437,13 @@ default	li	里 离 理 力 利 梨 🍐 李 立 历
 default	lia	俩 倆 里 离 理 力 利 梨 🍐 李
 default	lian	连 练 联 脸 链 恋 立案 炼 离岸 李安
 default	lianx	联系 连续 练习 联想 脸型 连线 怜惜 脸相 联星 练胸
-default	lianxi	联系 练习 怜惜 联席 濂溪 莲溪 连 练 联 脸
+default	lianxi	联系 练习 怜惜 联席 濂溪 莲溪 连锡 连 练 联
 default		
 default	s	是 上 👆 说 所 随 数 书 📚 三
 default	sh	是 上 👆 说 数 书 📚 生活 谁 时
 default	shu	数 书 📚 术 属 述 输 熟 树 舒
 default	shuf	舒服 束缚 书法 书房 抒发 薯粉 书封 书风 叔父 疏风
-default	shufa	书法 抒发 术法 束发 梳发 数 书 📚 术 属
+default	shufa	书法 抒发 术法 束发 梳发 竖法 数 书 📚 术
 default	z	在 再 载 灾 中 这 做 最 则 只
 default	zh	中 这 之后 最后 只 找 知乎 展 真 种
 default	zhe	这 者 着 折 浙 哲 遮 褶 這 蔗
@@ -4454,14 +4454,14 @@ default	j	就 将 及 叫 九 玖 即 加 ➕ 家
 default	ji	及 即 既 计 急 积 几 暨 季 集
 default	jia	加 ➕ 家 价 架 假 佳 驾 甲 夹
 default	jiag	价格 架构 加工 加个 嫁给 加固 加盖 加过 家狗 甲骨
-default	jiage	价格 加个 家哥 贾哥 嫁个 架个 家鸽 加 ➕ 家
+default	jiage	价格 加个 家哥 贾哥 嫁个 佳格 架个 家鸽 加 ➕
 default		
 default	b	把 吧 被 爸 比 八 不 并 本 办
 default	bi	比 必 毕 避 币 笔 🖊️ 逼 闭 鼻
 default	bij	比较 毕竟 笔记 📔 必将 笔尖 ✒️ 逼近 比价 鼻尖
 default	biji	笔记 📔 笔迹 逼急 碧姬 比及 闭集 避忌 碧鸡 比
-default	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲 鼻痂 臂架
-default	bijiao	比较 必叫 比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲
+default	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 壁架 闭架 鼻甲
+default	bijiao	比较 必叫 笔胶 逼叫 比价 笔记啊 必加 币价 比甲 笔架
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
@@ -4473,7 +4473,7 @@ default	qin	亲 侵 琴 勤 秦 覃 寝 钦 沁 擒
 default	qing	请 情 清 轻 青 庆 倾 卿 擎 顷
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	x	下 👇 想 小 先 新 🆕 写 学 选
@@ -4493,7 +4493,7 @@ default	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 default	xia	下 👇 夏 虾 🦐 瞎 辖 侠 吓 厦
 default	xiac	下次 下场 下车 瑕疵 下沉 下层 下垂 瞎扯 夏朝 下床
 default	xiach	下场 下车 下沉 下垂 瞎扯 夏朝 下床 下船 下厨 下陈
-default	xiache	下车 瞎扯 下 👇 夏 虾 🦐 瞎 辖 侠
+default	xiache	下车 瞎扯 下撤 下 👇 夏 虾 🦐 瞎 辖
 default	w	我 为 握 万 问 外 未 位 无 往
 default	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
 default		
@@ -4523,7 +4523,7 @@ default	w	我 为 握 万 问 外 未 位 无 往
 default	wu	无 五 伍 吴 武 务 吾 勿 午 误
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
-default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+default	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 default	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 default	t	他 她 它 天 图 挺 听 提 太 同
 default	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
@@ -4585,7 +4585,7 @@ default	dajia	大家 打架 🤼‍♂️ 打假 打击啊 大忌啊 大驾 大�
 default		
 default	h	和 好 会 后 或 还 很 回 厚 花
 default	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+default	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 default		
 default	g	个 给 跟 更 过 改 该 搞 高 刚
 default	ga	尬 咖 噶 嘎 伽 旮 尕 钆 尜 轧
@@ -4613,18 +4613,18 @@ default	zh	中 这 之后 最后 只 找 知乎 展 真 种
 default	zhu	祝 ㊗️ 住 朱 主 煮 注 助 著 筑
 default		
 default	z	在 再 载 灾 中 这 做 最 则 只
-default	za	咋 杂 砸 匝 扎 咱 咂 臜 拶 雑
+default	za	咋 杂 砸 匝 扎 咱 咂 臜 雑 拶
 default	zai	在 再 载 灾 仔 宰 栽 哉 崽 甾
 default		
 default	n	嗯 㕶 𠮾
 default	no	嗯哦 嗯 㕶 𠮾
-default	non	弄 农 浓 脓 侬 哝 秾 𬪩 濃 農
-default	nong	弄 农 浓 脓 侬 哝 秾 𬪩 濃 農
+default	non	弄 农 浓 脓 侬 哝 秾 𬪩 濃 挵
+default	nong	弄 农 浓 脓 侬 哝 秾 𬪩 濃 挵
 default	nongc	农村 农场 弄出 弄成 浓稠 浓醇 农残 农畜 浓茶 弄错
 default	nongcu	弄粗 弄 农 浓 脓 侬 哝 秾 𬪩 濃
 default	nongcun	农村 弄 农 浓 脓 侬 哝 秾 𬪩 濃
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
-fuzzy	wx	我想 微信 文学 文献 威胁 危险 ⚡ 无限 无需 卫星
+fuzzy	wx	我想 微信 文学 文献 威胁 危险 ⚡ 无限 无须 卫星
 fuzzy	wxq	微信群 我想起 玩下去 我想去 我想请 我心情 外星球 我下去 我先前 伪需求
 fuzzy	s	是 上 👆 说 所 随 数 书 📚 三
 fuzzy	sj	时间 数据 设计 世界 🌍 手机 📱 实际 事件 书籍
@@ -4634,7 +4634,7 @@ fuzzy	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
 fuzzy	wox	我想 我先 我写 我县 我校 我选 我学 卧雪 我心 我乡
 fuzzy	woxq	我想起 我想去 我想请 我心情 我下去 我先前 我相亲 我想求 我先去 我嫌弃
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
-fuzzy	wx	我想 微信 文学 文献 威胁 危险 ⚡ 无限 无需 卫星
+fuzzy	wx	我想 微信 文学 文献 威胁 危险 ⚡ 无限 无须 卫星
 fuzzy	wxi	维系 惋惜 无锡 吻戏 往西 温习 婉兮 往昔 皖系 吴曦
 fuzzy	wxia	往下 🔽 武侠 无暇 问下 文夏 玩下 晚霞 弯下 微瑕
 fuzzy	wxian	文献 危险 ⚡ 无限 我先 我县 无线 🛜 外线 网线
@@ -4689,7 +4689,7 @@ fuzzy	zho	中欧 择偶 作呕 种藕 在哦 在 再 载 灾 中
 fuzzy	zhon	中 种 总 重 众 终 钟 综 宗 踪
 fuzzy	zhong	中 种 总 重 众 终 钟 综 宗 踪
 fuzzy	zhongg	中国 ¥ 总共 总管 总归 终归 忠告 中古 中共 纵观
-fuzzy	zhonggu	中古 钟鼓 中谷 忠骨 终古 纵谷 中 种 总 重
+fuzzy	zhonggu	中古 钟鼓 中谷 忠骨 终古 纵骨 纵谷 中 种 总
 fuzzy	zhongguo	中国 ¥ 种过 重过 种果 中过 中果 中古 钟鼓 中谷
 fuzzy	zhongguor	中国人 中国日 中国热 中国 ¥ 中国国 种过 重过 在红果 种果
 fuzzy	c	从 才 葱 吃 出 次 此 车 成 查
@@ -4699,7 +4699,7 @@ fuzzy	chan	参 餐 产 残 惨 馋 缠 禅 灿 阐
 fuzzy	chang	常 长 场 藏 仓 尝 唱 苍 舱 厂
 fuzzy	changa	常啊 常 长 场 藏 仓 尝 唱 苍 舱
 fuzzy	changan	长按 长安 常 长 场 藏 仓 尝 唱 苍
-fuzzy	changanj	长安街 长安居 长安君 长按 长安 查纳甘 长安呢 长安女 长安宁 常爱
+fuzzy	changanj	长安街 长安居 长安君 铲干净 长按 长安 查纳甘 长安呢 长安女 长安宁
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xia	下 👇 夏 虾 🦐 瞎 辖 侠 吓 厦
@@ -4716,7 +4716,7 @@ fuzzy	fa	发 法 乏 罚 伐 阀 筏 發 珐 砝
 fuzzy	fan	反 返 饭 范 翻 犯 泛 烦 凡 繁
 fuzzy	fang	放 方 房 防 访 仿 肪 芳 纺 坊
 fuzzy	fanga	放啊 放 方 房 防 访 仿 肪 芳 纺
-fuzzy	fangan	方案 反感 放 方 房 防 访 仿 肪 芳
+fuzzy	fangan	方案 反感 返干 放 方 房 防 访 仿 肪
 fuzzy	j	就 将 及 叫 九 玖 即 加 ➕ 家
 fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
 fuzzy	jia	加 ➕ 家 价 架 假 佳 驾 甲 夹
@@ -4736,7 +4736,7 @@ fuzzy	xiane	限额 险恶 咸鹅 先 现 线 🧵 显 西安 险
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zg	这个 中国 ¥ 整个 足够 最高 做过 做个 找个 主管
 fuzzy	zgr	中国人 这个人 整个人 张国荣 在个人 中国日 找个人 照顾人 整过容 撰稿人
-fuzzy	zgrm	中国人民 扎根人民 争冠热门 植根人民 祖国人民 最高人民 中国人 这个人 整个人 张国荣
+fuzzy	zgrm	中国人民 扎根人民 争冠热门 植根人民 祖国人民 最高人民 中国人民大学 中国人 这个人 整个人
 fuzzy	b	把 吧 被 爸 比 八 不 并 本 办
 fuzzy	bj	比较 毕竟 不仅 北京 笔记 📔 背景 编辑 编剧 布局
 fuzzy	bjd	比较多 比较大 比较低 北京的 背景的 不觉得 不见得 不记得 悲剧的 不间断
@@ -4760,9 +4760,9 @@ fuzzy	ga	尬 咖 噶 嘎 伽 旮 尕 钆 尜 轧
 fuzzy	gan	干 感 敢 赶 甘 肝 杆 橄 赣 竿
 fuzzy	gang	刚 港 钢 岗 纲 冈 杠 缸 肛 罡
 fuzzy	ganga	尴尬 🫢 刚 港 钢 岗 纲 冈 杠 缸
-fuzzy	gangan	港安 敢干 干干 赶赶 尴尬 🫢 刚 港 钢 岗
+fuzzy	gangan	港安 敢干 干干 赶赶 杆感 尴尬 🫢 刚 港 钢
 fuzzy	gangang	尴尬嗯 尴尬 🫢 刚 港 钢 岗 纲 冈 杠
-fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 fuzzy	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
 fuzzy	ana	阿娜 按 安 案 暗 俺 岸 氨 黯 胺
 fuzzy	anan	暗暗 阿楠 阿南 阿难 阿娜 按 安 案 暗 俺
@@ -4792,11 +4792,11 @@ fuzzy	zho	中欧 择偶 作呕 种藕 在哦 在 再 载 灾 中
 fuzzy	zhon	中 种 总 重 众 终 钟 综 宗 踪
 fuzzy	zhong	中 种 总 重 众 终 钟 综 宗 踪
 fuzzy	zhongh	综合 总会 总和 中华 纵横 中行 终会 钟会 中汇 重活
-fuzzy	zhonghu	中户 中湖 中 种 总 重 众 终 钟 综
-fuzzy	zhonghua	中华 种花 宗华 重话 中化 钟华 中户 中湖 中 种
+fuzzy	zhonghu	中户 中湖 重呼 中 种 总 重 众 终 钟
+fuzzy	zhonghua	中华 种花 宗华 重话 中化 钟华 中户 中湖 重呼 中
 fuzzy	zhonghuar	中国华融 种花人 中华 种花 宗华 中国话 中国画 藏红花 中国化 重话
-fuzzy	zhonghuare	中华热 中华 种花 宗华 重话 中化 钟华 中户 中湖 中
-fuzzy	zhonghuaren	种花人 中华 种花 宗华 重话 中化 钟华 中户 中湖 中
+fuzzy	zhonghuare	中华热 中华 种花 宗华 重话 中化 钟华 中户 中湖 重呼
+fuzzy	zhonghuaren	种花人 中华 种花 宗华 重话 中化 钟华 中户 中湖 重呼
 fuzzy	zhonghuarenm	中华人呒 种花人 中华 种花 宗华 重话 中化 钟华 中户 中湖
 fuzzy	zhonghuarenmi	中华人米 种花人 中华 种花 宗华 重话 中化 钟华 中户 中湖
 fuzzy	zhonghuarenmin	中华人民 中华人民共和国 种花人 中华 种花 宗华 重话 中化 钟华 中户
@@ -4859,7 +4859,7 @@ fuzzy	s	是 上 👆 说 所 随 数 书 📚 三
 fuzzy	sa	啥 杀 撒 沙 傻 洒 莎 砂 仨 飒
 fuzzy	san	三 山 ⛰️ 叁 散 伞 ☂️ 善 删 闪
 fuzzy	sanb	三本 散步 三杯 三遍 三步 三部 三百 扇贝 闪避 散布
-fuzzy	sanbu	散步 三步 三部 散布 三不 删不 彡部 三 山 ⛰️
+fuzzy	sanbu	散步 三步 三部 散布 三不 伞布 苫布 删不 彡部 三
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
 fuzzy	zhe	这 则 者 着 折 择 责 泽 啧 浙
@@ -4876,8 +4876,8 @@ fuzzy	b	把 吧 被 爸 比 八 不 并 本 办
 fuzzy	bi	比 必 毕 避 币 笔 🖊️ 逼 闭 鼻
 fuzzy	bij	比较 毕竟 笔记 📔 必将 笔尖 ✒️ 逼近 比价 鼻尖
 fuzzy	biji	笔记 📔 笔迹 逼急 碧姬 比及 闭集 避忌 碧鸡 比
-fuzzy	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲 鼻痂 臂架
-fuzzy	bijiao	比较 必叫 比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲
+fuzzy	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 壁架 闭架 鼻甲
+fuzzy	bijiao	比较 必叫 笔胶 逼叫 比价 笔记啊 必加 币价 比甲 笔架
 fuzzy		
 fuzzy	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
 fuzzy	fu	服 复 府 富 福 负 付 副 幅 符
@@ -4919,12 +4919,12 @@ fuzzy	xiang	想 相 向 像 项 香 响 象 享 乡
 fuzzy		
 fuzzy	m	呒 呣
 fuzzy	ma	吗 马 🐎 码 妈 麻 嘛 玛 骂 蚂
-fuzzy	mai	买 卖 麦 脉 迈 埋 霾 買 劢 唛
+fuzzy	mai	买 卖 麦 脉 迈 埋 霾 劢 買 唛
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yit	一天 一条 一套 一台 一同 意图 一体 一头 一坨 一听
-fuzzy	yita	以他 一塔 以 一 已 壹 乙 姨 意 宜
+fuzzy	yita	以他 一塔 易塌 以 一 已 壹 乙 姨 意
 fuzzy	yitai	一台 一胎 以太 姨太 仪态 亿台 一抬 意态 怡泰 以
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
@@ -4932,8 +4932,8 @@ fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xin	新 🆕 心 信 辛 欣 薪 芯 馨 昕
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	di	地 第 低 底 递 敌 弟 的 抵 帝
-fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+fuzzy	di	地 第 低 底 递 敌 弟 抵 帝 滴
+fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 fuzzy	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 fuzzy	diann	点嗯 点 电 店 典 殿 垫 淀 颠 奠
 fuzzy	dianna	迪安娜 狄安娜 蒂安娜 迪安纳 点哪 点 电 店 典 殿
@@ -4948,12 +4948,12 @@ fuzzy
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
 fuzzy	dax	大学 大小 大型 🦣 大象 🐘 大虾 大笑 😄 打新
-fuzzy	daxu	大虚 打 大 达 答 搭 嗒 達 妲 瘩
-fuzzy	daxue	大学 大雪 大穴 大削 大虚 打 大 达 答 搭
+fuzzy	daxu	大虚 打虚 打 大 达 答 搭 嗒 達 妲
+fuzzy	daxue	大学 大雪 大穴 大削 大虚 打虚 打 大 达 答
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xu	需 续 许 序 须 虚 绪 徐 旭 恤
-fuzzy	xue	学 血 雪 穴 削 薛 靴 鳕 學 噱
+fuzzy	xue	学 血 雪 穴 削 薛 靴 學 鳕 噱
 fuzzy	xuex	学习 📚 学校 🏫 学学 血型 🅰️ 血腥 血性 血洗
 fuzzy	xuexi	学习 📚 血洗 学系 学戏 学 血 雪 穴 削
 fuzzy		
@@ -4990,17 +4990,17 @@ fuzzy	cai	才 菜 拆 财 采 柴 差 材 彩 钗
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 fuzzy	haoc	好处 号称 好吃 😋 好车 好菜 豪车 好穿 好差 好扯
 fuzzy	haoch	好处 号称 好吃 😋 好车 好菜 豪车 好穿 好差 好扯
 fuzzy	haochi	好吃 😋 好词 皓齿 好 号 豪 毫 耗 薅
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
-fuzzy	hui	会 回 惠 汇 挥 灰 辉 恢 徽 悔
+fuzzy	hui	会 回 惠 汇 挥 灰 辉 悔 徽 恢
 fuzzy	huiy	会有 会议 会员 回应 回忆 会用 会以 会与 会越 会因
 fuzzy	huiyi	会议 回忆 会以 会意 悔意 回以 回译 灰衣 会 回
 fuzzy		
@@ -5069,7 +5069,7 @@ fuzzy	j	就 将 及 叫 九 玖 即 加 ➕ 家
 fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
 fuzzy	jic	基础 几次 继承 机场 基层 集成 几场 极差 挤出 鸡翅
 fuzzy	jich	基础 几次 继承 机场 基层 集成 几场 极差 挤出 鸡翅
-fuzzy	jicha	极差 稽查 级差 基差 冀察 缉查 绩差 几茬 及 即
+fuzzy	jicha	极差 稽查 级差 基差 冀察 缉查 绩差 几茬 机插 及
 fuzzy	jichan	急产 几餐 饥餐 极差 稽查 级差 基差 冀察 缉查 绩差
 fuzzy	jichang	机场 几场 机舱 集藏 鸡场 机厂 饥肠 极长 鸡肠 集场
 fuzzy		
@@ -5080,7 +5080,7 @@ fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xie	写 些 谢 协 鞋 械 蟹 🦀 携 泄
 fuzzy	xiex	谢谢 写下 些许 谐星 写写 写信 楔形 谢逊 斜线 卸下
 fuzzy	xiexi	歇息 写 些 谢 协 鞋 械 蟹 🦀 携
-fuzzy	xiexie	谢谢 写写 歇歇 写些 斜斜 泄泻 谢燮 歇息 写 些
+fuzzy	xiexie	谢谢 写写 歇歇 写些 斜斜 泄泻 谢燮 斜楔 歇息 写
 fuzzy		
 fuzzy	n	嗯 㕶 𠮾
 fuzzy	ni	你 泥 拟 腻 逆 尼 妮 匿 倪 昵
@@ -5203,11 +5203,11 @@ fuzzy	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
 fuzzy	li	里 离 理 力 利 梨 🍐 李 立 历
-fuzzy	liu	六 陆 刘 留 流 柳 浏 瘤 溜 硫
+fuzzy	liu	六 刘 留 流 柳 浏 瘤 陆 溜 硫
 fuzzy	liul	流量 浏览 流泪 溜了 流浪 榴莲 留恋 流利 遛了 琉璃
 fuzzy	liuli	流利 琉璃 流离 六里 瑠璃 六礼 六厘 六粒 留力 留利
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
@@ -5230,8 +5230,8 @@ fuzzy	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
 fuzzy	kan	看 刊 堪 砍 槛 坎 侃 勘 龛 嵌
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	di	地 第 低 底 递 敌 弟 的 抵 帝
-fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+fuzzy	di	地 第 低 底 递 敌 弟 抵 帝 滴
+fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 fuzzy	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 fuzzy	diany	电影 🎥 电压 电源 🔋 店员 电音 典雅 电一 电仪
 fuzzy	dianyi	电一 电仪 电椅 典仪 奠仪 点 电 店 典 殿
@@ -5259,11 +5259,11 @@ fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
 fuzzy	jie	姐 借 饥饿 接 结 🪢 解 节 界 届
 fuzzy	jieg	结果 结构 接梗 接过 接管 解构 借给 秸秆 接轨 解雇
 fuzzy	jiegu	解雇 借故 接骨 截骨 羯鼓 姐 借 饥饿 接 结
-fuzzy	jieguo	结果 接过 结过 借过 揭锅 解雇 借故 接骨 截骨 羯鼓
+fuzzy	jieguo	结果 接过 结过 借过 揭锅 接锅 解雇 借故 接骨 截骨
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	m	呒 呣
 fuzzy	ma	吗 马 🐎 码 妈 麻 嘛 玛 骂 蚂
@@ -5283,7 +5283,7 @@ fuzzy	jin	进 金 近 今 仅 紧 尽 津 禁 🈲
 fuzzy	jinn	进嗯 进 金 近 今 仅 紧 尽 津 禁
 fuzzy	jinni	金泥 金猊 进 金 近 今 仅 紧 尽 津
 fuzzy	jinnia	金泥啊 金泥 金猊 进 金 近 今 仅 紧 尽
-fuzzy	jinnian	今年 近年 金泥 金猊 进 金 近 今 仅 紧
+fuzzy	jinnian	今年 近年 紧捻 金泥 金猊 进 金 近 今 仅
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
@@ -5291,7 +5291,7 @@ fuzzy
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	ye	也 业 夜 野 叶 页 液 爷 耶 冶
 fuzzy	yej	也就 业绩 业界 也叫 也将 夜间 野鸡 夜景 🌉 也即
-fuzzy	yeji	业绩 野鸡 也即 叶集 夜机 也 业 夜 野 叶
+fuzzy	yeji	业绩 野鸡 也即 叶集 夜机 液击 也 业 夜 野
 fuzzy		
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	ze	这 则 者 着 折 择 责 泽 啧 浙
@@ -5316,7 +5316,7 @@ fuzzy	zhu	组 祝 ㊗️ 住 足 族 租 朱 主 煮
 fuzzy	zhuy	主要 注意 ☝️ 足以 住院 主页 主意 💡 主演 主义
 fuzzy	zhuyi	注意 ☝️ 足以 主意 💡 主义 逐一 族裔 足矣 助益
 fuzzy		
-fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 fuzzy	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
 fuzzy	anq	安全 🛟 案情 按其 按期 安琪 安庆 暗器 氨气 暗棋
 fuzzy	anqu	俺去 暗渠 暗区 按 安 案 暗 俺 岸 氨
@@ -5347,7 +5347,7 @@ fuzzy	zhunquexing	准确性 准确 准 尊 遵 準 樽 谆 鳟 肫
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
@@ -5410,7 +5410,7 @@ fuzzy	ch	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	chu	出 处 粗 除 ➗ 初 促 醋 簇 猝
 fuzzy	chuc	出场 出差 储存 处处 出处 出错 粗糙 出彩 促成 初次
 fuzzy	chuch	出场 出差 储存 处处 出处 出错 粗糙 出彩 促成 初次
-fuzzy	chucha	出岔 初查 出 处 粗 除 ➗ 初 促 醋
+fuzzy	chucha	出岔 初查 储茶 粗差 出 处 粗 除 ➗ 初
 fuzzy	chuchai	出差 出彩 出菜 初裁 粗菜 出 处 粗 除 ➗
 fuzzy		
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
@@ -5440,7 +5440,7 @@ fuzzy	fang'a	放啊 放 方 房 防 访 仿 肪 芳 纺
 fuzzy	fang'an	方案 放 方 房 防 访 仿 肪 芳 纺
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hai	还 海 孩 害 嗨 🙋 亥 咳 骸 還
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
@@ -5479,7 +5479,7 @@ fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xia	下 👇 夏 虾 🦐 瞎 辖 侠 吓 厦
 fuzzy	xiay	下游 下雨 🌧️ 下一 下有 狭义 下呀 下移 侠义 下药
-fuzzy	xiayu	下雨 🌧️ 夏雨 下狱 夏禹 辖域 夏宇 虾鱼 下愚 下
+fuzzy	xiayu	下雨 🌧️ 夏雨 下狱 夏禹 辖域 夏宇 虾鱼 下愚 夏羽
 fuzzy		
 fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
 fuzzy	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
@@ -5506,7 +5506,7 @@ fuzzy
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xih	喜欢 😻 喜好 细化 稀罕 熄火 西湖 西环 嘻哈 西化
-fuzzy	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 浠湖 系
+fuzzy	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 洗壶 浠湖
 fuzzy	xihua	细化 西化 细滑 系花 西画 西华 洗化 习画 惜花 戏画
 fuzzy	xihuan	喜欢 😻 西环 西湖岸 西幻 洗换 细化 西化 细滑 系花
 fuzzy		
@@ -5573,7 +5573,7 @@ fuzzy	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
 fuzzy	kai	开 凯 慨 嘅 楷 恺 铠 揩 锴 開
 fuzzy	kais	开始 🔛 开设 楷书 开水 开锁 🔓 开上 开撕 恺撒
 fuzzy	kaish	开始 🔛 开设 楷书 开水 开锁 🔓 开上 开撕 恺撒
-fuzzy	kaishi	开始 🔛 开撕 开市 开示 开式 开释 揩拭 凯氏 开
+fuzzy	kaishi	开始 🔛 开撕 开市 开示 开式 开释 揩拭 凯氏 凯斯
 fuzzy		
 fuzzy	k	看 可 🉑 靠 开 快 考 款 卡 烤
 fuzzy	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
@@ -5605,15 +5605,15 @@ fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	di	地 第 低 底 递 敌 弟 的 抵 帝
-fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+fuzzy	di	地 第 低 底 递 敌 弟 抵 帝 滴
+fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 fuzzy	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 fuzzy	dianh	电话 ☎️ 电荷 点火 点后 电弧 点会 电汇 点红 滇红
 fuzzy	dianhu	电弧 佃户 点 电 店 典 殿 垫 淀 颠
 fuzzy	dianhua	电话 ☎️ 点化 电化 碘化 点画 店花 垫话 点花 电弧
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 fuzzy	haom	好呒 好 号 豪 毫 耗 薅 浩 皓 蒿
 fuzzy	haoma	好吗 号码 好嘛 好麻 好马 好 号 豪 毫 耗
@@ -5636,8 +5636,8 @@ fuzzy	yo	哟 唷 喲 嚛 𪠸
 fuzzy	you	有 🈶 又 由 右 👉 呦 游 友 油
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	di	地 第 低 底 递 敌 弟 的 抵 帝
-fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+fuzzy	di	地 第 低 底 递 敌 弟 抵 帝 滴
+fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 fuzzy	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 fuzzy		
 fuzzy	g	个 给 跟 更 过 改 该 搞 高 刚
@@ -5692,7 +5692,7 @@ fuzzy	b	把 吧 被 爸 比 八 不 并 本 办
 fuzzy	ba	把 吧 爸 八 扒 捌 巴 拔 霸 罢
 fuzzy	bao	包 报 薄 保 宝 爆 暴 抱 堡 曝
 fuzzy	baoh	保护 🪬 包含 ∋ 饱和 爆火 爆红 饱含 包好 包涵
-fuzzy	baohu	保护 🪬 保户 宝湖 包 报 薄 保 宝 爆
+fuzzy	baohu	保护 🪬 保户 宝湖 爆护 报胡 包 报 薄 保
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
@@ -5701,7 +5701,7 @@ fuzzy	huan	换 还 欢 环 患 缓 湖岸 幻 唤 桓
 fuzzy	huanj	环境 缓解 环节 幻觉 幻境 换季 换机 缓缴 还击 还价
 fuzzy	huanji	换季 换机 还击 缓急 换 还 欢 环 患 缓
 fuzzy	huanjin	换进 换季 换机 还击 缓急 换 还 欢 环 患
-fuzzy	huanjing	环境 幻境 环京 幻镜 换景 幻景 换季 换机 还击 缓急
+fuzzy	huanjing	环境 幻境 环京 幻镜 换景 幻景 换镜 换季 换机 还击
 fuzzy	r	人 让 日 如 任 认 入 若 鈤 肉
 fuzzy	ru	如 入 乳 辱 儒 汝 茹 蠕 孺 濡
 fuzzy	rua	挼 入啊 如 入 乳 辱 儒 汝 茹 蠕
@@ -5785,7 +5785,7 @@ fuzzy	jianyi	建议 简易 检疫 坚毅 简意 减一 简一 健一 谏议 建�
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yo	哟 唷 喲 嚛 𪠸
@@ -5851,7 +5851,7 @@ fuzzy	jiaotong	交通 🚸 绞痛 脚痛 教统 焦桐 狡童 胶桶 叫 交
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
 fuzzy	fa	发 法 乏 罚 伐 阀 筏 發 珐 砝
@@ -5860,7 +5860,7 @@ fuzzy	fang	放 方 房 防 访 仿 肪 芳 纺 坊
 fuzzy	fangb	方便 🛗 防备 方波 方博 防爆 方伯 房补 方步 反光板
 fuzzy	fangbi	放笔 方笔 放 方 房 防 访 仿 肪 芳
 fuzzy	fangbia	放笔啊 放笔 方笔 放 方 房 防 访 仿 肪
-fuzzy	fangbian	方便 🛗 访遍 放笔 方笔 放 方 房 防 访
+fuzzy	fangbian	方便 🛗 方边 访遍 放边 放笔 方笔 放 方 房
 fuzzy	n	嗯 㕶 𠮾
 fuzzy	ni	你 泥 拟 腻 逆 尼 妮 匿 倪 昵
 fuzzy		
@@ -5902,14 +5902,14 @@ fuzzy	j	就 将 及 叫 九 玖 即 加 ➕ 家
 fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
 fuzzy	jie	姐 借 饥饿 接 结 🪢 解 节 界 届
 fuzzy	jieh	结合 结婚 💒 接货 接回 结核 接话 界画 接环 解红
-fuzzy	jiehu	截胡 介乎 嗟乎 戒护 姐 借 饥饿 接 结 🪢
-fuzzy	jiehun	结婚 💒 截胡 介乎 嗟乎 戒护 姐 借 饥饿 接
+fuzzy	jiehu	截胡 介乎 嗟乎 戒护 结户 姐 借 饥饿 接 结
+fuzzy	jiehun	结婚 💒 截胡 介乎 嗟乎 戒护 结户 姐 借 饥饿
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yis	以上 医生 😷 意思 艺术 🎭 意识 仪式 一生 一首
 fuzzy	yish	以上 医生 😷 意思 艺术 🎭 意识 仪式 一生 一首
 fuzzy	yishe	已设 衣舍 一设 意舍 一社 艺设 一射 一色 异色 一舍
-fuzzy	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 怡神 已甚
+fuzzy	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 衣身 怡神
 fuzzy	yisheng	医生 😷 一生 一升 一声 益生 一胜 易生 一省 已生
 fuzzy		
 fuzzy	j	就 将 及 叫 九 玖 即 加 ➕ 家
@@ -5933,7 +5933,7 @@ fuzzy	xiux	休息 休闲 修行 修仙 休学 修习 羞羞 修心 修形 休想
 fuzzy	xiuxi	休息 修习 溴系 修 秀 休 袖 羞 绣 锈
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xu	需 续 许 序 须 虚 绪 徐 旭 恤
-fuzzy	xue	学 血 雪 穴 削 薛 靴 鳕 學 噱
+fuzzy	xue	学 血 雪 穴 削 薛 靴 學 鳕 噱
 fuzzy	xues	学生 🧑‍🎓 学术 学说 雪山 🏔️ 学士 学识 学硕 学神
 fuzzy	xuesh	学生 🧑‍🎓 学术 学说 雪山 🏔️ 学生会 学士 学识 学硕
 fuzzy	xueshe	血色 学舌 雪色 学社 学舍 学 血 雪 穴 削
@@ -5952,16 +5952,16 @@ fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	tu	图 土 突 途 徒 涂 吐 兔 秃 屠
 fuzzy	tus	图书 📚 屠杀 涂上 徒手 吐司 🍞 图示 图上 土石
 fuzzy	tush	图书 📚 屠杀 涂上 徒手 吐司 🍞 图示 图上 土石
-fuzzy	tushu	图书 📚 土属 屠苏 土俗 图 土 突 途 徒
-fuzzy	tushug	图书馆 图书 📚 土属 图斯湖 屠苏 土俗 屠杀 涂上 徒手
-fuzzy	tushugu	图书股 图书 📚 土属 屠苏 土俗 图 土 突 途
-fuzzy	tushugua	图书挂 图书 📚 土属 屠苏 土俗 图 土 突 途
-fuzzy	tushuguan	图书馆 图书 📚 土属 屠苏 土俗 图 土 突 途
+fuzzy	tushu	图书 📚 土属 涂塑 屠苏 土俗 图 土 突 途
+fuzzy	tushug	图书馆 涂塑管 图书 📚 土属 涂塑 图斯湖 屠苏 土俗 屠杀
+fuzzy	tushugu	图书股 图书 📚 土属 涂塑 屠苏 土俗 图 土 突
+fuzzy	tushugua	图书挂 图书 📚 土属 涂塑 屠苏 土俗 图 土 突
+fuzzy	tushuguan	图书馆 涂塑管 图书 📚 土属 涂塑 屠苏 土俗 图 土
 fuzzy		
 fuzzy	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
 fuzzy	fu	服 复 府 富 福 负 付 副 幅 符
 fuzzy	fux	复习 复兴 浮现 腹泻 腐朽 复现 辅修 付息 伏羲 父系
-fuzzy	fuxi	复习 付息 伏羲 父系 附息 复吸 福喜 福兮 浮洗 服
+fuzzy	fuxi	复习 付息 伏羲 父系 附息 复吸 福喜 福兮 复洗 妇洗
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
 fuzzy	zhe	这 则 者 着 折 择 责 泽 啧 浙
@@ -5980,8 +5980,8 @@ fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	di	地 第 低 底 递 敌 弟 的 抵 帝
-fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+fuzzy	di	地 第 低 底 递 敌 弟 抵 帝 滴
+fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 fuzzy	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 fuzzy	dianc	电池 🔋 电厂 电车 🚃 点此 点菜 点餐 电场 点出
 fuzzy	dianch	电池 🔋 电厂 电车 🚃 点此 点菜 点餐 电场 点出
@@ -5989,7 +5989,7 @@ fuzzy	dianchi	电池 🔋 点此 滇池 电磁 点刺 电瓷 点 电 店
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	n	嗯 㕶 𠮾
 fuzzy	na	那 哪 拿 纳 娜 呐 钠 内 南 捺
@@ -6013,7 +6013,7 @@ fuzzy	yinl	引力 引流 饮料 ☕ 音量 引领 引来 银联 阴历 一年了
 fuzzy	yinli	引力 阴历 引理 尹力 殷离 引例 银粒 铟粒 隐篱 因
 fuzzy	yinlia	引力啊 引力 阴历 引理 尹力 殷离 引例 银粒 铟粒 隐篱
 fuzzy	yinlian	银联 银链 阴廉 引力 阴历 引理 尹力 殷离 引例 银粒
-fuzzy	yinliang	音量 阴凉 银两 印量 银亮 引力 阴历 引理 尹力 殷离
+fuzzy	yinliang	音量 阴凉 银两 印量 银亮 音梁 引力 阴历 引理 尹力
 fuzzy		
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	ti	提 体 题 替 梯 踢 蹄 剔 涕 題
@@ -6051,7 +6051,7 @@ fuzzy
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xih	喜欢 😻 喜好 细化 稀罕 熄火 西湖 西环 嘻哈 西化
-fuzzy	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 浠湖 系
+fuzzy	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 洗壶 浠湖
 fuzzy	xihua	细化 西化 细滑 系花 西画 西华 洗化 习画 惜花 戏画
 fuzzy	xihuan	喜欢 😻 西环 西湖岸 西幻 洗换 细化 西化 细滑 系花
 fuzzy		
@@ -6059,7 +6059,7 @@ fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
 fuzzy	hua	花 话 画 化 华 划 滑 桦 哗 猾
 fuzzy	huah	画画 🎨 花花 滑滑 划痕 花卉 花好 化合 花火 花活
-fuzzy	huahu	花湖 画虎 花 话 画 化 华 划 滑 桦
+fuzzy	huahu	花湖 画虎 划弧 画弧 画糊 花 话 画 化 华
 fuzzy	huahua	画画 🎨 花花 滑滑 哗哗 花滑 划花 画花 花湖 画虎
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
@@ -6076,8 +6076,8 @@ fuzzy	ch	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	cha	查 差 茶 擦 察 插 叉 ❌ 嚓 礤
 fuzzy	chan	参 餐 产 残 惨 馋 缠 禅 灿 阐
 fuzzy	chanp	产品 ™️ 残破 参评 餐盘 残片 餐票 餐谱 残篇 餐品
-fuzzy	chanpi	参皮 参 餐 产 残 惨 馋 缠 禅 灿
-fuzzy	chanpin	产品 ™️ 餐品 残品 参 餐 产 残 惨 馋
+fuzzy	chanpi	铲皮 参 餐 产 残 惨 馋 缠 禅 灿
+fuzzy	chanpin	产品 ™️ 餐品 残品 铲皮 参 餐 产 残 惨
 fuzzy		
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
@@ -6108,7 +6108,7 @@ fuzzy	qian	前 千 仟 欠 钱 签 嵌 铅 潜 迁
 fuzzy	qiant	前提 前台 💁 前途 前天 潜艇 前头 嵌套 欠条 浅谈
 fuzzy	qianti	前提 前体 前蹄 嵌体 前 千 仟 欠 钱 签
 fuzzy	qiantia	前提啊 前提 前体 前蹄 嵌体 前 千 仟 欠 钱
-fuzzy	qiantian	前天 前田 前提啊 前提 前体 前蹄 嵌体 前 千 仟
+fuzzy	qiantian	前天 前田 欠填 前提啊 前提 前体 前蹄 嵌体 前 千
 fuzzy		
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wa	哇 瓦 挖 娃 蛙 袜 洼 娲 佤 窊
@@ -6116,7 +6116,7 @@ fuzzy	wan	万 碗 完 玩 晚 湾 丸 萬 卍 弯
 fuzzy	wans	晚上 🌃 完善 玩耍 🛝 王安石 完胜 完事 万岁 万事
 fuzzy	wansh	晚上 🌃 完善 玩耍 🛝 王安石 完胜 完事 万岁 万事
 fuzzy	wansha	玩啥 完杀 玩沙 万 碗 完 玩 晚 湾 丸
-fuzzy	wanshan	完善 万三 丸山 晚膳 万山 万善 纨扇 玩啥 完杀 玩沙
+fuzzy	wanshan	完善 万三 丸山 晚膳 万山 万善 纨扇 弯三 玩啥 完杀
 fuzzy	wanshang	晚上 🌃 腕上 玩赏 玩上 万商 腕伤 玩啥 完杀 玩沙
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
@@ -6140,7 +6140,7 @@ fuzzy	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xu	需 续 许 序 须 虚 绪 徐 旭 恤
-fuzzy	xue	学 血 雪 穴 削 薛 靴 鳕 學 噱
+fuzzy	xue	学 血 雪 穴 削 薛 靴 學 鳕 噱
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
 fuzzy	zhe	这 则 者 着 折 择 责 泽 啧 浙
@@ -6154,7 +6154,7 @@ fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
 fuzzy	lu	路 录 陆 露 鲁 卢 炉 鹿 🦌 禄
 fuzzy		
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
-fuzzy	to	退欧 脱欧 痛殴 土偶 他 她 它 天 图 挺
+fuzzy	to	退欧 脱欧 痛殴 土偶 陶偶 他 她 它 天 图
 fuzzy	ton	同 通 统 痛 😧 童 桶 🪣 铜 筒
 fuzzy	tong	同 通 统 痛 😧 童 桶 🪣 铜 筒
 fuzzy		
@@ -6187,21 +6187,21 @@ fuzzy	gongz	工作 工资 公主 👸 公众 公子 共振 公正 ⚖️ 公知
 fuzzy	gongzu	公主 👸 恭祝 拱卒 共组 公族 宫主 公祖 共筑 公猪
 fuzzy	gongzuo	工作 供作 共座 供桌 工拙 公主 👸 恭祝 拱卒 共组
 fuzzy		
-fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 fuzzy	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
-fuzzy	anp	安排 安培 岸坡 安平 安瓶 安贫 暗盘 按钮旁 岸炮 按批
+fuzzy	anp	安排 安培 岸坡 安平 安瓶 安贫 暗盘 按钮旁 岸炮 暗牌
 fuzzy	anpa	按怕 按 安 案 暗 俺 岸 氨 黯 胺
-fuzzy	anpai	安排 按 安 案 暗 俺 岸 氨 黯 胺
+fuzzy	anpai	安排 暗牌 按 安 案 暗 俺 岸 氨 黯
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yu	与 于 语 预 雨 玉 余 域 鱼 🐟
@@ -6236,7 +6236,7 @@ fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xie	写 些 谢 协 鞋 械 蟹 🦀 携 泄
 fuzzy	xiex	谢谢 写下 些许 谐星 写写 写信 楔形 谢逊 斜线 卸下
 fuzzy	xiexi	歇息 写 些 谢 协 鞋 械 蟹 🦀 携
-fuzzy	xiexie	谢谢 写写 歇歇 写些 斜斜 泄泻 谢燮 歇息 写 些
+fuzzy	xiexie	谢谢 写写 歇歇 写些 斜斜 泄泻 谢燮 斜楔 歇息 写
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
@@ -6277,7 +6277,7 @@ fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yin	因 音 引 银 印 饮 隐 阴 ⛅ 姻
 fuzzy	yinh	银行 🏦 银河 🌌 隐患 一年后 银魂 隐晦 引号 '
 fuzzy	yinha	因哈 因 音 引 银 印 饮 隐 阴 ⛅
-fuzzy	yinhan	隐含 阴寒 银汉 银蚶 因 音 引 银 印 饮
+fuzzy	yinhan	隐含 阴寒 银汉 银蚶 银焊 因 音 引 银 印
 fuzzy	yinhang	银行 🏦 引航 引吭 尹航 因 音 引 银 印
 fuzzy		
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
@@ -6305,21 +6305,21 @@ fuzzy
 fuzzy	n	嗯 㕶 𠮾
 fuzzy	ne	呢 讷 哪 疒 呐 訥 抐 眲 吶 㕯
 fuzzy	nei	内 內 馁 哪 那 餒 娞 腇 脮 鯘
-fuzzy	neir	内容 内弱 内热 内燃 内人 内 內 馁 哪 那
-fuzzy	neiro	内容哦 内容 内弱 内热 内燃 内人 内 內 馁 哪
+fuzzy	neir	内容 内弱 内热 内刃 内燃 内人 内 內 馁 哪
+fuzzy	neiro	内容哦 内容 内弱 内热 内刃 内燃 内人 内 內 馁
 fuzzy	neiron	内容 内 內 馁 哪 那 餒 娞 腇 脮
 fuzzy	neirong	内容 内 內 馁 哪 那 餒 娞 腇 脮
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
 fuzzy	fe	份额 飞蛾 反俄 访俄 飞鹅 扶额 奉恩 芬恩 阀轭 肥鹅
 fuzzy	fen	分 ¢ 份 粉 纷 奋 氛 焚 粪 芬
 fuzzy	feng	风 丰 封 峰 锋 凤 疯 冯 奉 逢
 fuzzy	fengf	丰富 风范 峰峰 风风 风帆 冯飞 丰肥 风府 缝缝 封封
-fuzzy	fengfu	丰富 风府 风赋 风 丰 封 峰 锋 凤 疯
+fuzzy	fengfu	丰富 风府 风赋 蜂服 风 丰 封 峰 锋 凤
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 fuzzy		
@@ -6337,8 +6337,8 @@ fuzzy	b	把 吧 被 爸 比 八 不 并 本 办
 fuzzy	bi	比 必 毕 避 币 笔 🖊️ 逼 闭 鼻
 fuzzy	bij	比较 毕竟 笔记 📔 必将 笔尖 ✒️ 逼近 比价 鼻尖
 fuzzy	biji	笔记 📔 笔迹 逼急 碧姬 比及 闭集 避忌 碧鸡 比
-fuzzy	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲 鼻痂 臂架
-fuzzy	bijiao	比较 必叫 比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲
+fuzzy	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 壁架 闭架 鼻甲
+fuzzy	bijiao	比较 必叫 笔胶 逼叫 比价 笔记啊 必加 币价 比甲 笔架
 fuzzy		
 fuzzy	n	嗯 㕶 𠮾
 fuzzy	ne	呢 讷 哪 疒 呐 訥 抐 眲 吶 㕯
@@ -6372,7 +6372,7 @@ fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yix	一些 一下 以下 一项 医学 💉 一线 异性 一心 一向
 fuzzy	yixi	乙烯 以西 依稀 议席 议息 一吸 一夕 一洗 一席 一息
-fuzzy	yixia	一下 以下 意下 一夏 遗下 一吓 义侠 乙烯 以西 依稀
+fuzzy	yixia	一下 以下 意下 一夏 遗下 一吓 椅下 义侠 乙烯 以西
 fuzzy		
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
@@ -6414,8 +6414,8 @@ fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
 fuzzy	zha	咋 炸 扎 杂 砸 诈 渣 匝 咱 榨
 fuzzy	zhao	找 早 造 遭 照 赵 招 噪 召 着
 fuzzy	zhaop	照片 📷 招聘 招牌 糟粕 找平 昭平 早盘 早破 赵普
-fuzzy	zhaopi	枣皮 遭批 找 早 造 遭 照 赵 招 噪
-fuzzy	zhaopin	招聘 枣皮 遭批 找 早 造 遭 照 赵 招
+fuzzy	zhaopi	枣皮 遭批 造脾 皂坯 找 早 造 遭 照 赵
+fuzzy	zhaopin	招聘 枣皮 遭批 造脾 皂坯 找 早 造 遭 照
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
@@ -6424,7 +6424,7 @@ fuzzy
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yu	与 于 语 预 雨 玉 余 域 鱼 🐟
 fuzzy	yua	雨啊 与 于 语 预 雨 玉 余 域 鱼
-fuzzy	yuan	原 ⊶ 元 缘 员 袁 院 源 远 园
+fuzzy	yuan	原 ⊶ 元 缘 员 圆 袁 院 源 远
 fuzzy	yuang	与昂 雨啊 与 于 语 预 雨 玉 余 域
 fuzzy	yuango	与昂哦 雨啊 与 于 语 预 雨 玉 余 域
 fuzzy	yuangon	员工 圆拱 元公 远攻 远公 元功 原 ⊶ 元 缘
@@ -6498,10 +6498,10 @@ fuzzy	zheg	这个 这跟 这股 责怪 这根 这歌 这该 遮盖 这给 这关
 fuzzy	zhege	这个 这歌 这哥 这 则 者 着 折 择 责
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	di	地 第 低 底 递 敌 弟 的 抵 帝
+fuzzy	di	地 第 低 底 递 敌 弟 抵 帝 滴
 fuzzy	dif	地方 敌方 低分 低粉 提防 地府 底分 笛福 地肤 地伏
 fuzzy	difa	蒂法 敌法 底阀 地 第 低 底 递 敌 弟
-fuzzy	difan	地反 蒂法 敌法 底阀 地 第 低 底 递 敌
+fuzzy	difan	低番 底番 蒂法 敌法 底阀 地 第 低 底 递
 fuzzy	difang	地方 敌方 提防 堤防 蒂法 敌法 底阀 地 第 低
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
@@ -6512,8 +6512,8 @@ fuzzy	fe	份额 飞蛾 反俄 访俄 飞鹅 扶额 奉恩 芬恩 阀轭 肥鹅
 fuzzy	fen	分 ¢ 份 粉 纷 奋 氛 焚 粪 芬
 fuzzy	feng	风 丰 封 峰 锋 凤 疯 冯 奉 逢
 fuzzy	fengj	风景 🏞️ 封建 封禁 风机 凤姐 奉节 风级 风急 风卷
-fuzzy	fengji	风机 风级 风急 风季 风疾 风纪 封基 风 丰 封
-fuzzy	fengjin	封禁 风紧 风机 风级 风急 风季 风疾 风纪 封基 风
+fuzzy	fengji	风机 风级 风急 风季 风疾 风纪 封基 风积 风 丰
+fuzzy	fengjin	封禁 风紧 风机 风级 风急 风季 风疾 风纪 封基 风积
 fuzzy	fengjing	风景 🏞️ 枫泾 冯婧 风镜 封景 峰景 枫景 风静 冯静
 fuzzy		
 fuzzy	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
@@ -6523,7 +6523,7 @@ fuzzy	feic	非常 飞船 废除 费城 废黜 废柴 肥肠 飞车 翡翠 飞驰
 fuzzy	feich	非常 飞船 非常好 废除 费城 废黜 废柴 肥肠 飞车 翡翠
 fuzzy	feicha	肥叉 非 ¬ 费 飞 肥 废 菲 啡 肺
 fuzzy	feichan	飞铲 肥叉 非 ¬ 费 飞 肥 废 菲 啡
-fuzzy	feichang	非常 肥肠 腓肠 肺肠 肥叉 非 ¬ 费 飞 肥
+fuzzy	feichang	非常 肥肠 腓肠 肺肠 飞场 肥叉 非 ¬ 费 飞
 fuzzy		
 fuzzy	m	呒 呣
 fuzzy	me	么 麼 嚒 嚜 麽 嚰 庅 濹 呒 呣
@@ -6611,7 +6611,7 @@ fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yis	以上 医生 😷 意思 艺术 🎭 意识 仪式 一生 一首
 fuzzy	yish	以上 医生 😷 意思 艺术 🎭 意识 仪式 一生 一首
 fuzzy	yishe	已设 衣舍 一设 意舍 一社 艺设 一射 一色 异色 一舍
-fuzzy	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 怡神 已甚
+fuzzy	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 衣身 怡神
 fuzzy	yisheng	医生 😷 一生 一升 一声 益生 一胜 易生 一省 已生
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
@@ -6668,8 +6668,8 @@ fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
 fuzzy	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	di	地 第 低 底 递 敌 弟 的 抵 帝
-fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+fuzzy	di	地 第 低 底 递 敌 弟 抵 帝 滴
+fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 fuzzy	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 fuzzy	dianh	电话 ☎️ 电荷 点火 点后 电弧 点会 电汇 点红 滇红
 fuzzy	dianhu	电弧 佃户 点 电 店 典 殿 垫 淀 颠
@@ -6684,8 +6684,8 @@ fuzzy
 fuzzy	k	看 可 🉑 靠 开 快 考 款 卡 烤
 fuzzy	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
 fuzzy	kao	靠 考 烤 拷 铐 犒 尻 栲 洘 攷
-fuzzy	kaos	考试 💯 考生 考上 靠山 烤熟 靠手 烤薯 考索 犒赏
-fuzzy	kaosh	考试 💯 考生 考上 靠山 烤熟 靠手 烤薯 烤生蚝 考索
+fuzzy	kaos	考试 💯 考生 考上 靠山 靠手 烤熟 烤薯 考索 犒赏
+fuzzy	kaosh	考试 💯 考生 考上 靠山 靠手 烤熟 烤薯 烤生蚝 考索
 fuzzy	kaoshi	考试 💯 考室 靠实 烤食 考释 靠 考 烤 拷
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
@@ -6701,10 +6701,10 @@ fuzzy	chengji	成绩 层级 城际 乘积 × 曾几 曾记 层积 乘机 承继
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
 fuzzy	qi	其 七 柒 妻 气 器 齐 起 骑 祁
@@ -6717,9 +6717,9 @@ fuzzy	gua	挂 瓜 🍈 刮 卦 寡 褂 剐 呱 胍
 fuzzy	guan	关 管 观 官 馆 惯 冠 灌 贯 罐
 fuzzy	guans	灌输 官司 关上 灌水 关税 观赏 关锁 关索 管事 馆所
 fuzzy	guansh	灌输 官司 关上 灌水 关税 观赏 关锁 关索 管事 馆所
-fuzzy	guansha	官杀 关 管 观 官 馆 惯 冠 灌 贯
-fuzzy	guanshan	关山 观山 官山 冠山 官杀 关 管 观 官 馆
-fuzzy	guanshang	关上 观赏 官商 冠上 管上 灌上 官杀 关 管 观
+fuzzy	guansha	官杀 管纱 关 管 观 官 馆 惯 冠 灌
+fuzzy	guanshan	关山 观山 官山 冠山 官杀 管纱 关 管 观 官
+fuzzy	guanshang	关上 观赏 官商 冠上 管上 灌上 官杀 管纱 关 管
 fuzzy		
 fuzzy	c	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	ch	从 才 葱 吃 出 次 此 车 成 查
@@ -6752,7 +6752,7 @@ fuzzy	jinbu	进步 进补 禁捕 进 金 近 今 仅 紧 尽
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	k	看 可 🉑 靠 开 快 考 款 卡 烤
 fuzzy	ku	库 苦 哭 😢 酷 🆒 裤 枯 窟 骷
@@ -6764,7 +6764,7 @@ fuzzy
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xih	喜欢 😻 喜好 细化 稀罕 熄火 西湖 西环 嘻哈 西化
-fuzzy	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 浠湖 系
+fuzzy	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 洗壶 浠湖
 fuzzy	xihua	细化 西化 细滑 系花 西画 西华 洗化 习画 惜花 戏画
 fuzzy	xihuan	喜欢 😻 西环 西湖岸 西幻 洗换 细化 西化 细滑 系花
 fuzzy		
@@ -6775,7 +6775,7 @@ fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
 fuzzy	lv	率 旅 律 虑 绿 屡 驴 🫏 氯 缕
 fuzzy	lvc	绿茶 旅程 屡次 绿草 葎草 绿窗 率差 滤出 滤除 铝材
 fuzzy	lvch	绿茶 旅程 屡次 绿草 葎草 绿窗 率差 滤出 滤除 铝材
-fuzzy	lvcha	绿茶 率差 率 旅 律 虑 绿 屡 驴 🫏
+fuzzy	lvcha	绿茶 率差 滤茶 率 旅 律 虑 绿 屡 驴
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
 fuzzy	zhe	这 则 者 着 折 择 责 泽 啧 浙
@@ -6794,8 +6794,8 @@ fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yo	哟 唷 喲 嚛 𪠸
 fuzzy	you	有 🈶 又 由 右 👉 呦 游 友 油
 fuzzy	youd	有点 有的 优点 有多 又到 有毒 诱导 又得 有得 诱多
-fuzzy	youdi	有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 有 🈶 又
-fuzzy	youdia	有滴啊 有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 有 🈶
+fuzzy	youdi	有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 釉滴 釉底 有
+fuzzy	youdia	有滴啊 有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 釉滴 釉底
 fuzzy	youdian	有点 优点 有电 ⚡ 邮电 有店 油电 油点 右点 油店
 fuzzy		
 fuzzy	c	从 才 葱 吃 出 次 此 车 成 查
@@ -6859,8 +6859,8 @@ fuzzy	ch	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	cha	查 差 茶 擦 察 插 叉 ❌ 嚓 礤
 fuzzy	chan	参 餐 产 残 惨 馋 缠 禅 灿 阐
 fuzzy	chanp	产品 ™️ 残破 参评 餐盘 残片 餐票 餐谱 残篇 餐品
-fuzzy	chanpi	参皮 参 餐 产 残 惨 馋 缠 禅 灿
-fuzzy	chanpin	产品 ™️ 餐品 残品 参 餐 产 残 惨 馋
+fuzzy	chanpi	铲皮 参 餐 产 残 惨 馋 缠 禅 灿
+fuzzy	chanpin	产品 ™️ 餐品 残品 铲皮 参 餐 产 残 惨
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
@@ -6876,10 +6876,10 @@ fuzzy	zhiliang	质量 子良 资粮 字量 志良 直梁 智亮 治理 智力 �
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
@@ -6899,8 +6899,8 @@ fuzzy	me	么 麼 嚒 嚜 麽 嚰 庅 濹 呒 呣
 fuzzy	mei	没 美 每 媒 妹 梅 煤 莓 霉 玫
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	di	地 第 低 底 递 敌 弟 的 抵 帝
-fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+fuzzy	di	地 第 低 底 递 敌 弟 抵 帝 滴
+fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 fuzzy	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 fuzzy		
 fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
@@ -6914,8 +6914,8 @@ fuzzy	jin	进 金 近 今 仅 紧 尽 津 禁 🈲
 fuzzy	jing	经 精 竟 京 景 境 警 净 竞 静
 fuzzy	jingc	经常 警察 👮 精彩 经超 京城 警车 🚓 经查 精粹
 fuzzy	jingch	经常 警察 👮 精彩 经常会 经超 京城 警车 🚓 经查
-fuzzy	jingcha	警察 👮 经查 惊诧 敬茶 京察 经 精 竟 京
-fuzzy	jingchan	惊颤 警察 👮 经查 惊诧 敬茶 京察 经 精 竟
+fuzzy	jingcha	警察 👮 经查 惊诧 敬茶 京察 茎插 经 精 竟
+fuzzy	jingchan	惊颤 警察 👮 经查 惊诧 敬茶 京察 茎插 经 精
 fuzzy	jingchang	经常 京藏 经藏 净长 井场 井畅 警察 👮 经查 惊诧
 fuzzy		
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
@@ -6925,11 +6925,11 @@ fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	tu	图 土 突 途 徒 涂 吐 兔 秃 屠
 fuzzy	tus	图书 📚 屠杀 涂上 徒手 吐司 🍞 图示 图上 土石
 fuzzy	tush	图书 📚 屠杀 涂上 徒手 吐司 🍞 图示 图上 土石
-fuzzy	tushu	图书 📚 土属 屠苏 土俗 图 土 突 途 徒
-fuzzy	tushug	图书馆 图书 📚 土属 图斯湖 屠苏 土俗 屠杀 涂上 徒手
-fuzzy	tushugu	图书股 图书 📚 土属 屠苏 土俗 图 土 突 途
-fuzzy	tushugua	图书挂 图书 📚 土属 屠苏 土俗 图 土 突 途
-fuzzy	tushuguan	图书馆 图书 📚 土属 屠苏 土俗 图 土 突 途
+fuzzy	tushu	图书 📚 土属 涂塑 屠苏 土俗 图 土 突 途
+fuzzy	tushug	图书馆 涂塑管 图书 📚 土属 涂塑 图斯湖 屠苏 土俗 屠杀
+fuzzy	tushugu	图书股 图书 📚 土属 涂塑 屠苏 土俗 图 土 突
+fuzzy	tushugua	图书挂 图书 📚 土属 涂塑 屠苏 土俗 图 土 突
+fuzzy	tushuguan	图书馆 涂塑管 图书 📚 土属 涂塑 屠苏 土俗 图 土
 fuzzy		
 fuzzy	k	看 可 🉑 靠 开 快 考 款 卡 烤
 fuzzy	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
@@ -6959,7 +6959,7 @@ fuzzy	che	车 测 策 侧 册 彻 撤 扯 厕 澈
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	du	度 ° 读 独 毒 都 督 赌 肚 杜
@@ -6980,7 +6980,7 @@ fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yu	与 于 语 预 雨 玉 余 域 鱼 🐟
 fuzzy	yuy	语言 语音 预约 预言 🥠 语义 愉悦 予以 寓意 寓言
 fuzzy	yuyu	鱼鱼 郁郁 欲与 俞渝 遇雨 寓于 欲语 余裕 玉宇 语域
-fuzzy	yuyue	预约 愉悦 逾越 鱼跃 于越 御岳 羽月 俞樾 余玥 鱼鱼
+fuzzy	yuyue	预约 愉悦 逾越 鱼跃 于越 御岳 羽月 俞樾 玉钺 余玥
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 fuzzy		
@@ -7001,12 +7001,12 @@ fuzzy	she	设 色 社 摄 射 瑟 涩 涉 塞 舍
 fuzzy	shen	神 伸 深 沈 甚 审 森 申 🈸 身
 fuzzy	sheng	生 省 升 声 胜 僧 圣 盛 剩 牲
 fuzzy	shengy	声音 生意 生涯 剩余 声援 声誉 生育 生于 生硬 声乐
-fuzzy	shengyi	生意 僧衣 圣衣 生疑 圣意 胜义 生医 省医 胜意 生益
+fuzzy	shengyi	生意 僧衣 圣衣 生疑 圣意 胜义 生医 省医 省移 胜意
 fuzzy	shengyin	声音 圣印 升音 省音 生意 僧衣 圣衣 生疑 圣意 胜义
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
@@ -7033,11 +7033,11 @@ fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	ya	呀 亚 压 牙 雅 鸭 涯 崖 丫 鸦
 fuzzy	yan	言 研 验 演 眼 严 炎 沿 岩 艳
 fuzzy	yans	颜色 眼神 延伸 严肃 演示 衍生 掩饰 岩石 🪨 延时
-fuzzy	yanse	颜色 衍射 眼色 艳色 颜射 焰色 言 研 验 演
+fuzzy	yanse	颜色 衍射 眼色 艳色 颜射 焰色 烟色 验色 眼涩 言
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	p	排 跑 片 怕 喷 破 配 盘 皮 票
 fuzzy	pi	皮 批 披 匹 疲 脾 啤 屁 譬 辟
@@ -7047,7 +7047,7 @@ fuzzy	piaol	漂亮 🦋 漂流 飘了 嘌呤 飘落 飘零 飘来 飘流 飘绿
 fuzzy	piaoli	皮奥利 票 🎫 飘 漂 朴 嫖 瓢 瞟 缥
 fuzzy	piaolia	皮奥利啊 皮奥利 票 🎫 飘 漂 朴 嫖 瓢 瞟
 fuzzy	piaolian	票连 皮奥利 票 🎫 飘 漂 朴 嫖 瓢 瞟
-fuzzy	piaoliang	漂亮 🦋 皮奥利 票 🎫 飘 漂 朴 嫖 瓢
+fuzzy	piaoliang	漂亮 🦋 票量 皮奥利 票 🎫 飘 漂 朴 嫖
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
 fuzzy		
@@ -7057,7 +7057,7 @@ fuzzy	zai	在 再 载 灾 摘 债 窄 宅 寨 仔
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xu	需 续 许 序 须 虚 绪 徐 旭 恤
-fuzzy	xue	学 血 雪 穴 削 薛 靴 鳕 學 噱
+fuzzy	xue	学 血 雪 穴 削 薛 靴 學 鳕 噱
 fuzzy		
 fuzzy	k	看 可 🉑 靠 开 快 考 款 卡 烤
 fuzzy	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
@@ -7104,8 +7104,8 @@ fuzzy
 fuzzy	j	就 将 及 叫 九 玖 即 加 ➕ 家
 fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
 fuzzy	jih	机会 几乎 计划 集合 ∈ 激活 几何 记号 饥荒 忌讳
-fuzzy	jihu	几乎 几户 疾呼 极狐 基弧 几壶 及 即 既 计
-fuzzy	jihua	计划 激化 极化 机化 即化 吉化 际华 畸化 季华 吉华
+fuzzy	jihu	几乎 几户 疾呼 极狐 基弧 几壶 鸡胡 及 即 既
+fuzzy	jihua	计划 激化 极化 机化 即化 剞花 吉化 际华 畸化 季华
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xu	需 续 许 序 须 虚 绪 徐 旭 恤
@@ -7137,13 +7137,13 @@ fuzzy	laoshi	老是 老师 🧑‍🏫 老实 老式 老四 老死 老湿 劳氏
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	ya	呀 亚 压 牙 雅 鸭 涯 崖 丫 鸦
 fuzzy	yan	言 研 验 演 眼 严 炎 沿 岩 艳
 fuzzy	yang	样 养 阳 央 洋 杨 羊 扬 氧 仰
-fuzzy	yange	严格 阉割 闫哥 沿革 演歌 严哥 养鹅 演个 艳歌 样
+fuzzy	yange	严格 阉割 闫哥 沿革 演歌 严哥 养鹅 演个 艳歌 岩鸽
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 fuzzy		
@@ -7169,7 +7169,7 @@ fuzzy	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 fuzzy	tai	太 台 态 泰 胎 抬 汰 苔 钛 大
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
 fuzzy	qi	其 七 柒 妻 气 器 齐 起 骑 祁
@@ -7193,7 +7193,7 @@ fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yib	一般 一边 以便 一本 一波 一把 一半 一比 一遍 一步
 fuzzy	yibi	一比 一笔 一逼 一臂 译笔 一币 意笔 一壁 亦必 已毕
 fuzzy	yibia	一比啊 一比 一笔 一逼 一臂 译笔 一币 意笔 一壁 亦必
-fuzzy	yibian	一边 以便 一遍 异变 已变 一变 一辩 易变 一鞭 一比啊
+fuzzy	yibian	一边 以便 一遍 异变 已变 一变 一辩 易变 一鞭 溢边
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
 fuzzy	zhe	这 则 者 着 折 择 责 泽 啧 浙
@@ -7222,7 +7222,7 @@ fuzzy	lishi	历史 李四 李斯 历时 离世 莉丝 理事 立时 力士 立�
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yo	哟 唷 喲 嚛 𪠸
@@ -7272,7 +7272,7 @@ fuzzy	jianyi	建议 简易 检疫 坚毅 简意 减一 简一 健一 谏议 建�
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yo	哟 唷 喲 嚛 𪠸
@@ -7308,7 +7308,7 @@ fuzzy	ch	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	chu	出 处 粗 除 ➗ 初 促 醋 簇 猝
 fuzzy	chuc	出场 出差 储存 处处 出处 出错 粗糙 出彩 促成 初次
 fuzzy	chuch	出场 出差 储存 处处 出处 出错 粗糙 出彩 促成 初次
-fuzzy	chucha	出岔 初查 出 处 粗 除 ➗ 初 促 醋
+fuzzy	chucha	出岔 初查 储茶 粗差 出 处 粗 除 ➗ 初
 fuzzy	chuchai	出差 出彩 出菜 初裁 粗菜 出 处 粗 除 ➗
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
@@ -7333,18 +7333,18 @@ fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yis	以上 医生 😷 意思 艺术 🎭 意识 仪式 一生 一首
 fuzzy	yish	以上 医生 😷 意思 艺术 🎭 意识 仪式 一生 一首
 fuzzy	yishe	已设 衣舍 一设 意舍 一社 艺设 一射 一色 异色 一舍
-fuzzy	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 怡神 已甚
+fuzzy	yishen	一身 一审 以身 益肾 一神 翼神 已深 一伸 衣身 怡神
 fuzzy	yisheng	医生 😷 一生 一升 一声 益生 一胜 易生 一省 已生
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yo	哟 唷 喲 嚛 𪠸
 fuzzy	you	有 🈶 又 由 右 👉 呦 游 友 油
 fuzzy	youx	游戏 ⛹️ 有些 优秀 有效 有限 优先 邮箱 📮 有幸
-fuzzy	youxi	游戏 ⛹️ 有戏 有喜 又细 有希 由西 又系 右席 由希
+fuzzy	youxi	游戏 ⛹️ 有戏 有喜 又细 有希 由西 又系 右席 油隙
 fuzzy	youxiu	优秀 有 🈶 又 由 右 👉 呦 游 友
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
 fuzzy	qi	其 七 柒 妻 气 器 齐 起 骑 祁
@@ -7386,7 +7386,7 @@ fuzzy	zaoshan	早膳 凿山 造山 罩衫 昭山 遭杀 找 早 造 遭
 fuzzy	zaoshang	早上 招商 找上 罩上 灶上 遭杀 找 早 造 遭
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 fuzzy	dou	都 豆 🫘 斗 痘 抖 逗 兜 窦 陡
 fuzzy		
 fuzzy	p	排 跑 片 怕 喷 破 配 盘 皮 票
@@ -7409,7 +7409,7 @@ fuzzy	fan	反 返 饭 范 翻 犯 泛 烦 凡 繁
 fuzzy	fang	放 方 房 防 访 仿 肪 芳 纺 坊
 fuzzy	fangj	房间 🚪 放假 放进 房价 坊间 放姜 方将 方姐 房姐
 fuzzy	fangji	方剂 防己 方技 芳基 房基 纺机 房脊 放 方 房
-fuzzy	fangjia	放假 房价 方家 放价 房家 防假 防夹 方剂 防己 方技
+fuzzy	fangjia	放假 房价 方家 放价 房家 防假 方甲 防夹 方剂 防己
 fuzzy	fangjian	房间 🚪 坊间 房建 方见 放箭 仿建 防溅 放假 房价
 fuzzy		
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
@@ -7497,7 +7497,7 @@ fuzzy	yinyue	音乐 ♪ 隐约 银月 音悦 阴月 殷悦 阴雨 隐喻 阴郁
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	g	个 给 跟 更 过 改 该 搞 高 刚
 fuzzy	ga	尬 咖 噶 嘎 伽 旮 尕 钆 尜 轧
@@ -7520,7 +7520,7 @@ fuzzy	zhu	组 祝 ㊗️ 住 足 族 租 朱 主 煮
 fuzzy	zhuy	主要 注意 ☝️ 足以 住院 主页 主意 💡 主演 主义
 fuzzy	zhuyi	注意 ☝️ 足以 主意 💡 主义 逐一 族裔 足矣 助益
 fuzzy		
-fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 fuzzy	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
 fuzzy	anq	安全 🛟 案情 按其 按期 安琪 安庆 暗器 氨气 暗棋
 fuzzy	anqu	俺去 暗渠 暗区 按 安 案 暗 俺 岸 氨
@@ -7549,10 +7549,10 @@ fuzzy	guowai	国外 过 国 果 锅 郭 裹 過 帼 國
 fuzzy		
 fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
 fuzzy	li	里 离 理 力 利 梨 🍐 李 立 历
-fuzzy	liu	六 陆 刘 留 流 柳 浏 瘤 溜 硫
+fuzzy	liu	六 刘 留 流 柳 浏 瘤 陆 溜 硫
 fuzzy	liux	留下 流行 留学 流向 刘秀 留香 留些 流血 流星 🌠
-fuzzy	liuxu	刘旭 柳絮 溜须 六 陆 刘 留 流 柳 浏
-fuzzy	liuxue	留学 流血 六学 刘旭 柳絮 溜须 六 陆 刘 留
+fuzzy	liuxu	刘旭 柳絮 溜须 六 刘 留 流 柳 浏 瘤
+fuzzy	liuxue	留学 流血 六学 刘旭 柳絮 溜须 六 刘 留 流
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
 fuzzy	zhe	这 则 者 着 折 择 责 泽 啧 浙
@@ -7567,8 +7567,8 @@ fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yo	哟 唷 喲 嚛 𪠸
 fuzzy	you	有 🈶 又 由 右 👉 呦 游 友 油
 fuzzy	youd	有点 有的 优点 有多 又到 有毒 诱导 又得 有得 诱多
-fuzzy	youdi	有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 有 🈶 又
-fuzzy	youdia	有滴啊 有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 有 🈶
+fuzzy	youdi	有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 釉滴 釉底 有
+fuzzy	youdia	有滴啊 有滴 有底 邮递 油滴 诱敌 幼弟 幼帝 釉滴 釉底
 fuzzy	youdian	有点 优点 有电 ⚡ 邮电 有店 油电 油点 右点 油店
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
@@ -7588,7 +7588,7 @@ fuzzy
 fuzzy	m	呒 呣
 fuzzy	me	么 麼 嚒 嚜 麽 嚰 庅 濹 呒 呣
 fuzzy	men	门 🚪 们 闷 焖 扪 門 懑 钔 𫞩
-fuzzy	menk	门槛 门口 门框 门客 门坎 门扣 门卡 门开 门控 门
+fuzzy	menk	门槛 门口 门框 门客 门坎 门扣 门卡 门开 门控 门宽
 fuzzy	menko	门槛哦 门槛 门口 门框 门客 门坎 门扣 门卡 门开 门控
 fuzzy	menkou	门口 门扣 门 🚪 们 闷 焖 扪 門 懑
 fuzzy		
@@ -7626,7 +7626,7 @@ fuzzy	xiaolv	效率 小绿 小驴 小吕 小 笑 效 消 校 销
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	g	个 给 跟 更 过 改 该 搞 高 刚
 fuzzy	ga	尬 咖 噶 嘎 伽 旮 尕 钆 尜 轧
@@ -7722,8 +7722,8 @@ fuzzy	p	排 跑 片 怕 喷 破 配 盘 皮 票
 fuzzy	pa	怕 帕 爬 啪 葩 趴 琶 杷 筢 钯
 fuzzy	pas	怕是 爬山 爬上 怕死 怕生 怕说 爬树 🦥 怕啥 爬梳
 fuzzy	pash	怕是 爬山 爬上 怕死 怕生 怕说 爬树 🦥 怕啥 爬梳
-fuzzy	pasha	怕啥 怕 帕 爬 啪 葩 趴 琶 杷 筢
-fuzzy	pashan	爬山 怕啥 怕 帕 爬 啪 葩 趴 琶 杷
+fuzzy	pasha	怕啥 帕沙 帕莎 怕 帕 爬 啪 葩 趴 琶
+fuzzy	pashan	爬山 怕啥 帕沙 帕莎 怕 帕 爬 啪 葩 趴
 fuzzy		
 fuzzy	b	把 吧 被 爸 比 八 不 并 本 办
 fuzzy	ba	把 吧 爸 八 扒 捌 巴 拔 霸 罢
@@ -7746,19 +7746,19 @@ fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
 fuzzy	jin	进 金 近 今 仅 紧 尽 津 禁 🈲
 fuzzy	jing	经 精 竟 京 景 境 警 净 竞 静
 fuzzy	jingy	经验 经营 精英 惊艳 惊讶 😲 静音 🔇 鲸鱼 🐋
-fuzzy	jingya	惊讶 😲 静雅 净雅 静压 精雅 精氩 经 精 竟
+fuzzy	jingya	惊讶 😲 静雅 净雅 静压 精雅 晶芽 精氩 经 精
 fuzzy	jingyan	经验 惊艳 精盐 竞演 精研 经筵 井盐 竞艳 景琰 井研
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	f	分 ¢ 份 非 ¬ 放 发 法 反 粉
 fuzzy	fe	份额 飞蛾 反俄 访俄 飞鹅 扶额 奉恩 芬恩 阀轭 肥鹅
 fuzzy	fen	分 ¢ 份 粉 纷 奋 氛 焚 粪 芬
 fuzzy	feng	风 丰 封 峰 锋 凤 疯 冯 奉 逢
 fuzzy	fengf	丰富 风范 峰峰 风风 风帆 冯飞 丰肥 风府 缝缝 封封
-fuzzy	fengfu	丰富 风府 风赋 风 丰 封 峰 锋 凤 疯
+fuzzy	fengfu	丰富 风府 风赋 蜂服 风 丰 封 峰 锋 凤
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
 fuzzy	qi	其 七 柒 妻 气 器 齐 起 骑 祁
 fuzzy	qin	亲 侵 琴 勤 秦 覃 寝 钦 沁 擒
@@ -7786,13 +7786,13 @@ fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
 fuzzy	day	大约 大于 > 大一 打印 大爷 大呀 答应 打野 大衣
 fuzzy	dayi	大一 大衣 大意 答疑 打一 大姨 大义 大益 达意 大易
-fuzzy	dayin	打印 达因 大音 大隐 大印 打银 大一 大衣 大意 答疑
+fuzzy	dayin	打印 达因 大音 大隐 大印 达音 打银 大一 大衣 大意
 fuzzy		
 fuzzy	c	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	ch	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	chu	出 处 粗 除 ➗ 初 促 醋 簇 猝
 fuzzy	chul	除了 出来 处理 出了 出路 初恋 粗粮 出力 出炉 粗鲁
-fuzzy	chula	出落 出 处 粗 除 ➗ 初 促 醋 簇
+fuzzy	chula	出落 除蜡 粗蜡 出 处 粗 除 ➗ 初 促
 fuzzy	chulai	出来 初来 粗来 徂徕 出 处 粗 除 ➗ 初
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
@@ -7845,7 +7845,7 @@ fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yin	因 音 引 银 印 饮 隐 阴 ⛅ 姻
 fuzzy	yinh	银行 🏦 银河 🌌 隐患 一年后 银魂 隐晦 引号 '
 fuzzy	yinha	因哈 因 音 引 银 印 饮 隐 阴 ⛅
-fuzzy	yinhan	隐含 阴寒 银汉 银蚶 因 音 引 银 印 饮
+fuzzy	yinhan	隐含 阴寒 银汉 银蚶 银焊 因 音 引 银 印
 fuzzy	yinhang	银行 🏦 引航 引吭 尹航 因 音 引 银 印
 fuzzy		
 fuzzy	g	个 给 跟 更 过 改 该 搞 高 刚
@@ -7888,7 +7888,7 @@ fuzzy	jiefa	解法 揭发 接发 结发 解乏 接法 结法 姐 借 饥饿
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	j	就 将 及 叫 九 玖 即 加 ➕ 家
 fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
@@ -7896,7 +7896,7 @@ fuzzy	jia	加 ➕ 家 价 架 假 佳 驾 甲 夹
 fuzzy	jian	见 间 建 件 简 健 键 减 ➖ 尖
 fuzzy	jiand	简单 见到 监督 加拿大 🍁 鉴定 坚定 舰队 剪刀 ✂️
 fuzzy	jianda	简答 建大 渐大 健达 建达 见 间 建 件 简
-fuzzy	jiandan	简单 煎蛋 🍳 减淡 简淡 简答 建大 渐大 健达 建达
+fuzzy	jiandan	简单 煎蛋 🍳 减淡 简淡 捡蛋 简答 建大 渐大 健达
 fuzzy	c	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	ch	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	chu	出 处 粗 除 ➗ 初 促 醋 簇 猝
@@ -7918,7 +7918,7 @@ fuzzy	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
 fuzzy	hua	花 话 画 化 华 划 滑 桦 哗 猾
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 fuzzy	dou	都 豆 🫘 斗 痘 抖 逗 兜 窦 陡
 fuzzy		
 fuzzy	k	看 可 🉑 靠 开 快 考 款 卡 烤
@@ -7982,7 +7982,7 @@ fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yix	一些 一下 以下 一项 医学 💉 一线 异性 一心 一向
 fuzzy	yixi	乙烯 以西 依稀 议席 议息 一吸 一夕 一洗 一席 一息
-fuzzy	yixia	一下 以下 意下 一夏 遗下 一吓 义侠 乙烯 以西 依稀
+fuzzy	yixia	一下 以下 意下 一夏 遗下 一吓 椅下 义侠 乙烯 以西
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
@@ -8010,13 +8010,13 @@ fuzzy	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 fuzzy	tao	套 讨 淘 逃 桃 🍑 萄 陶 涛 掏
 fuzzy	taol	讨论 套路 逃离 套利 套了 掏了 套牢 讨了 韬略 淘来
 fuzzy	taolu	套路 套 讨 淘 逃 桃 🍑 萄 陶 涛
-fuzzy	taolun	讨论 套路 套 讨 淘 逃 桃 🍑 萄 陶
+fuzzy	taolun	讨论 陶轮 套路 套 讨 淘 逃 桃 🍑 萄
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yix	一些 一下 以下 一项 医学 💉 一线 异性 一心 一向
 fuzzy	yixi	乙烯 以西 依稀 议席 议息 一吸 一夕 一洗 一席 一息
-fuzzy	yixia	一下 以下 意下 一夏 遗下 一吓 义侠 乙烯 以西 依稀
+fuzzy	yixia	一下 以下 意下 一夏 遗下 一吓 椅下 义侠 乙烯 以西
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yu	与 于 语 预 雨 玉 余 域 鱼 🐟
@@ -8038,15 +8038,15 @@ fuzzy	sha	啥 杀 撒 沙 傻 洒 莎 砂 仨 飒
 fuzzy	shan	三 山 ⛰️ 叁 散 伞 ☂️ 善 删 闪
 fuzzy	shang	上 👆 商 伤 尚 赏 桑 丧 嗓 熵
 fuzzy	shangd	上的 上帝 商店 🏪 商都 上达 上到 伤到 上当 商贷
-fuzzy	shangdi	上帝 上地 上底 伤敌 桑迪 桑地 上 👆 商 伤
-fuzzy	shangdia	上帝啊 上帝 上地 上底 伤敌 桑迪 桑地 上 👆 商
+fuzzy	shangdi	上帝 上地 上底 伤敌 桑迪 桑地 绱底 上 👆 商
+fuzzy	shangdia	上帝啊 上帝 上地 上底 伤敌 桑迪 桑地 绱底 上 👆
 fuzzy	shangdian	商店 🏪 上点 上电 商电 上殿 上帝啊 上帝 上地 上底
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 fuzzy	don	动 东 懂 冬 董 洞 🕳️ 冻 栋 咚
 fuzzy	dong	动 东 懂 冬 董 洞 🕳️ 冻 栋 咚
 fuzzy	dongx	东西 洞穴 动向 东线 洞悉 动心 动效 动线 东兴 东行
@@ -8054,14 +8054,14 @@ fuzzy	dongxi	东西 洞悉 东溪 董袭 动 东 懂 冬 董 洞
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	p	排 跑 片 怕 喷 破 配 盘 皮 票
 fuzzy	pi	皮 批 披 匹 疲 脾 啤 屁 譬 辟
 fuzzy	pia	皮啊 皮 批 披 匹 疲 脾 啤 屁 譬
 fuzzy	pian	片 偏 篇 骗 骈 便 谝 翩 騙 胼
 fuzzy	piany	便宜 偏移 偏远 偏要 片源 偏硬 片鱼 偏油 偏于 偏又
-fuzzy	pianyi	便宜 偏移 偏倚 偏宜 片 偏 篇 骗 骈 便
+fuzzy	pianyi	便宜 偏移 偏倚 偏宜 偏义 片 偏 篇 骗 骈
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 fuzzy		
@@ -8077,7 +8077,7 @@ fuzzy	lishi	历史 李四 李斯 历时 离世 莉丝 理事 立时 力士 立�
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yo	哟 唷 喲 嚛 𪠸
@@ -8087,7 +8087,7 @@ fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	ya	呀 亚 压 牙 雅 鸭 涯 崖 丫 鸦
 fuzzy	yan	言 研 验 演 眼 严 炎 沿 岩 艳
 fuzzy	yanj	研究 眼睛 👁️ 演讲 严禁 🚫 演技 眼镜 👓 眼界
-fuzzy	yanji	演技 眼疾 烟机 延吉 验机 眼肌 言及 阉鸡 盐鸡 延及
+fuzzy	yanji	演技 眼疾 烟机 延吉 验机 眼肌 言及 阉鸡 盐鸡 腌鸡
 fuzzy	yanjiu	研究 烟酒 厌旧 盐酒 验旧 言 研 验 演 眼
 fuzzy	j	就 将 及 叫 九 玖 即 加 ➕ 家
 fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
@@ -8102,7 +8102,7 @@ fuzzy	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
-fuzzy	hui	会 回 惠 汇 挥 灰 辉 恢 徽 悔
+fuzzy	hui	会 回 惠 汇 挥 灰 辉 悔 徽 恢
 fuzzy	huiy	会有 会议 会员 回应 回忆 会用 会以 会与 会越 会因
 fuzzy	huiyi	会议 回忆 会以 会意 悔意 回以 回译 灰衣 会 回
 fuzzy		
@@ -8132,8 +8132,8 @@ fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	di	地 第 低 底 递 敌 弟 的 抵 帝
-fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+fuzzy	di	地 第 低 底 递 敌 弟 抵 帝 滴
+fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 fuzzy	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 fuzzy	diann	点嗯 点 电 店 典 殿 垫 淀 颠 奠
 fuzzy	dianna	迪安娜 狄安娜 蒂安娜 迪安纳 点哪 点 电 店 典 殿
@@ -8141,7 +8141,7 @@ fuzzy	diannao	电脑 💻 迪安娜 狄安娜 蒂安娜 迪安纳 点哪 点 电
 fuzzy		
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	tu	图 土 突 途 徒 涂 吐 兔 秃 屠
-fuzzy	tur	突然 土壤 途锐 突入 徒然 土人 兔肉 途人 吐蕊 图
+fuzzy	tur	突然 土壤 途锐 突入 徒然 土人 兔肉 途人 吐蕊 兔绒
 fuzzy	tura	突然啊 突然 土壤 途锐 突入 徒然 土人 兔肉 途人 吐蕊
 fuzzy	turan	突然 徒然 图 土 突 途 徒 涂 吐 兔
 fuzzy		
@@ -8153,7 +8153,7 @@ fuzzy
 fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
 fuzzy	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hai	还 海 孩 害 嗨 🙋 亥 咳 骸 還
 fuzzy	haiz	孩子 👼 还在 还真 海镇 海子 海贼 还占 海中 还早
 fuzzy	haizi	孩子 👼 海子 海自 孩纸 还只 还指 还值 还 海
@@ -8188,9 +8188,9 @@ fuzzy	fen	分 ¢ 份 粉 纷 奋 氛 焚 粪 芬
 fuzzy	feng	风 丰 封 峰 锋 凤 疯 冯 奉 逢
 fuzzy	fengz	封装 峰值 疯子 风筝 🪁 风阻 封住 风中 峰中 缝中
 fuzzy	fengzh	封装 峰值 疯子 风筝 🪁 风阻 封住 风中 峰中 缝中
-fuzzy	fengzhe	封着 蜂蜇 丰泽 风 丰 封 峰 锋 凤 疯
-fuzzy	fengzhen	缝针 风疹 丰镇 风振 封着 蜂蜇 丰泽 风 丰 封
-fuzzy	fengzheng	风筝 🪁 封赠 封着 蜂蜇 丰泽 风 丰 封 峰
+fuzzy	fengzhe	封着 蜂蜇 丰泽 峰折 风 丰 封 峰 锋 凤
+fuzzy	fengzhen	缝针 风疹 丰镇 风振 封针 封着 蜂蜇 丰泽 峰折 风
+fuzzy	fengzheng	风筝 🪁 封赠 封着 蜂蜇 丰泽 峰折 风 丰 封
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
 fuzzy	qi	其 七 柒 妻 气 器 齐 起 骑 祁
 fuzzy	qin	亲 侵 琴 勤 秦 覃 寝 钦 沁 擒
@@ -8207,13 +8207,13 @@ fuzzy	ba	把 吧 爸 八 扒 捌 巴 拔 霸 罢
 fuzzy	bao	包 报 薄 保 宝 爆 暴 抱 堡 曝
 fuzzy	baoc	保持 保存 报酬 报仇 爆出 爆仓 爆炒 报错 包车 宝钗
 fuzzy	baoch	保持 保存 报酬 报仇 爆出 爆仓 爆炒 报错 包车 宝钗
-fuzzy	baochi	保持 抱持 包吃 鲍翅 包 报 薄 保 宝 爆
+fuzzy	baochi	保持 抱持 包吃 鲍翅 爆词 爆瓷 包 报 薄 保
 fuzzy		
-fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 fuzzy	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
 fuzzy	anj	按键 ⌨️ 安静 🤫 案件 安检 🛂 安吉 按揭 俺家
 fuzzy	anji	安吉 氨基 按季 案几 岸基 暗记 暗疾 胺基 按级 按
-fuzzy	anjin	暗金 安吉 氨基 按季 案几 岸基 暗记 暗疾 胺基 按级
+fuzzy	anjin	暗金 按紧 按斤 安吉 氨基 按季 案几 岸基 暗记 暗疾
 fuzzy	anjing	安静 🤫 安井 安靖 暗井 安吉 氨基 按季 案几 岸基
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
@@ -8225,7 +8225,7 @@ fuzzy	s	是 上 👆 说 所 随 数 书 📚 三
 fuzzy	sh	是 上 👆 说 所 随 数 书 📚 三
 fuzzy	shi	是 时 四 十 事 肆 司 丝 拾 使
 fuzzy	shiy	使用 实验 ⚗️ 是有 石油 适应 是要 十一 事业 是由
-fuzzy	shiya	是呀 施压 嘶哑 死呀 试压 失压 石崖 死鸭 释压 诗雅
+fuzzy	shiya	是呀 施压 嘶哑 死呀 试压 失压 石崖 死鸭 石芽 释压
 fuzzy	shiyan	实验 ⚗️ 试验 饰演 食盐 誓言 食言 时延 四眼 十堰
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
@@ -8236,11 +8236,11 @@ fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
 fuzzy	jie	姐 借 饥饿 接 结 🪢 解 节 界 届
 fuzzy	jieg	结果 结构 接梗 接过 接管 解构 借给 秸秆 接轨 解雇
 fuzzy	jiegu	解雇 借故 接骨 截骨 羯鼓 姐 借 饥饿 接 结
-fuzzy	jieguo	结果 接过 结过 借过 揭锅 解雇 借故 接骨 截骨 羯鼓
+fuzzy	jieguo	结果 接过 结过 借过 揭锅 接锅 解雇 借故 接骨 截骨
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
@@ -8262,11 +8262,11 @@ fuzzy	zhongy	终于 重要 中医 中有 中央 总有 种养 中阳 中药 中�
 fuzzy	zhongyu	终于 忠于 中雨 纵欲 鯮鱼 重于 种鱼 中鱼 中宇 中域
 fuzzy		
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
-fuzzy	to	退欧 脱欧 痛殴 土偶 他 她 它 天 图 挺
+fuzzy	to	退欧 脱欧 痛殴 土偶 陶偶 他 她 它 天 图
 fuzzy	ton	同 通 统 痛 😧 童 桶 🪣 铜 筒
 fuzzy	tong	同 通 统 痛 😧 童 桶 🪣 铜 筒
 fuzzy	tongg	通过 🈴 通关 通告 同感 通稿 铜管 同个 佟哥 潼关
-fuzzy	tonggu	捅咕 铜鼓 通鼓 通谷 筒骨 同 通 统 痛 😧
+fuzzy	tonggu	捅咕 铜鼓 通鼓 通谷 嗵鼓 筒骨 铜觚 同 通 统
 fuzzy	tongguo	通过 🈴 铜锅 痛过 同过 通国 捅咕 铜鼓 通鼓 通谷
 fuzzy		
 fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
@@ -8282,8 +8282,8 @@ fuzzy
 fuzzy	k	看 可 🉑 靠 开 快 考 款 卡 烤
 fuzzy	ka	卡 咖 喀 咯 咔 胩 鉲 佧 垰 裃
 fuzzy	kao	靠 考 烤 拷 铐 犒 尻 栲 洘 攷
-fuzzy	kaos	考试 💯 考生 考上 靠山 烤熟 靠手 烤薯 考索 犒赏
-fuzzy	kaosh	考试 💯 考生 考上 靠山 烤熟 靠手 烤薯 烤生蚝 考索
+fuzzy	kaos	考试 💯 考生 考上 靠山 靠手 烤熟 烤薯 考索 犒赏
+fuzzy	kaosh	考试 💯 考生 考上 靠山 靠手 烤熟 烤薯 烤生蚝 考索
 fuzzy	kaoshi	考试 💯 考室 靠实 烤食 考释 靠 考 烤 拷
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
@@ -8314,8 +8314,8 @@ fuzzy	zhan	展 赞 暂 咱 战 站 占 攒 粘 沾
 fuzzy	zhang	张 长 脏 藏 章 涨 臧 障 葬 掌
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	di	地 第 低 底 递 敌 弟 的 抵 帝
-fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 的
+fuzzy	di	地 第 低 底 递 敌 弟 抵 帝 滴
+fuzzy	dia	嗲 𪦕 地 第 低 底 递 敌 弟 抵
 fuzzy	dian	点 电 店 典 殿 垫 淀 颠 奠 點
 fuzzy	diany	电影 🎥 电压 电源 🔋 店员 电音 典雅 电一 电仪
 fuzzy	dianyi	电一 电仪 电椅 典仪 奠仪 点 电 店 典 殿
@@ -8348,7 +8348,7 @@ fuzzy	shui	随 谁 虽 岁 碎 水 遂 睡 税 说
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
 fuzzy	qi	其 七 柒 妻 气 器 齐 起 骑 祁
@@ -8377,7 +8377,7 @@ fuzzy	chan	参 餐 产 残 惨 馋 缠 禅 灿 阐
 fuzzy	chang	常 长 场 藏 仓 尝 唱 苍 舱 厂
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 fuzzy	haot	好听 嚎啕 豪庭 号啕 好题 浩泰 好疼 好痛 🪼 好图
 fuzzy	haoti	好题 好 号 豪 毫 耗 薅 浩 皓 蒿
@@ -8401,7 +8401,7 @@ fuzzy	j	就 将 及 叫 九 玖 即 加 ➕ 家
 fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
 fuzzy	jie	姐 借 饥饿 接 结 🪢 解 节 界 届
 fuzzy	jiey	借用 介于 ≬ 节约 戒烟 介意 借由 接应 结语 解压
-fuzzy	jieyu	介于 ≬ 结语 结余 节育 解郁 节余 婕妤 界于 劫狱
+fuzzy	jieyu	介于 ≬ 结语 结余 节育 解郁 节余 婕妤 界于 洁玉
 fuzzy	jieyue	节约 借阅 解约 皆曰 界约 阶跃 节钺 介于 ≬ 结语
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
@@ -8410,7 +8410,7 @@ fuzzy	yon	用 拥 永 勇 咏 泳 涌 庸 雍 佣
 fuzzy	yong	用 拥 永 勇 咏 泳 涌 庸 雍 佣
 fuzzy	yongs	勇士 用手 用熟 用上 永生 用时 用水 庸俗 用书 用勺
 fuzzy	yongsh	勇士 用手 用熟 用上 永生 用时 用水 庸俗 用书 用勺
-fuzzy	yongshu	庸俗 用熟 用书 雍叔 用 拥 永 勇 咏 泳
+fuzzy	yongshu	庸俗 用熟 用书 雍叔 泳速 用 拥 永 勇 咏
 fuzzy	yongshui	用水 用谁 涌水 壅水 用 拥 永 勇 咏 泳
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
@@ -8423,9 +8423,9 @@ fuzzy	c	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	ch	从 才 葱 吃 出 次 此 车 成 查
 fuzzy	chu	出 处 粗 除 ➗ 初 促 醋 簇 猝
 fuzzy	chuf	除非 出发 厨房 处罚 触发 处分 处方 出分 触犯 除法
-fuzzy	chufa	出发 处罚 触发 除法 ÷ 初发 触法 促发 猝发 出
+fuzzy	chufa	出发 处罚 触发 除法 ÷ 初发 触法 促发 猝发 粗发
 fuzzy	chufan	触犯 除烦 初犯 出发 处罚 触发 除法 ÷ 初发 触法
-fuzzy	chufang	厨房 处方 粗放 粗纺 出访 初放 储放 初访 出发 处罚
+fuzzy	chufang	厨房 处方 粗放 粗纺 出访 初放 储放 初访 出房 出发
 fuzzy		
 fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
 fuzzy	li	里 离 理 力 利 梨 🍐 李 立 历
@@ -8467,7 +8467,7 @@ fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yi	以 一 已 壹 乙 姨 意 宜 亦 易
 fuzzy	yix	一些 一下 以下 一项 医学 💉 一线 异性 一心 一向
 fuzzy	yixi	乙烯 以西 依稀 议席 议息 一吸 一夕 一洗 一席 一息
-fuzzy	yixia	一下 以下 意下 一夏 遗下 一吓 义侠 乙烯 以西 依稀
+fuzzy	yixia	一下 以下 意下 一夏 遗下 一吓 椅下 义侠 乙烯 以西
 fuzzy	m	呒 呣
 fuzzy	mi	米 密 迷 秘 ㊙️ 蜜 弥 泌 咪 觅
 fuzzy	min	民 敏 闽 闵 皿 悯 泯 抿 岷 愍
@@ -8486,14 +8486,14 @@ fuzzy	keneng	可能 肯 啃 恳 垦 龈 裉 珢 硍 掯
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	hu	户 胡 护 互 乎 湖 呼 沪 糊 壶
-fuzzy	hui	会 回 惠 汇 挥 灰 辉 恢 徽 悔
+fuzzy	hui	会 回 惠 汇 挥 灰 辉 悔 徽 恢
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xia	下 👇 夏 虾 🦐 瞎 辖 侠 吓 厦
 fuzzy	xiax	下线 吓醒 下限 狭小 下旬 下雪 🌨️ 下学 瞎想 下下
-fuzzy	xiaxu	下需 下 👇 夏 虾 🦐 瞎 辖 侠 吓
-fuzzy	xiaxue	下雪 🌨️ 下学 下血 夏雪 下 👇 夏 虾 🦐
+fuzzy	xiaxu	虾须 下 👇 夏 虾 🦐 瞎 辖 侠 吓
+fuzzy	xiaxue	下雪 🌨️ 下学 下血 夏雪 虾须 下 👇 夏 虾
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
 fuzzy		
@@ -8549,7 +8549,7 @@ fuzzy	ge	个 哥 格 各 歌 革 隔 割 🈹 咯
 fuzzy		
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xu	需 续 许 序 须 虚 绪 徐 旭 恤
-fuzzy	xue	学 血 雪 穴 削 薛 靴 鳕 學 噱
+fuzzy	xue	学 血 雪 穴 削 薛 靴 學 鳕 噱
 fuzzy	xues	学生 🧑‍🎓 学术 学说 雪山 🏔️ 学士 学识 学硕 学神
 fuzzy	xuesh	学生 🧑‍🎓 学术 学说 雪山 🏔️ 学生会 学士 学识 学硕
 fuzzy	xueshe	血色 学舌 雪色 学社 学舍 学 血 雪 穴 削
@@ -8645,7 +8645,7 @@ fuzzy	fum	服呒 服 复 府 富 福 负 付 副 幅
 fuzzy	fumu	父母 浮木 服 复 府 富 福 负 付 副
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 fuzzy	dou	都 豆 🫘 斗 痘 抖 逗 兜 窦 陡
 fuzzy		
 fuzzy	s	是 上 👆 说 所 随 数 书 📚 三
@@ -8684,7 +8684,7 @@ fuzzy	q	去 其 却 前 且 区 请 全 切 取
 fuzzy	qi	其 七 柒 妻 气 器 齐 起 骑 祁
 fuzzy	qif	启发 气氛 欺负 起飞 🛫 起伏 气愤 七分 祈福 起付
 fuzzy	qife	其份额 启发 气氛 欺负 起飞 🛫 起伏 气愤 七分 祈福
-fuzzy	qifei	起飞 🛫 岂非 齐妃 其非 其 七 柒 妻 气
+fuzzy	qifei	起飞 🛫 岂非 齐妃 其非 气费 其 七 柒 妻
 fuzzy		
 fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
 fuzzy	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
@@ -8710,21 +8710,21 @@ fuzzy	wangshang	网上 往上 🔼 网商 王上 网尚 网纱 网杀 枉杀 往
 fuzzy		
 fuzzy	m	呒 呣
 fuzzy	ma	吗 马 🐎 码 妈 麻 嘛 玛 骂 蚂
-fuzzy	mai	买 卖 麦 脉 迈 埋 霾 買 劢 唛
+fuzzy	mai	买 卖 麦 脉 迈 埋 霾 劢 買 唛
 fuzzy		
 fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
 fuzzy	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	du	度 ° 读 独 毒 都 督 赌 肚 杜
 fuzzy	duo	多 夺 朵 躲 剁 堕 惰 哆 咄 垛
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 fuzzy	don	动 东 懂 冬 董 洞 🕳️ 冻 栋 咚
 fuzzy	dong	动 东 懂 冬 董 洞 🕳️ 冻 栋 咚
 fuzzy	dongx	东西 洞穴 动向 东线 洞悉 动心 动效 动线 东兴 东行
@@ -8767,7 +8767,7 @@ fuzzy	b	把 吧 被 爸 比 八 不 并 本 办
 fuzzy	bu	不 部 布 步 补 捕 怖 哺 卜 簿
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
@@ -8775,7 +8775,7 @@ fuzzy
 fuzzy	x	下 👇 想 小 先 新 🆕 写 学 选
 fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xih	喜欢 😻 喜好 细化 稀罕 熄火 西湖 西环 嘻哈 西化
-fuzzy	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 浠湖 系
+fuzzy	xihu	西湖 洗护 稀糊 溪湖 潟湖 西户 惜乎 锡壶 洗壶 浠湖
 fuzzy	xihua	细化 西化 细滑 系花 西画 西华 洗化 习画 惜花 戏画
 fuzzy	xihuan	喜欢 😻 西环 西湖岸 西幻 洗换 细化 西化 细滑 系花
 fuzzy		
@@ -8789,14 +8789,14 @@ fuzzy	wan	万 碗 完 玩 晚 湾 丸 萬 卍 弯
 fuzzy	wans	晚上 🌃 完善 玩耍 🛝 王安石 完胜 完事 万岁 万事
 fuzzy	wansh	晚上 🌃 完善 玩耍 🛝 王安石 完胜 完事 万岁 万事
 fuzzy	wansha	玩啥 完杀 玩沙 万 碗 完 玩 晚 湾 丸
-fuzzy	wanshan	完善 万三 丸山 晚膳 万山 万善 纨扇 玩啥 完杀 玩沙
+fuzzy	wanshan	完善 万三 丸山 晚膳 万山 万善 纨扇 弯三 玩啥 完杀
 fuzzy	wanshang	晚上 🌃 腕上 玩赏 玩上 万商 腕伤 玩啥 完杀 玩沙
 fuzzy		
 fuzzy	s	是 上 👆 说 所 随 数 书 📚 三
 fuzzy	sa	啥 杀 撒 沙 傻 洒 莎 砂 仨 飒
 fuzzy	san	三 山 ⛰️ 叁 散 伞 ☂️ 善 删 闪
 fuzzy	sanb	三本 散步 三杯 三遍 三步 三部 三百 扇贝 闪避 散布
-fuzzy	sanbu	散步 三步 三部 散布 三不 删不 彡部 三 山 ⛰️
+fuzzy	sanbu	散步 三步 三部 散布 三不 伞布 苫布 删不 彡部 三
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
 fuzzy	qi	其 七 柒 妻 气 器 齐 起 骑 祁
 fuzzy	qin	亲 侵 琴 勤 秦 覃 寝 钦 沁 擒
@@ -8817,7 +8817,7 @@ fuzzy	su	数 书 📚 术 属 速 述 输 熟 树
 fuzzy	suo	说 所 索 缩 锁 硕 朔 烁 琐 数
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
@@ -8833,7 +8833,7 @@ fuzzy	sh	是 上 👆 说 所 随 数 书 📚 三
 fuzzy	shi	是 时 四 十 事 肆 司 丝 拾 使
 fuzzy	shiq	时期 事情 失去 使其 死去 市区 私企 四千 湿气 士气
 fuzzy	shiqi	时期 使其 私企 湿气 士气 十七 石器 四起 四期 视其
-fuzzy	shiqin	侍寝 事亲 世亲 思亲 斯琴 时期 使其 私企 湿气 士气
+fuzzy	shiqin	侍寝 事亲 世亲 思亲 斯琴 试琴 时期 使其 私企 湿气
 fuzzy	shiqing	事情 实情 私情 四清 司庆 四氢 思情 诗情 世情 世青
 fuzzy		
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
@@ -8873,7 +8873,7 @@ fuzzy	xingq	兴趣 星球 星期 兴起 性侵 性情 行权 兴全 性强 型�
 fuzzy	xingqi	星期 兴起 刑期 行期 腥气 行乞 行气 性器 行棋 姓祁
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 fuzzy	dou	都 豆 🫘 斗 痘 抖 逗 兜 窦 陡
 fuzzy		
 fuzzy	q	去 其 却 前 且 区 请 全 切 取
@@ -8909,7 +8909,7 @@ fuzzy	le	了 乐 勒 肋 叻 饹 簕 仂 泐 鳓
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	du	度 ° 读 独 毒 都 督 赌 肚 杜
@@ -8946,7 +8946,7 @@ fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
 fuzzy	zhu	组 祝 ㊗️ 住 足 族 租 朱 主 煮
 fuzzy	zhuo	做 作 座 左 👈 坐 桌 着 卓 捉
 fuzzy	zhuoz	作者 坐在 坐着 作战 桌子 着重 做这 做主 坐姿 作证
-fuzzy	zhuozi	桌子 坐姿 坐直 佐治 坐支 镯子 卓志 卓资 左值 作字
+fuzzy	zhuozi	桌子 坐姿 坐直 佐治 坐支 卓志 镯子 卓资 左值 作字
 fuzzy		
 fuzzy	s	是 上 👆 说 所 随 数 书 📚 三
 fuzzy	sh	是 上 👆 说 所 随 数 书 📚 三
@@ -8971,7 +8971,7 @@ fuzzy	ge	个 哥 格 各 歌 革 隔 割 🈹 咯
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	yo	哟 唷 喲 嚛 𪠸
@@ -8989,7 +8989,7 @@ fuzzy	zu	组 祝 ㊗️ 住 足 族 租 朱 主 煮
 fuzzy	zuo	做 作 座 左 👈 坐 桌 着 卓 捉
 fuzzy	zuoj	作家 左脚 座驾 捉奸 捉急 做精 佐井 着即 做旧 作价
 fuzzy	zuoji	捉急 着即 座机 ☎️ 坐骑 捉鸡 拙计 卓记 佐剂 做
-fuzzy	zuojia	作家 座驾 作价 作假 捉急啊 做假 拙计啊 左家 酌加 卓家
+fuzzy	zuojia	作家 座驾 作价 作假 捉急啊 做假 拙计啊 左家 桌夹 酌加
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
 fuzzy	wom	我呒 我 握 沃 卧 窝 涡 蜗 挝 渥
@@ -9000,7 +9000,7 @@ fuzzy	y	也 有 🈶 与 用 要 以 一 月 🈷️
 fuzzy	ya	呀 亚 压 牙 雅 鸭 涯 崖 丫 鸦
 fuzzy	yao	要 药 邀 腰 摇 谣 耀 姚 咬 遥
 fuzzy		
-fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 錒 𠼞 𥥩
+fuzzy	a	啊 😦 阿 锕 嗄 腌 吖 呵 錒 𠼞
 fuzzy	an	按 安 案 暗 俺 岸 氨 黯 胺 鞍
 fuzzy	ans	暗示 🎗️ 按时 暗杀 按说 安上 暗算 岸上 暗色 安帅
 fuzzy	ansh	暗示 🎗️ 按时 暗杀 按说 安上 暗算 岸上 暗色 安帅
@@ -9022,11 +9022,11 @@ fuzzy	renw	认为 任务 人物 人文 人为 人王 人外 壬烷 人无 任我
 fuzzy	renwu	任务 人物 人无 人武 壬午 仁武 人 任 认 仁
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wa	哇 瓦 挖 娃 蛙 袜 洼 娲 佤 窊
-fuzzy	wai	外 歪 崴 喎 呙 竵 㖞 咼 瀤 㗏
-fuzzy	waim	外呒 外 歪 崴 喎 呙 竵 㖞 咼 瀤
-fuzzy	waimi	外米 外 歪 崴 喎 呙 竵 㖞 咼 瀤
-fuzzy	waimia	外米啊 外 歪 崴 喎 呙 竵 㖞 咼 瀤
-fuzzy	waimian	外面 外 歪 崴 喎 呙 竵 㖞 咼 瀤
+fuzzy	wai	外 歪 崴 喎 呙 竵 𠰻 顡 㨤 䠿
+fuzzy	waim	外呒 外 歪 崴 喎 呙 竵 𠰻 顡 㨤
+fuzzy	waimi	外米 外 歪 崴 喎 呙 竵 𠰻 顡 㨤
+fuzzy	waimia	外米啊 外 歪 崴 喎 呙 竵 𠰻 顡 㨤
+fuzzy	waimian	外面 外 歪 崴 喎 呙 竵 𠰻 顡 㨤
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	de	的 得 🉐 地 德 嘚 锝 徳 惪 悳
@@ -9038,7 +9038,7 @@ fuzzy	feng	风 丰 封 峰 锋 凤 疯 冯 奉 逢
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
 fuzzy	da	打 大 达 答 搭 嗒 達 妲 瘩 靼
@@ -9054,7 +9054,7 @@ fuzzy	meitia	媒体啊 媒体 美体 没提 每题 没 美 每 媒 妹
 fuzzy	meitian	每天 梅田 没填 煤田 媒体啊 媒体 美体 没提 每题 没
 fuzzy		
 fuzzy	d	的 得 🉐 地 对 但 等 都 到 多
-fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 对哦 的 得
+fuzzy	do	东欧 斗殴 迪欧 对偶 东瓯 地偶 电偶 堆沤 对哦 的
 fuzzy	dou	都 豆 🫘 斗 痘 抖 逗 兜 窦 陡
 fuzzy		
 fuzzy	l	了 来 里 乐 啦 拉 连 类 离 老
@@ -9062,13 +9062,13 @@ fuzzy	li	里 离 理 力 利 梨 🍐 李 立 历
 fuzzy	lia	俩 倆 里 离 理 力 利 梨 🍐 李
 fuzzy	lian	连 练 联 脸 链 恋 立案 炼 离岸 李安
 fuzzy	lianx	联系 连续 练习 联想 脸型 连线 怜惜 脸相 联星 练胸
-fuzzy	lianxi	联系 练习 怜惜 联席 濂溪 莲溪 连 练 联 脸
+fuzzy	lianxi	联系 练习 怜惜 联席 濂溪 莲溪 连锡 连 练 联
 fuzzy		
 fuzzy	s	是 上 👆 说 所 随 数 书 📚 三
 fuzzy	sh	是 上 👆 说 所 随 数 书 📚 三
 fuzzy	shu	数 书 📚 术 属 速 述 输 熟 树
 fuzzy	shuf	舒服 束缚 书法 书房 苏菲 抒发 薯粉 书封 书风 叔父
-fuzzy	shufa	书法 抒发 术法 束发 梳发 速发 数 书 📚 术
+fuzzy	shufa	书法 抒发 术法 束发 梳发 速发 竖法 数 书 📚
 fuzzy	z	在 再 载 灾 中 这 做 最 则 只
 fuzzy	zh	在 再 载 灾 中 这 做 之后 最后 最
 fuzzy	zhe	这 则 者 着 折 择 责 泽 啧 浙
@@ -9079,14 +9079,14 @@ fuzzy	j	就 将 及 叫 九 玖 即 加 ➕ 家
 fuzzy	ji	及 即 既 计 急 积 几 暨 季 集
 fuzzy	jia	加 ➕ 家 价 架 假 佳 驾 甲 夹
 fuzzy	jiag	价格 架构 加工 加个 嫁给 加固 加盖 加过 家狗 甲骨
-fuzzy	jiage	价格 加个 家哥 贾哥 嫁个 架个 家鸽 加 ➕ 家
+fuzzy	jiage	价格 加个 家哥 贾哥 嫁个 佳格 架个 家鸽 加 ➕
 fuzzy		
 fuzzy	b	把 吧 被 爸 比 八 不 并 本 办
 fuzzy	bi	比 必 毕 避 币 笔 🖊️ 逼 闭 鼻
 fuzzy	bij	比较 毕竟 笔记 📔 必将 笔尖 ✒️ 逼近 比价 鼻尖
 fuzzy	biji	笔记 📔 笔迹 逼急 碧姬 比及 闭集 避忌 碧鸡 比
-fuzzy	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲 鼻痂 臂架
-fuzzy	bijiao	比较 必叫 比价 笔记啊 必加 币价 比甲 笔架 比嘉 鼻甲
+fuzzy	bijia	比价 笔记啊 必加 币价 比甲 笔架 比嘉 壁架 闭架 鼻甲
+fuzzy	bijiao	比较 必叫 笔胶 逼叫 比价 笔记啊 必加 币价 比甲 笔架
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
@@ -9118,7 +9118,7 @@ fuzzy	xi	系 习 喜 西 息 戏 洗 席 悉 惜
 fuzzy	xia	下 👇 夏 虾 🦐 瞎 辖 侠 吓 厦
 fuzzy	xiac	下次 下场 下车 瑕疵 下沉 下层 下垂 瞎扯 夏朝 下床
 fuzzy	xiach	下次 下场 下车 瑕疵 下沉 下层 下垂 瞎扯 夏朝 下床
-fuzzy	xiache	下车 瞎扯 下册 下策 下侧 下 👇 夏 虾 🦐
+fuzzy	xiache	下车 瞎扯 下册 下策 下侧 下撤 下 👇 夏 虾
 fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wo	我 握 沃 卧 窝 涡 蜗 挝 渥 斡
 fuzzy		
@@ -9148,7 +9148,7 @@ fuzzy	w	我 为 握 万 问 外 未 位 无 往
 fuzzy	wu	无 五 伍 吴 武 务 吾 勿 午 误
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
-fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𨉣
+fuzzy	ha	哈 蛤 铪 虾 🦐 奤 紦 蝦 鉿 𡄟
 fuzzy	hao	好 号 豪 毫 耗 薅 浩 皓 蒿 蚝
 fuzzy	t	他 她 它 天 图 挺 听 提 太 同
 fuzzy	ta	他 她 它 塔 踏 塌 挞 牠 榻 遢
@@ -9210,7 +9210,7 @@ fuzzy	dajia	大家 打架 🤼‍♂️ 打假 打击啊 大忌啊 大驾 大假
 fuzzy		
 fuzzy	h	和 好 会 后 或 还 很 回 厚 花
 fuzzy	he	和 合 🈴 何 河 核 喝 呵 贺 鹤
-fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 䓳
+fuzzy	hen	很 恨 痕 狠 哏 𬣳 佷 詪 噷 拫
 fuzzy		
 fuzzy	g	个 给 跟 更 过 改 该 搞 高 刚
 fuzzy	ga	尬 咖 噶 嘎 伽 旮 尕 钆 尜 轧
@@ -9243,8 +9243,8 @@ fuzzy	zai	在 再 载 灾 摘 债 窄 宅 寨 仔
 fuzzy		
 fuzzy	n	嗯 㕶 𠮾
 fuzzy	no	嗯哦 嗯 㕶 𠮾
-fuzzy	non	弄 农 浓 脓 侬 哝 秾 𬪩 濃 農
-fuzzy	nong	弄 农 浓 脓 侬 哝 秾 𬪩 濃 農
+fuzzy	non	弄 农 浓 脓 侬 哝 秾 𬪩 濃 挵
+fuzzy	nong	弄 农 浓 脓 侬 哝 秾 𬪩 濃 挵
 fuzzy	nongc	农村 农场 弄出 弄成 浓稠 浓醇 农残 农畜 浓茶 弄错
 fuzzy	nongcu	弄出 农畜 弄 农 浓 脓 侬 哝 秾 𬪩
 fuzzy	nongcun	农村 浓醇 弄出 农畜 弄 农 浓 脓 侬 哝

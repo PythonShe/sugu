@@ -69,7 +69,9 @@ cmake_dep() { # dir [args...]
 
 # AzooKey links its own, older marisa-trie through SwiftyMarisa. Renaming the
 # namespace here keeps the two copies from resolving to each other's symbols.
-# OpenCC is pointed at the same marisa instead of its bundled 0.2.6.
+# OpenCC is pointed at the same marisa instead of its bundled 0.2.6. Its jieba
+# plugin (OpenCC 1.4) is a dylib Sugu does not load, and its link would look
+# for the unrenamed marisa.
 MARISA_FLAGS="-Dmarisa=rime_marisa -I$PREFIX/include"
 
 DEPS="$WORK/src/librime/deps"
@@ -80,7 +82,7 @@ cmake_dep "$DEPS/marisa-trie" -DBUILD_TESTING=OFF -DENABLE_TOOLS=OFF \
 cmake_dep "$DEPS/yaml-cpp" -DYAML_CPP_BUILD_CONTRIB=OFF -DYAML_CPP_BUILD_TESTS=OFF \
   -DYAML_CPP_BUILD_TOOLS=OFF
 cmake_dep "$DEPS/opencc" -DBUILD_DOCUMENTATION=OFF -DENABLE_GTEST=OFF \
-  -DUSE_SYSTEM_MARISA=ON -DCMAKE_CXX_FLAGS="$MARISA_FLAGS" \
+  -DUSE_SYSTEM_MARISA=ON -DBUILD_OPENCC_JIEBA_PLUGIN=OFF -DCMAKE_CXX_FLAGS="$MARISA_FLAGS" \
   -DCMAKE_EXE_LINKER_FLAGS="-L$PREFIX/lib"
 
 cmake_dep "$WORK/src/librime" \

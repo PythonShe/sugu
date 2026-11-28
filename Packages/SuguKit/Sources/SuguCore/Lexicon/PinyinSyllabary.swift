@@ -5,7 +5,7 @@ public struct PinyinSyllabary: Sendable {
     private let syllables: Set<String>
     private let longest: Int
 
-    /// The interjection syllables without a vowel (m, n, ng) are left out:
+    /// The interjection syllables without a vowel (hm, m, n, ng) are left out:
     /// words are not written with them, and they would make `xian` split
     /// as `xia n` as well as `xi an`.
     public init(_ syllables: Set<String>) {

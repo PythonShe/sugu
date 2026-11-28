@@ -14,7 +14,7 @@ license.
 
 ================================================================================
 
-librime 1.17.0
+librime 1.18.0
 https://github.com/rime/librime
 License: BSD-3-Clause
 
@@ -415,7 +415,7 @@ DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 
-rime-wanxiang v18.1.6 (dictionary data, compiled)
+rime-wanxiang v18.2.1 (dictionary data, compiled)
 https://github.com/amzxyz/rime_wanxiang
 License: CC-BY-4.0
 
@@ -1465,7 +1465,7 @@ SOFTWARE.
 
 ================================================================================
 
-Sparkle 2.10.0
+Sparkle 2.10.1
 https://sparkle-project.org
 License: MIT (bsdiff and other parts: BSD-style, below)
 
@@ -2099,7 +2099,7 @@ License: Apache-2.0
 
 ================================================================================
 
-Swift Collections 1.7.3
+Swift Collections 1.7.6
 https://github.com/apple/swift-collections
 License: Apache-2.0
 

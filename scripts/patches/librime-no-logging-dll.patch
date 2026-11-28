@@ -1,0 +1,15 @@
+diff --git a/src/rime/no_logging.h b/src/rime/no_logging.h
+index 4441371..5456f85 100644
+--- a/src/rime/no_logging.h
++++ b/src/rime/no_logging.h
+@@ -1,6 +1,10 @@
+ #ifndef RIME_NO_LOGGING_H_
+ #define RIME_NO_LOGGING_H_
+ 
++// Sugu: RIME_DLL, which logging.h brings in through rime_api.h and the
++// classes in 1.18.0 now carry, is undefined without logging.
++#include <rime_api.h>
++
+ namespace rime {
+ 
+ class VoidLogger {
