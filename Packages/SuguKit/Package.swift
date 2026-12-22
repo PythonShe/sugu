@@ -35,7 +35,7 @@ let package = Package(
             traits: ["Zenzai"]
         ),
         // Keep in step with SPARKLE_VERSION in scripts/versions.sh.
-        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.1"),
+        .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.11.0"),
     ],
     targets: [
         .target(name: "SuguCore", swiftSettings: swiftSettings),

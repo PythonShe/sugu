@@ -69,8 +69,8 @@ CLDR_REF=release-46
 CLDR_LICENSE_SHA256=743308f92225393665b0722b73418b4d4061fd2163e8e9c38b3368904acf19d6
 
 # Sparkle, the updater (Packages/SuguKit/Package.swift pins the same version).
-SPARKLE_VERSION=2.10.1
-SPARKLE_TOOLS_SHA256=1a856d2a9edb8e628de88121d7be04cf0e2167f8641650b78fca00b14244cf27
+SPARKLE_VERSION=2.11.0
+SPARKLE_TOOLS_SHA256=34940e60a4f8a0b1c3bcbb8a6ecc15a0708b55d0b667e9a3bfc732df354bb89e
 SPARKLE_LICENSE_SHA256=389a4e4e9a32f059775b13a06e25a591445ba229d2838d26dd3e7c0c45127cfe
 # Creative Commons Paternité 2.0 France legal code (Tatoeba), from the
 # cc-legal-tools-data repository.

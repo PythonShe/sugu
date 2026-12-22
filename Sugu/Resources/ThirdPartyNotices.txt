@@ -1388,7 +1388,7 @@ SOFTWARE.
 
 ================================================================================
 
-Sparkle 2.10.1
+Sparkle 2.11.0
 https://sparkle-project.org
 License: MIT (bsdiff and other parts: BSD-style, below)
 
@@ -2063,7 +2063,7 @@ License: Apache-2.0
 
 ================================================================================
 
-Swift Collections 1.7.6
+Swift Collections 1.7.8
 https://github.com/apple/swift-collections
 License: Apache-2.0
 

@@ -1,5 +1,5 @@
 {
-  "originHash" : "471eddedd2309d80af71915006384f34aad264fafe1f652b57faf1b1d5ab966f",
+  "originHash" : "f3d9a7307b15ac0ea12c355afdaecacc1042861d59357342af822fbde69564ba",
   "pins" : [
     {
       "identity" : "azookeykanakanjiconverter",
@@ -23,8 +23,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sparkle-project/Sparkle",
       "state" : {
-        "revision" : "ab7d71291238df6e0492143b120c9b696a35f603",
-        "version" : "2.10.1"
+        "revision" : "bef2743ccad93e1c04e70c44cd80252d90d2637f",
+        "version" : "2.11.0"
       }
     },
     {
@@ -41,8 +41,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-collections",
       "state" : {
-        "revision" : "88754449ab766a739610b660e117762115fabc9c",
-        "version" : "1.7.6"
+        "revision" : "c423e344e9d88520855da70b8e51c38624895e8b",
+        "version" : "1.7.8"
       }
     },
     {
