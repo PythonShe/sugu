@@ -34,12 +34,12 @@ export default {
   },
   privacy: {
     title: '隐私',
-    updated: '2026年10月22日更新',
+    updated: '2026年12月22日更新',
     sections: [
       {
         title: 'Sugu 保存的内容',
         body: [
-          'Sugu 从你上屏的内容中学到的词和短语，以及你添加的词，都保存在你 Mac 上的数据库中。你可以搜索和删除它们、忘记过去一小时学到的内容、在某些应用中停止学习，或关闭学习。',
+          'Sugu 从你上屏的内容中学到的词和短语、当时它给出的首选，以及你添加的词，都保存在你 Mac 上的数据库中。你可以搜索和删除它们、忘记过去一小时学到的内容、在某些应用中停止学习，或关闭学习。',
           'Sugu 会读取输入框中已有的文字来为候选词排序，但从不保存这些文字。',
           '如果你开启 Apple 的语言模型（macOS 27 或更高版本）来翻译或改写文字，它在你的 Mac 上运行，不发送任何内容。',
           '如果你选择了一个文件夹在多台 Mac 之间同步学到的词，Sugu 会把它们写入该文件夹，由同步该文件夹的服务传送。',
@@ -49,8 +49,8 @@ export default {
         title: 'Sugu 发送的内容',
         body: ['Sugu 没有遥测、崩溃报告、数据分析，也没有账户。它只在以下情况联网：'],
         list: [
-          '检查更新（可以关闭）：连接 sugu.zheng-she.com 检查 Sugu；打开设置时，每天最多一次连接 GitHub，检查你已下载的雾凇拼音词库和语法模型是否有新版本。不发送有关你 Mac 的信息，发往 sugu.zheng-she.com 的请求中只包含 Sugu 的版本号。',
-          '你主动发起的下载：可选的雾凇拼音词库来自 GitHub，语法模型来自 GitHub 或 sugu.zheng-she.com，更大的外来词词典来自 sugu.zheng-she.com，Zenzai 模型来自 Hugging Face。',
+          '检查更新（可以关闭）：连接 sugu.zheng-she.com。不发送有关你 Mac 的信息，请求中只包含 Sugu 的版本号。',
+          '你主动发起的下载：Sugu 的更新和更大的外来词词典来自 sugu.zheng-she.com，Zenzai 模型来自 Hugging Face。',
         ],
       },
       {

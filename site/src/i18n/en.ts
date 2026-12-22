@@ -32,12 +32,12 @@ export default {
   },
   privacy: {
     title: 'Privacy',
-    updated: 'Updated October 22, 2026',
+    updated: 'Updated December 22, 2026',
     sections: [
       {
         title: 'What Sugu keeps',
         body: [
-          'The words and phrases Sugu learns from what you commit, and the words you add, stay in a database on your Mac. You can search and delete them, forget the last hour, stop learning in some apps, or turn learning off.',
+          'The words and phrases Sugu learns from what you commit, with what it had suggested instead, and the words you add, stay in a database on your Mac. You can search and delete them, forget the last hour, stop learning in some apps, or turn learning off.',
           'Text already in the field, which Sugu reads to rank candidates, is never stored.',
           'Apple’s language model (macOS 27 or later), if you turn it on to translate or rewrite text, runs on your Mac and sends nothing.',
           'If you choose a folder to sync learned words between Macs, Sugu writes them there; whatever syncs that folder carries them.',
@@ -49,8 +49,8 @@ export default {
           'Sugu has no telemetry, crash reporting or analytics, and no account. It connects only for:',
         ],
         list: [
-          'Update checks, which you can turn off: to sugu.zheng-she.com for Sugu, and, when you open Settings, at most once a day to GitHub for newer releases of the rime-ice dictionary and grammar model you downloaded. They send nothing about your Mac; the request to sugu.zheng-she.com names Sugu’s version.',
-          'Downloads you start: the optional rime-ice dictionary from GitHub, the grammar model from GitHub or sugu.zheng-she.com, the larger foreign-word dictionary from sugu.zheng-she.com, and the Zenzai model from Hugging Face.',
+          'Update checks, which you can turn off, to sugu.zheng-she.com. They send nothing about your Mac; the request names Sugu’s version.',
+          'Downloads you start: Sugu’s updates and the larger foreign-word dictionary from sugu.zheng-she.com, and the Zenzai model from Hugging Face.',
         ],
       },
       {
