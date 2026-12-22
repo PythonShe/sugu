@@ -35,6 +35,11 @@ struct CandidateAssembler {
         var foreignWords: ForeignWords?
     }
 
+    /// Learned words brought up behind the first choice of an engine that
+    /// ranks them itself: with time most characters of a reading are
+    /// learned, and all of them would fill the page.
+    private static let broughtUp = 2
+
     func assemble(_ input: Input) -> [Candidate] {
         let state = input.state
         guard input.includesSuguCandidates else { return state.candidates }
@@ -53,8 +58,11 @@ struct CandidateAssembler {
              isAdded: word.pinned || word.kind == .user)
         }
         if input.ranksLearnedWords, !learned.isEmpty {
-            // Where the engine put them stands, unless the user said so.
-            let offered = Set(engine.map(\.text))
+            // Where the engine put them stands, unless the user added them
+            // or they are past its first page. Nothing here depends on how
+            // much of its list is loaded, or the order would change as more
+            // of it is.
+            let offered = Set(engine.prefix(input.pageSize).map(\.text))
             learned.removeAll { !$0.isAdded && offered.contains($0.candidate.text) }
         }
         var computedCandidates = computed.candidates(for: state.reading, mode: input.mode)
@@ -87,12 +95,15 @@ struct CandidateAssembler {
         }
         latinFirst.map(append)
         // Established words lead; a word chosen once follows the engine's
-        // first choice (`LearnedWord.isEstablished`).
-        learned.filter(\.isEstablished).forEach { append($0.candidate) }
+        // first choice (`LearnedWord.isEstablished`), as all but the words
+        // the user added do where the engine ranks them itself.
+        let leads = learned.map { input.ranksLearnedWords ? $0.isAdded : $0.isEstablished }
+        zip(learned, leads).forEach { if $1 { append($0.candidate) } }
         foreign.established.forEach(append)
         foreign.leading.forEach(append)
         if let first = engine.first { append(first) }
-        learned.filter { !$0.isEstablished }.forEach { append($0.candidate) }
+        let following = zip(learned, leads).filter { !$1 }.map(\.0.candidate), broughtUp = input.ranksLearnedWords ? Self.broughtUp : following.count
+        following.prefix(broughtUp).forEach(append)
         foreign.taught.forEach(append)
         computedCandidates.forEach(append)
         // Symbols by name come after the words of the same reading the
@@ -101,7 +112,9 @@ struct CandidateAssembler {
         engine.dropFirst().prefix(1).forEach(append)
         symbols.forEach(append)
         foreign.following.forEach(append)
-        engine.dropFirst(2).forEach(append)
+        engine.dropFirst(2).prefix(input.pageSize).forEach(append)
+        following.dropFirst(broughtUp).forEach(append)
+        engine.dropFirst(2 + input.pageSize).forEach(append)
         // The best guess goes near the page's end, where the eye finds it
         // without it ever passing for the engine's choice.
         if let guess = foreign.guess, seen.insert(guess.text).inserted {

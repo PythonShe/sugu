@@ -50,8 +50,9 @@ decisions 6 and 8 of ADR 0005.
 
 8. **Learned words join the search, they do not jump the list.** The user's
    words are a second dictionary, searched with the first. Only words the
-   user pinned or added themselves lead the candidates; the rest win when
-   the sentence makes them likely.
+   user pinned or added themselves lead the candidates. The rest win when
+   the sentence makes them likely; of those that end up past the first page,
+   the best two follow the first candidate.
 
 9. **Scripts by OpenCC's tables, without its library.** The dictionary and
    model are Simplified. OpenCC's dictionaries (Apache-2.0) are compiled

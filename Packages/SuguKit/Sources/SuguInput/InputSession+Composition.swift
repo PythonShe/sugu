@@ -30,12 +30,11 @@ extension InputSession {
         transformed = nil
         list.setHighlight(nil)
         showsConversionWindow = false
-        context = readContext()
+        followField(engine)
         if readsVocabulary {
             readsVocabulary = false
             vocabulary = readVocabulary()
         }
-        engine.setLeftContext(context)
         engine.insert(input)
         refresh()
     }
@@ -146,13 +145,7 @@ extension InputSession {
     func select(_ candidate: Candidate) {
         guard let engine = active else { return }
         switch candidate.source {
-        case .engine(let index):
-            switch engine.select(index) {
-            case .committed(let commit): self.commit(commit)
-            case .continued:
-                list.highlight = nil
-                refresh()
-            }
+        case .engine(let index): finish(engine.select(index))
         case .learned:
             // Shown in the script in use; the store finds the word in any.
             let learns = engine.traits.learnsCommits
@@ -175,6 +168,30 @@ extension InputSession {
             let teaches = learns && engine.traits.learnsCommits
             commitWhole(candidate.text, word: candidate.text, learn: teaches, undoable: teaches)
         }
+    }
+
+    /// Commits what a choice ended, or goes on with the rest.
+    private func finish(_ selection: SelectionResult) {
+        switch selection {
+        case .committed(let commit): self.commit(commit)
+        case .continued:
+            list.highlight = nil
+            refresh()
+        }
+    }
+
+    /// Takes the first or last character of the highlighted word, after any
+    /// words chosen before it; false when it is no word to take one from,
+    /// as a numeral or date made from the input is not.
+    func selectCharacter(last: Bool) -> Bool {
+        guard let engine = active, let candidate = list.highlighted, candidate.source != .computed, candidate.text.count > 1,
+              candidate.text.allSatisfy(\.isHan), let character = last ? candidate.text.last : candidate.text.first else { return false }
+        if case .engine(let index) = candidate.source, let selection = engine.selectCharacter(index, last: last) {
+            finish(selection)
+        } else {
+            commitWhole(String(character))
+        }
+        return true
     }
 
     /// Commits `text` for the whole composition, which the engine drops:
@@ -315,6 +332,7 @@ extension InputSession {
         let engine = undoable.engine
         active = engine
         engine.clear()
+        followField(engine)
         if undoable.readingIsSpelling {
             engine.insert(undoable.commit.reading)
         } else {
@@ -325,6 +343,16 @@ extension InputSession {
         return true
     }
 
+    /// Characters of Chinese reconverted at once: a sentence, which an
+    /// engine reads again within a frame or two.
+    private static let longestReconversion = 40
+
+    /// Gives the engine the text its composition is about to follow.
+    private func followField(_ engine: any CompositionEngine) {
+        context = readContext()
+        engine.setLeftContext(context)
+    }
+
     /// Reconverts the selected text in fields that expose it: the selection
     /// becomes a composition of its reading, the one it was learned with or
     /// else the dictionary's.
@@ -332,7 +360,7 @@ extension InputSession {
     @discardableResult
     public func reconvertSelection() -> Bool {
         guard mode != .english, isEmpty, canReadField, let client, let selected = client.selectedText(), !selected.isEmpty,
-              let engine = engines.engine(for: mode) else { return false }
+              mode == .japanese || selected.count <= Self.longestReconversion, let engine = engines.engine(for: mode) else { return false }
         let reading: String
         if mode == .japanese {
             reading = WidthConversion.hiragana(selected).isHiraganaReading ? WidthConversion.hiragana(selected) : (store?.reading(for: selected, mode: mode) ?? selected)
@@ -345,10 +373,17 @@ extension InputSession {
             guard let known = learned ?? engines.chineseReading(of: selected) else { return false }
             reading = known
         }
+        engine.clear()
+        followField(engine)
+        engine.restore(reading: reading)
+        // More than one composition holds: its start would be committed over
+        // the selection, and Esc could not put that back.
+        guard engine.takeOverflow() == nil else {
+            engine.clear()
+            return false
+        }
         active = engine
         reconverted = selected
-        engine.clear()
-        engine.restore(reading: reading)
         showsConversionWindow = true
         refresh()
         return true
