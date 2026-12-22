@@ -137,6 +137,9 @@ public protocol CompositionEngine: AnyObject {
     /// Chooses where the list began with `suggestion`, which need not be
     /// the engine's own first; nil when it did.
     func select(_ index: Int, insteadOf suggestion: String?) -> SelectionResult
+    /// The input the field goes on with when the candidate at `index` is
+    /// chosen while typing; empty when the candidate takes all of it.
+    func rest(after index: Int) -> String
     /// Chooses only the first or last character of a word; nil when the
     /// engine does not.
     func selectCharacter(_ index: Int, last: Bool) -> SelectionResult?
@@ -168,6 +171,7 @@ public protocol CompositionEngine: AnyObject {
 extension CompositionEngine {
     public func loadCandidates(upTo index: Int) -> Bool { false }
     public func select(_ index: Int, insteadOf suggestion: String?) -> SelectionResult { select(index) }
+    public func rest(after index: Int) -> String { "" }
     public func selectCharacter(_ index: Int, last: Bool) -> SelectionResult? { nil }
     public func clearPending() -> Bool { false }
     public func takeOverflow() -> Commit? { nil }

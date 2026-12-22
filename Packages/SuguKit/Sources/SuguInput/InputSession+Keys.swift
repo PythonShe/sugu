@@ -390,6 +390,7 @@ extension InputSession {
         case VirtualKey.returnKey, VirtualKey.keypadEnter:
             if transformed != nil || (list.highlight != nil && (!converting || highlightsOwnCandidate)) {
                 commitHighlighted()
+                commitRest()
             } else {
                 commitConverted(engine)
             }
@@ -470,8 +471,17 @@ extension InputSession {
             return true
         }
         if !converting, transformed == nil, list.highlight == nil, let symbol = zSymbol(after: engine.state, for: character) {
-            engine.deleteBackward()
-            engine.insert(symbol)
+            if engine.state.segments.contains(where: { $0.role == .converted }) {
+                // Taking out a z alone after a chosen clause would take the
+                // choice back, so it goes once the symbol is in.
+                engine.insert(symbol)
+                engine.moveCaret(.left)
+                engine.deleteBackward()
+                engine.moveCaret(.right)
+            } else {
+                engine.deleteBackward()
+                engine.insert(symbol)
+            }
             refresh()
             return true
         }
@@ -482,6 +492,13 @@ extension InputSession {
             return true
         }
         if engine.accepts(character) {
+            if !converting, transformed == nil, let index = list.highlighted?.engineIndex, !engine.rest(after: index).isEmpty {
+                // Chosen for the start of the input, whose rest is typed on.
+                commitHighlighted()
+                engine.insert(input(for: key, character: character))
+                refresh()
+                return true
+            }
             if converting || transformed != nil || list.highlight != nil {
                 // Typing on after a choice commits it and starts afresh; a
                 // mark that ends a phrase goes with it, as in Google's and

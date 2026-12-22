@@ -51,18 +51,21 @@ extension InputSession {
             commit(engine.commitConverted() ?? engine.commitRaw())
         } else if composition(of: engine) == .live {
             commitHighlighted()
-            // A partial selection (a phrase for the first syllables) leaves
-            // the rest composing; focus is leaving, so commit all of it.
-            if let rest = active, !rest.state.isEmpty {
-                commit(rest.commitConverted() ?? rest.commitRaw())
-            }
+            commitRest()
         } else if list.highlight != nil, engine.state.phase != .converting || highlightsOwnCandidate {
-            // A highlighted prediction is what the field shows.
+            // A candidate gone to is what the field shows.
             commitHighlighted()
+            commitRest()
         } else {
             commitConverted(engine)
         }
         if let rest = active, !rest.state.isEmpty { cancelComposition() }
+    }
+
+    /// Commits what a choice for the start of the input (a phrase, a
+    /// clause) left composing, where all of it is to be committed.
+    func commitRest() {
+        if let rest = active, !rest.state.isEmpty { commit(rest.commitConverted() ?? rest.commitRaw()) }
     }
 
     /// Commits the conversion, or the kana typed when there is none, in

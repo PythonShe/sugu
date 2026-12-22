@@ -43,6 +43,8 @@ public final class AzooKeyEngine: CompositionEngine {
         var typed: String
         /// The composition before this clause was fixed, to step back to.
         var before: ComposingText
+        /// The composition it left.
+        var after: ComposingText
     }
 
     private var converter: KanaKanjiConverter {
@@ -87,7 +89,11 @@ public final class AzooKeyEngine: CompositionEngine {
     /// Clause length chosen with Shift-arrows, in kana; nil lets the
     /// converter pick the first clause.
     private var focusLength: Int?
-    private var predictions: [KanaKanjiConverterModule.Candidate] = []
+    /// The candidates listed while typing, and the input they convert.
+    private var listed: [KanaKanjiConverterModule.Candidate] = []
+    private var listedInput = ComposingText()
+    /// What the field shows after the listed candidate last gone to.
+    private var shownRest: (index: Int, text: String)?
     private var followingText = ""
     /// What live conversion shows for the unfixed input; nil shows kana.
     private var liveText: String?
@@ -403,17 +409,50 @@ public final class AzooKeyEngine: CompositionEngine {
         return KanaLayout.applying(mark, to: before)
     }
 
+    /// Right after a clause was chosen while typing, or with nothing before
+    /// the caret, takes the choice back, as in Chinese.
     public func deleteBackward() {
         if converting { cancelConversion(); return }
-        guard !composing.isEmpty else { return }
-        composing.deleteBackwardFromCursorPosition(count: 1)
+        if let last = fixed.last, composing == last.after || composing.convertTargetCursorPosition == 0 {
+            reopenLastClause()
+        } else if !composing.isEmpty {
+            composing.deleteBackwardFromCursorPosition(count: 1)
+            reopenWhenNothingIsLeft()
+        }
         refreshComposing()
     }
 
     public func deleteForward() {
         if converting { cancelConversion(); return }
         composing.deleteForwardFromCursorPosition(count: 1)
+        reopenWhenNothingIsLeft()
         refreshComposing()
+    }
+
+    /// With nothing left to convert, the last choice is what stands to be
+    /// changed.
+    private func reopenWhenNothingIsLeft() {
+        if composing.isEmpty, !fixed.isEmpty { reopenLastClause() }
+    }
+
+    /// Puts the last fixed clause back into the input, ahead of what was
+    /// typed since.
+    private func reopenLastClause() {
+        guard let last = fixed.popLast() else { return }
+        guard composing != last.after else {
+            composing = last.before
+            return
+        }
+        let kana = last.before.convertTarget.dropLast(last.after.convertTarget.count) + composing.convertTarget
+        var joined = ComposingText()
+        joined.insertAtCursorPosition(last.before.input.dropLast(last.after.input.count) + composing.input)
+        // The keys of both may read as other kana together (ん, then な).
+        if joined.convertTarget != kana {
+            joined = ComposingText()
+            joined.insertAtCursorPosition(String(kana), inputStyle: .direct)
+        }
+        _ = joined.moveCursorFromCursorPosition(count: composing.convertTargetCursorPosition - composing.convertTarget.count)
+        composing = joined
     }
 
     public func moveCaret(_ motion: CaretMotion) {
@@ -434,8 +473,7 @@ public final class AzooKeyEngine: CompositionEngine {
             return true
         }
         guard !composing.isEmpty else { return false }
-        _ = composing.moveCursorFromCursorPosition(count: composing.convertTarget.count - composing.convertTargetCursorPosition)
-        finishRomaji()
+        composing = finished(atEnd(composing))
         converting = true
         conversionStart = fixed.count
         focusLength = nil
@@ -473,20 +511,9 @@ public final class AzooKeyEngine: CompositionEngine {
     }
 
     public func select(_ index: Int) -> SelectionResult {
-        if !converting {
-            // Choosing a prediction while typing commits it whole, learned
-            // as it is read.
-            guard predictions.indices.contains(index) else { return .continued }
-            let candidate = predictions[index]
-            let typed = composing.convertTarget
-            let reading = candidate.isPrediction ? candidate.fullReading : typed
-            var commit = Commit(text: candidate.text, reading: reading, clauses: [.init(reading: reading, text: candidate.text)])
-            if candidate.isPrediction { commit.typedReading = typed }
-            clear()
-            return .committed(commit)
-        }
+        guard converting else { return selectListed(index) }
         guard focusCandidates.indices.contains(index) else { return .continued }
-        fix(focusCandidates[index])
+        fix(focusCandidates[index], among: focusCandidates)
         if composing.isEmpty {
             let commit = makeCommit(trailing: nil)
             clear()
@@ -498,6 +525,54 @@ public final class AzooKeyEngine: CompositionEngine {
         return .continued
     }
 
+    /// Chooses a candidate while typing. One for the start of the input is
+    /// fixed, and the rest composes on.
+    private func selectListed(_ index: Int) -> SelectionResult {
+        guard let candidate = listed[safe: index] else { return .continued }
+        if leavesRest(candidate) {
+            composing = atEnd(composing)
+            // The first of the predictions is no offer to choose it over.
+            fix(candidate, among: [])
+            refreshComposing()
+            return .continued
+        }
+        let typed = listedInput.convertTarget
+        let reading = candidate.isPrediction ? candidate.fullReading : spelledReading(of: candidate, typed: typed)
+        let before = fixed.map(\.reading).joined()
+        var commit = Commit(text: fixed.map(\.text).joined() + candidate.text, reading: before + reading,
+                            clauses: fixedClauses + [.init(reading: reading, text: candidate.text)])
+        if candidate.isPrediction { commit.typedReading = before + typed }
+        clear()
+        return .committed(commit)
+    }
+
+    /// Whether a listed candidate is for the start of the input only.
+    private func leavesRest(_ candidate: KanaKanjiConverterModule.Candidate) -> Bool {
+        !candidate.isPrediction && typedLength(of: candidate, in: listedInput) < listedInput.convertTarget.count
+    }
+
+    public func rest(after index: Int) -> String {
+        guard !converting, let candidate = listed[safe: index], leavesRest(candidate) else { return "" }
+        if let shownRest, shownRest.index == index { return shownRest.text }
+        var rest = atEnd(composing)
+        rest.prefixComplete(composingCount: candidate.composingCount)
+        var text = rest.convertTarget
+        if configuration.liveConversion, let converted = liveConversion(of: rest, after: history + candidate.text) {
+            text = converted
+            // The whole input comes next, unless this is chosen.
+            endConversionLattice()
+        }
+        shownRest = (index, text)
+        return text
+    }
+
+    /// The input with the caret after all of it.
+    private func atEnd(_ input: ComposingText) -> ComposingText {
+        var input = input
+        _ = input.moveCursorFromCursorPosition(count: input.convertTarget.count - input.convertTargetCursorPosition)
+        return input
+    }
+
     public func moveFocus(forward: Bool) {
         guard converting else { return }
         if forward {
@@ -506,7 +581,7 @@ public final class AzooKeyEngine: CompositionEngine {
             var remainder = composing
             remainder.prefixComplete(composingCount: candidate.composingCount)
             guard !remainder.isEmpty else { return }
-            fix(candidate)
+            fix(candidate, among: focusCandidates)
         } else {
             guard fixed.count > conversionStart, let last = fixed.popLast() else { return }
             composing = last.before
@@ -530,10 +605,8 @@ public final class AzooKeyEngine: CompositionEngine {
             clear()
             return commit
         }
-        if configuration.liveConversion {
-            finishRomaji()
-            liveText = liveConversion()
-        }
+        finishRomaji()
+        if configuration.liveConversion { liveText = liveConversion() }
         guard !fixed.isEmpty || liveText != nil else { return commitRaw() }
         let commit = makeCommit(trailing: nil)
         clear()
@@ -555,7 +628,8 @@ public final class AzooKeyEngine: CompositionEngine {
         conversionStart = 0
         firstConversion = nil
         focusCandidates = []
-        predictions = []
+        listed = []
+        listedInput = ComposingText()
         highlighted = 0
         focusLength = nil
         followingText = ""
@@ -568,10 +642,13 @@ public final class AzooKeyEngine: CompositionEngine {
 
     /// Ends romaji input at the caret, as a separator would: a pending
     /// "n" becomes ん, so "imasen" converts as いません.
-    private func finishRomaji() {
-        guard inputStyle == .roman2kana, composing.convertTargetCursorPosition == composing.convertTarget.count,
-              composing.convertTarget.last == "n" else { return }
-        composing.insertAtCursorPosition([ComposingText.InputElement(piece: .compositionSeparator, inputStyle: .roman2kana)])
+    private func finishRomaji() { composing = finished(composing) }
+
+    private func finished(_ input: ComposingText) -> ComposingText {
+        guard inputStyle == .roman2kana, input.convertTargetCursorPosition == input.convertTarget.count, input.convertTarget.last == "n" else { return input }
+        var input = input
+        input.insertAtCursorPosition([ComposingText.InputElement(piece: .compositionSeparator, inputStyle: .roman2kana)])
+        return input
     }
 
     public func restore(reading: String) {
@@ -587,10 +664,10 @@ public final class AzooKeyEngine: CompositionEngine {
 
     // MARK: Conversion state
 
-    /// What was offered first for the kana of `candidate`, when that is
-    /// another text.
-    private func offered(insteadOf candidate: KanaKanjiConverterModule.Candidate) -> String? {
-        guard let first = focusCandidates.first, !first.text.hasPrefix(candidate.text) else { return nil }
+    /// What `candidates` offered first for the kana of `candidate`, when
+    /// that is another text.
+    private func offered(insteadOf candidate: KanaKanjiConverterModule.Candidate, among candidates: [KanaKanjiConverterModule.Candidate]) -> String? {
+        guard let first = candidates.first, !first.text.hasPrefix(candidate.text) else { return nil }
         guard first.rubyCount > candidate.rubyCount else { return first.text }
         var words = "", length = 0
         for word in first.data where length < candidate.rubyCount {
@@ -600,13 +677,17 @@ public final class AzooKeyEngine: CompositionEngine {
         return length == candidate.rubyCount ? words : first.text
     }
 
-    private func fix(_ candidate: KanaKanjiConverterModule.Candidate) {
+    private func fix(_ candidate: KanaKanjiConverterModule.Candidate, among candidates: [KanaKanjiConverterModule.Candidate]) {
         let before = composing
         composing.prefixComplete(composingCount: candidate.composingCount)
         let reading = String(before.convertTarget.dropLast(composing.convertTarget.count))
         let typed = Self.typed(before.input.dropLast(composing.input.count))
-        fixed.append(FixedClause(text: candidate.text, reading: spelledReading(of: candidate, typed: reading), chosenOver: offered(insteadOf: candidate),
-                                 typed: typed, before: before))
+        fixed.append(FixedClause(text: candidate.text, reading: spelledReading(of: candidate, typed: reading), chosenOver: offered(insteadOf: candidate, among: candidates),
+                                 typed: typed, before: before, after: composing))
+    }
+
+    private var fixedClauses: [Commit.Clause] {
+        fixed.map { .init(reading: $0.reading, text: $0.text, chosenOver: $0.chosenOver) }
     }
 
     /// Typing during conversion commits nothing; it keeps the fixed clauses
@@ -617,19 +698,19 @@ public final class AzooKeyEngine: CompositionEngine {
         if let candidate = focusCandidates[safe: highlighted] {
             var remainder = composing
             remainder.prefixComplete(composingCount: candidate.composingCount)
-            fix(candidate)
+            fix(candidate, among: focusCandidates)
             composing = remainder
         }
         converting = false
     }
 
     private func makeCommit(trailing candidate: KanaKanjiConverterModule.Candidate?) -> Commit {
-        var clauses = fixed.map { Commit.Clause(reading: $0.reading, text: $0.text, chosenOver: $0.chosenOver) }
+        var clauses = fixedClauses
         if let candidate {
             var remainder = composing
             remainder.prefixComplete(composingCount: candidate.composingCount)
             let reading = String(composing.convertTarget.dropLast(remainder.convertTarget.count))
-            clauses.append(.init(reading: spelledReading(of: candidate, typed: reading), text: candidate.text, chosenOver: offered(insteadOf: candidate)))
+            clauses.append(.init(reading: spelledReading(of: candidate, typed: reading), text: candidate.text, chosenOver: offered(insteadOf: candidate, among: focusCandidates)))
             if !remainder.isEmpty {
                 let reading = followingReading.isEmpty ? remainder.convertTarget : followingReading
                 clauses.append(.init(reading: reading, text: followingText.isEmpty ? remainder.convertTarget : followingText))
@@ -802,7 +883,9 @@ public final class AzooKeyEngine: CompositionEngine {
     /// The best sentence for the unfixed input, with romaji not yet kana
     /// left as typed; nil while the caret is inside the input, which shows
     /// the kana being edited.
-    private func liveConversion() -> String? {
+    private func liveConversion() -> String? { liveConversion(of: composing, after: history) }
+
+    private func liveConversion(of composing: ComposingText, after history: String) -> String? {
         let target = composing.convertTarget
         guard !target.isEmpty, composing.convertTargetCursorPosition == target.count else { return nil }
         let pending = target.reversed().prefix { $0.isASCII }.count
@@ -816,16 +899,18 @@ public final class AzooKeyEngine: CompositionEngine {
 
     private func refreshComposing() {
         converting = false
+        listedInput = composing
+        shownRest = nil
         if composing.isEmpty && fixed.isEmpty {
-            predictions = []
+            listed = []
             state = .empty
             releaseZenzaiIfUnused()
             return
         }
         if configuration.predictions, !composing.isEmpty {
-            predictions = Array(request(composing).mainResults.prefix(9))
+            listed = Array(request(composing).mainResults.prefix(9))
         } else {
-            predictions = []
+            listed = []
         }
         liveText = configuration.liveConversion ? liveConversion() : nil
         var segments = fixed.map { CompositionSegment($0.text, role: .converted) }
@@ -835,7 +920,7 @@ public final class AzooKeyEngine: CompositionEngine {
         state = CompositionState(
             segments: segments,
             caret: fixedLength + (liveText?.count ?? composing.convertTargetCursorPosition),
-            candidates: predictions.enumerated().map { candidate($1, index: $0) },
+            candidates: listed.enumerated().map { candidate($1, index: $0) },
             highlightedIndex: nil,
             phase: .composing,
             reading: fullReading,

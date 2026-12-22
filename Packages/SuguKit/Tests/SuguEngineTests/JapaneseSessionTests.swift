@@ -55,6 +55,70 @@ final class JapaneseSessionTests {
         session.preferences = preferences
     }
 
+    /// A word for the start of the input leaves the rest composing, which
+    /// converts and commits with it.
+    @Test func choosingAClauseKeepsTheRest() throws {
+        change { $0.candidatesPerPage = 10 }
+        type("ashitanokaiginodenwa")
+        try choose("明日の")
+        #expect(field.document == "")
+        #expect(field.marked == "明日のかいぎのでんわ")
+        type(" ")
+        press(VirtualKey.returnKey)
+        #expect(field.document == "明日の会議の電話")
+        #expect(store.lookup("あしたの", mode: .japanese).map(\.text) == ["明日の"])
+        #expect(!store.lookup("あしたのかいぎのでんわ", mode: .japanese).contains { $0.text == "明日の" })
+    }
+
+    /// Gone to, a word for the start shows with the input it leaves.
+    /// Return and a lost focus commit that, and a letter types on after it.
+    @Test func aClauseShowsWithTheRest() throws {
+        change { $0.candidatesPerPage = 10 }
+        func goTo(_ text: String) throws {
+            type("ashitanokaiginodenwa")
+            let row = try #require(page.firstIndex(of: text))
+            for _ in 0...row { press(VirtualKey.down) }
+            #expect(field.marked == "明日のかいぎのでんわ")
+        }
+        try goTo("明日の")
+        press(VirtualKey.returnKey)
+        #expect(field.document == "明日のかいぎのでんわ" && session.isEmpty)
+        field.document = ""
+        try goTo("明日の")
+        session.commitComposition()
+        #expect(field.document == "明日のかいぎのでんわ" && session.isEmpty)
+        field.document = ""
+        try goTo("明日の")
+        type("ha")
+        #expect(field.document == "" && field.marked == "明日のかいぎのでんわは")
+    }
+
+    /// Delete right after a choice takes it back whole; later it takes back
+    /// what was typed since first, and never loses any of it.
+    @Test func deleteTakesTheChoiceBack() throws {
+        change { $0.candidatesPerPage = 10 }
+        type("ashitanokaiginodenwa")
+        try choose("明日の")
+        #expect(field.marked == "明日のかいぎのでんわ")
+        press(VirtualKey.delete)
+        #expect(field.marked == "あしたのかいぎのでんわ")
+        try choose("明日の")
+        type("no")
+        press(VirtualKey.home)
+        press(VirtualKey.delete)
+        #expect(field.marked == "あしたのかいぎのでんわの")
+    }
+
+    /// z/ after a chosen clause is the symbol, and leaves the choice.
+    @Test func aSymbolByZKeepsTheChoice() throws {
+        change { $0.candidatesPerPage = 10 }
+        type("ashitanoz")
+        try choose("明日の")
+        #expect(field.marked == "明日のz")
+        type("/")
+        #expect(field.marked == "明日の・")
+    }
+
     /// A prediction is learned as it is read: はし is not taught as 走る.
     /// Undoing it goes back to what was typed.
     @Test func aPredictionTeachesItsOwnReading() throws {

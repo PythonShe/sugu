@@ -116,12 +116,16 @@ extension InputSession {
                     segments = [CompositionSegment(state.typedText, role: .input)]
                     caret = state.typedText.count
                 }
-                // Show a highlighted prediction inline while it is chosen, and
-                // Sugu's own candidates, which replace the whole reading.
+                // Show a candidate the user went to while typing inline, with
+                // the input it leaves, and Sugu's own candidates, which
+                // replace the whole reading.
                 if composition(of: engine) == .staged, let highlighted = list.highlighted,
                    state.phase == .composing || highlighted.engineIndex == nil {
-                    segments = [CompositionSegment(highlighted.text, role: .focused)]
-                    caret = highlighted.text.count
+                    let chosen = highlighted.engineIndex == nil ? [] : segments.filter { $0.role == .converted }
+                    let rest = highlighted.engineIndex.map(engine.rest(after:)) ?? ""
+                    segments = chosen + [CompositionSegment(highlighted.text, role: .focused)]
+                    caret = segments.map(\.text.count).reduce(0, +)
+                    if !rest.isEmpty { segments.append(CompositionSegment(rest, role: .input)) }
                 }
             }
             let showWindow: Bool
