@@ -1,5 +1,5 @@
-# Runs scripts/ci.sh on pull requests and by hand. Pushes to main and
-# releases are checked locally with scripts/ci.sh first.
+# Runs scripts/ci.sh, without its timings, on pull requests and by hand.
+# Pushes to main and releases are checked locally with scripts/ci.sh first.
 name: CI
 
 on:
@@ -40,18 +40,9 @@ jobs:
           path: |
             .vendor
             Data
-          key: deps-${{ runner.os }}-${{ hashFiles('scripts/versions.sh', 'scripts/build-data.sh', 'Packages/SuguKit/Sources/sugu-tool/**', 'Packages/SuguKit/Sources/SuguChinese/**', 'Packages/SuguKit/Sources/SuguCore/Lexicon/**', 'Packages/SuguKit/Sources/SuguCore/Loanwords/**', 'scripts/build-loanwords.sh', 'scripts/data/**', 'Packages/SuguKit/Sources/SuguLM/**', 'scripts/fetch-data.sh') }}
+          key: deps-${{ runner.os }}-${{ hashFiles('scripts/versions.sh', 'scripts/build-data.sh', 'Packages/SuguKit/Sources/sugu-tool/**', 'Packages/SuguKit/Sources/SuguChinese/Lexicon/**', 'Packages/SuguKit/Sources/SuguChinese/Script/**', 'Packages/SuguKit/Sources/SuguChinese/Model/TransformerFile.swift', 'Packages/SuguKit/Sources/SuguChinese/Engine/ChineseData.swift', 'Packages/SuguKit/Sources/SuguChinese/Engine/Emoji*.swift', 'Packages/SuguKit/Sources/SuguCore/Lexicon/**', 'Packages/SuguKit/Sources/SuguCore/Loanwords/**', 'scripts/build-loanwords.sh', 'scripts/data/**', 'Packages/SuguKit/Sources/SuguLM/**', 'scripts/fetch-data.sh') }}
 
       - name: Check
         env:
-          SUGU_BENCH_JSON: bench.json
-          SUGU_BUDGETS: report
+          SUGU_TIMINGS: "off"
         run: scripts/ci.sh
-
-      - name: Keep benchmark results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: bench
-          path: bench.json
-          if-no-files-found: ignore

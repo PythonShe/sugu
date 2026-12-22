@@ -116,4 +116,5 @@ checks accuracy and latency budgets.
   learned words in sentences, and long input (`--zenzai` for that model);
   `--fuzz` types at random through the whole pipeline.
 - `Sugu --measure-draw`: candidate-window layout and drawing time, offscreen.
-- `scripts/ci.sh` runs all of these after a Release build.
+- `scripts/ci.sh` runs all of these. Hosted CI leaves out what is timed
+  (`SUGU_TIMINGS=off`), as its machines are no measure of a Mac.
