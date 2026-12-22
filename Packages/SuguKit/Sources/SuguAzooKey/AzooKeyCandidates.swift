@@ -44,9 +44,12 @@ extension KanaKanjiConverterModule.Candidate {
         return .other
     }
 
+    /// All of its reading in hiragana, past what was typed in a prediction.
+    var fullReading: String { WidthConversion.hiragana(data.map(\.ruby).joined()) }
+
     /// The reading in hiragana, when it differs from the text.
     var readingHint: String? {
-        let reading = WidthConversion.hiragana(data.map(\.ruby).joined())
+        let reading = fullReading
         return reading == text || reading.isEmpty ? nil : reading
     }
 }

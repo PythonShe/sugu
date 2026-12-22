@@ -15,6 +15,9 @@ public enum SelectionResult: Sendable, Equatable {
 public struct Commit: Sendable, Equatable {
     public var text: String
     public var reading: String
+    /// The reading as far as it was typed, where the text reads further (a
+    /// prediction): what undoing goes back to.
+    public var typedReading: String?
     /// Clause-level pairs (reading → text) when the engine knows them; used
     /// for learning. Empty when only the whole commit is known.
     public var clauses: [Clause]

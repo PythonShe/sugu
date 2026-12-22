@@ -3,6 +3,7 @@ import Testing
 import SuguAzooKey
 import SuguChinese
 import SuguCore
+import SuguInput
 import SuguLM
 
 /// End-to-end checks against the real engines and the data built by
@@ -29,4 +30,26 @@ func testLanguageModel(_ sentences: [String], personal: PersonalNGrams? = nil) t
 @MainActor
 func bundledLanguageModel(_ name: String) throws -> BlendedLanguageModel {
     BlendedLanguageModel(base: try CharacterLanguageModel(contentsOf: engineDataDirectory.appendingPathComponent("LM/\(name).lm")))
+}
+
+@MainActor
+final class Field: InputClient {
+    var bundleIdentifier: String? = "com.example.editor"
+    var document = ""
+    var marked = ""
+    var selection: String?
+
+    func commit(_ text: String) {
+        document += text
+        marked = ""
+    }
+
+    func setMarkedText(_ segments: [CompositionSegment], caret: Int) { marked = segments.map(\.text).joined() }
+    func textBeforeCaret(limit: Int) -> String? { String(document.suffix(limit)) }
+    func textAfterCaret(limit: Int) -> String? { "" }
+    func deleteBeforeCaret(count: Int) -> Bool {
+        document.removeLast(count)
+        return true
+    }
+    func selectedText() -> String? { selection }
 }

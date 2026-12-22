@@ -337,7 +337,7 @@ extension InputSession {
         if undoable.readingIsSpelling {
             engine.insert(undoable.commit.reading)
         } else {
-            engine.restore(reading: undoable.commit.reading)
+            engine.restore(reading: undoable.commit.typedReading ?? undoable.commit.reading)
         }
         showsConversionWindow = true
         refresh()

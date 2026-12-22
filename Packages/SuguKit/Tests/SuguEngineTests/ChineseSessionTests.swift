@@ -211,22 +211,3 @@ final class ChineseSessionTests {
         #expect(setup.field.marked.isEmpty)
     }
 }
-
-@MainActor
-private final class Field: InputClient {
-    var bundleIdentifier: String? = "com.example.editor"
-    var document = ""
-    var marked = ""
-    var selection: String?
-
-    func commit(_ text: String) {
-        document += text
-        marked = ""
-    }
-
-    func setMarkedText(_ segments: [CompositionSegment], caret: Int) { marked = segments.map(\.text).joined() }
-    func textBeforeCaret(limit: Int) -> String? { String(document.suffix(limit)) }
-    func textAfterCaret(limit: Int) -> String? { "" }
-    func deleteBeforeCaret(count: Int) -> Bool { false }
-    func selectedText() -> String? { selection }
-}

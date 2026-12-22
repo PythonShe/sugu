@@ -474,10 +474,14 @@ public final class AzooKeyEngine: CompositionEngine {
 
     public func select(_ index: Int) -> SelectionResult {
         if !converting {
-            // Choosing a prediction while typing commits it whole.
+            // Choosing a prediction while typing commits it whole, learned
+            // as it is read.
             guard predictions.indices.contains(index) else { return .continued }
             let candidate = predictions[index]
-            let commit = Commit(text: candidate.text, reading: composing.convertTarget, clauses: [.init(reading: composing.convertTarget, text: candidate.text)])
+            let typed = composing.convertTarget
+            let reading = candidate.isPrediction ? candidate.fullReading : typed
+            var commit = Commit(text: candidate.text, reading: reading, clauses: [.init(reading: reading, text: candidate.text)])
+            if candidate.isPrediction { commit.typedReading = typed }
             clear()
             return .committed(commit)
         }
