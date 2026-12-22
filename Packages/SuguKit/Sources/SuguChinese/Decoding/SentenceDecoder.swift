@@ -69,7 +69,7 @@ final class SentenceDecoder {
         didSet { beams = [:] }
     }
     private var usesPersonal: Bool { personal.map { !$0.isEmpty } ?? false }
-    /// Every pair's token, for each lexicon.
+    /// Every pair's token, for each lexicon (`tokens(of:in:)`).
     private let tokens: [[Int32]]
     /// The text sentences follow: the context, and words chosen already.
     private var root: TextTree.Node?
@@ -78,14 +78,18 @@ final class SentenceDecoder {
     /// The kept sentences of the boundaries worked out so far.
     private var beams: [Int: [Sentence]] = [:]
 
-    init(lexicons: [WordLexicon], spellings: PinyinSpellings, tree: TextTree?) {
+    /// `tokens` are the lexicons' own, where they are known already: the
+    /// dictionary's take a while to look up.
+    init(lexicons: [WordLexicon], tokens: [[Int32]] = [], spellings: PinyinSpellings, tree: TextTree?) {
         graph = SyllableGraph(spellings: spellings)
         matcher = WordMatcher(lexicons: lexicons)
         self.tree = tree
-        tokens = lexicons.map { lexicon in
-            (0..<lexicon.pairCount).map { tree?.model.token(of: lexicon.scalar(of: WordLexicon.Pair($0))) ?? CharacterModel.unknownToken }
-        }
+        self.tokens = tokens + lexicons.dropFirst(tokens.count).map { Self.tokens(of: $0, in: tree?.model) }
         root = tree?.root
+    }
+
+    nonisolated static func tokens(of lexicon: WordLexicon, in model: CharacterModel?) -> [Int32] {
+        (0..<lexicon.pairCount).map { model?.token(of: lexicon.scalar(of: WordLexicon.Pair($0))) ?? CharacterModel.unknownToken }
     }
 
     // MARK: Input
@@ -295,7 +299,7 @@ final class SentenceDecoder {
 
     private func character(of word: WordMatcher.Word, at position: Int) -> Character {
         let lexicon = matcher.lexicons[Int(word.lexicon)], pair = lexicon.tables[Int(word.length) - 1].pair(Int(word.index), position)
-        return Character(token: tokens[Int(word.lexicon)][Int(pair)], scalar: lexicon.scalar(of: pair).value)
+        return Character(token: tokens[Int(word.lexicon)][lexicon.checked(pair)], scalar: lexicon.scalar(of: pair).value)
     }
 
     private func recent(_ recent: [UInt32], then word: WordMatcher.Word) -> [UInt32] {

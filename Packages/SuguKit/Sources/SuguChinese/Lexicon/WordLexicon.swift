@@ -86,7 +86,7 @@ public final class WordLexicon: @unchecked Sendable {
         let header = try take(UInt32.self, Self.headerCount)
         guard header[0] == Self.magic, header[1] == Self.version else { throw FormatError.malformed }
         let syllables = Int(header[2]), pairs = Int(header[3]), longest = Int(header[4])
-        guard (1..<Int(Syllabary.ID.max)).contains(syllables), pairs <= Int(Pair.max) + 1, longest <= 64 else { throw FormatError.malformed }
+        guard (1..<Int(Syllabary.ID.max)).contains(syllables), (1...Int(Pair.max) + 1).contains(pairs), longest <= 64 else { throw FormatError.malformed }
 
         let nameBytes = try take(UInt8.self, syllables * 8)
         let names = (0..<syllables).map { index in
@@ -132,7 +132,7 @@ public final class WordLexicon: @unchecked Sendable {
 
     /// Pair numbers come from the file: those past the table are only
     /// possible in a damaged one, and read as the first.
-    @inline(__always) private func checked(_ pair: Pair) -> Int { Int(pair) < pairCount ? Int(pair) : 0 }
+    @inline(__always) func checked(_ pair: Pair) -> Int { Int(pair) < pairCount ? Int(pair) : 0 }
 
     @inline(__always) func syllable(of pair: Pair) -> Syllabary.ID { syllableOfPair[checked(pair)] }
     @inline(__always) func scalar(of pair: Pair) -> Unicode.Scalar { Unicode.Scalar(scalars[checked(pair)] & 0xFF_FFFF) ?? "\u{FFFD}" }

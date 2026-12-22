@@ -51,19 +51,31 @@ class Reader {
     return section;
   }
 
+  void skip(size_t bytes) {
+    if (failed_ || bytes > size_ - offset_) failed_ = true;
+    else offset_ += bytes;
+  }
+
   Matrix matrix(int inputs, int outputs) {
     Matrix m;
     m.inputs = inputs;
     m.outputs = outputs;
-    if (const float *scale = take<float>(1)) m.scale = *scale;
-    if (!failed_) memcpy(&m.zero, bytes_ + offset_, sizeof m.zero);
-    offset_ += sizeof m.zero;
+    struct Scaling {
+      float scale;
+      int32_t zero;
+    };
+    if (const Scaling *scaling = take<Scaling>(1)) {
+      m.scale = scaling->scale;
+      m.zero = scaling->zero;
+      // Weights are bytes: past these a product could overflow.
+      if (m.zero < -128 || m.zero > 128) failed_ = true;
+    }
     m.sums = take<int32_t>(padded(outputs));
     m.panels = take<int8_t>((size_t)padded(inputs) * padded(outputs));
     return m;
   }
 
-  bool failed() const { return failed_; }
+  bool isAtEnd() const { return !failed_ && offset_ == size_; }
 
  private:
   const uint8_t *bytes_;
@@ -159,7 +171,10 @@ SGTModel *sgt_model_open(const char *path) {
   }
   model->norm = reader.take<float>(width);
   model->normBias = reader.take<float>(width);
-  if (reader.failed()) return nullptr;
+  // The credit closes the file: with a wrong size in the header the
+  // sections would end elsewhere.
+  if (const uint32_t *credit = reader.take<uint32_t>(1)) reader.skip(*credit);
+  if (!reader.isAtEnd()) return nullptr;
   model->tokens.reserve(header->vocabulary);
   for (uint32_t i = 0; i < header->vocabulary; i++)
     if (characters[i] != 0) model->tokens.emplace(characters[i], (int32_t)i);

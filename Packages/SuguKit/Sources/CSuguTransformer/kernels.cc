@@ -7,7 +7,7 @@
 
 #if defined(__ARM_NEON)
 #include <arm_neon.h>
-#elif defined(__SSE4_1__)
+#elif defined(__x86_64__)
 #include <immintrin.h>
 #endif
 

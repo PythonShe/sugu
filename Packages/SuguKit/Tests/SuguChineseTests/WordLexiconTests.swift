@@ -63,14 +63,12 @@ import Testing
         #expect(words("xi", "an", in: lexicon) == ["西安"])
     }
 
-    @Test func anEmptyLexiconHasNoWords() throws {
-        let lexicon = try WordLexiconBuilder(syllabary: Sample.syllabary).lexicon()
-        #expect(lexicon.wordCount == 0 && lexicon.longestWord == 0)
-        #expect(words("ni", in: lexicon) == [])
+    @Test func aLexiconHasWords() {
+        #expect(throws: WordLexicon.FormatError.malformed) { try WordLexiconBuilder(syllabary: Sample.syllabary).lexicon() }
     }
 
     /// Whatever a damaged file says, it is refused or read within bounds.
-    @Test func damagedFilesAreRefused() throws {
+    @MainActor @Test func damagedFilesAreRefused() throws {
         let data = try WordLexiconBuilder(rimeDictionaries: [Sample.dictionary]).data()
         for length in stride(from: 0, to: data.count - 8, by: 97) {
             #expect(throws: (any Error).self) { try WordLexicon(data: NSData(data: data.prefix(length))) }
@@ -85,6 +83,11 @@ import Testing
                 lexicon.forEachWord(readAs: [syllable, syllable]) { _, _ in }
             }
             _ = lexicon.reading(of: "中国人")
+            // And typed on, which reads what the words' own tables say.
+            let decoder = SentenceDecoder(lexicons: [lexicon], spellings: PinyinSpellings(syllabary: lexicon.syllabary), tree: nil)
+            decoder.update(Array("zhongguorennvershengshi".utf8))
+            for sentence in decoder.sentences() { _ = decoder.pieces(of: sentence, endingAt: decoder.graph.end).map { decoder.text(of: $0.word) } }
+            _ = decoder.beginnings(limit: 100)
         }
     }
 

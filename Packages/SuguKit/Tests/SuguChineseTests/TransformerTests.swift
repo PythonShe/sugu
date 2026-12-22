@@ -181,12 +181,13 @@ import Testing
         }
         #expect(try opens(data))
         let credit = "Test corpus".utf8.count + 4
-        for length in [0, 3, 31, 32, 200, data.count / 3, data.count / 2, data.count - credit - 64] { #expect(try !opens(data.prefix(length))) }
+        for length in [0, 3, 31, 32, 200, data.count / 3, data.count / 2, data.count - credit - 64, data.count - 1] { #expect(try !opens(data.prefix(length))) }
         for (offset, value) in [(0, UInt32(7)), (4, 2), (8, 0), (8, 2_000_000), (12, 0), (12, 1000), (16, 5), (16, 0), (20, 9), (24, 1), (24, 1 << 20)] {
             var broken = data
             withUnsafeBytes(of: value.littleEndian) { broken.replaceSubrange(offset..<(offset + 4), with: $0) }
             #expect(try !opens(broken), "\(offset) \(value)")
         }
+        #expect(try !opens(data + [0]))
         #expect(CharacterModel(contentsOf: URL(fileURLWithPath: "/nonexistent")) == nil)
     }
 }
