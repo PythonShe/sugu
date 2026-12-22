@@ -25,7 +25,9 @@ enum SettingsSnapshot {
         for appearance in [NSAppearance.Name.aqua, .darkAqua] {
             let suffix = appearance == .aqua ? "light" : "dark"
             for pane in SettingsWindowController.Pane.available {
-                let view = SettingsWindowController.makePane(pane, model: model).view
+                // Kept while its view is drawn: the pane fills its tables.
+                let controller = SettingsWindowController.makePane(pane, model: model)
+                let view = controller.view
                 if view.fittingSize.width > SettingsPane.width {
                     print("\(pane) is \(view.fittingSize.width) wide, over \(SettingsPane.width)")
                     fits = false
@@ -34,7 +36,9 @@ enum SettingsSnapshot {
                     print("\(pane) opens with the keyboard in a text field")
                     fits = false
                 }
-                render(view, appearance: appearance, to: output.appendingPathComponent("\(pane)-\(suffix).png"))
+                withExtendedLifetime(controller) {
+                    render(view, appearance: appearance, to: output.appendingPathComponent("\(pane)-\(suffix).png"))
+                }
             }
             let sheet = ImportSheet(model: model) { _ in }
             render(sheet.window.contentView!, appearance: appearance, to: output.appendingPathComponent("import-empty-\(suffix).png"))
