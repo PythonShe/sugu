@@ -28,6 +28,41 @@ extension KanaKanjiConverterModule.Candidate {
         }.max { $0.value < $1.value }
     }
 
+    /// This sentence clause by clause, each with what `offer` wrote for the
+    /// same kana where that is another text. Clauses that end where no word
+    /// of `offer` does stay together, and all of it is one when its words
+    /// do not add up to it.
+    func clauses(reading: String, insteadOf offer: KanaKanjiConverterModule.Candidate?) -> [Commit.Clause] {
+        guard data.map(\.word).joined() == text, rubyCount == reading.count else {
+            return [.init(reading: reading, text: text, chosenOver: offer?.text)]
+        }
+        // Where each word of the offer ends: characters of it by kana.
+        var ends = [0: 0], kana = 0, characters = 0
+        for word in offer?.data ?? [] {
+            kana += word.ruby.count
+            characters += word.word.count
+            ends[kana] = characters
+        }
+        if let offer, kana != rubyCount || characters != offer.text.count {
+            return [.init(reading: reading, text: text, chosenOver: offer.text)]
+        }
+        var clauses: [Commit.Clause] = [], rest = data[...], start = 0, end = 0, words = ""
+        while !rest.isEmpty {
+            let clause = Self.makePrefixClauseCandidate(data: rest)
+            rest = rest.dropFirst(max(1, clause.data.count))
+            words += clause.text
+            end += clause.rubyCount
+            var offered: String?
+            if let offer {
+                guard let from = ends[start], let to = ends[end] else { continue }
+                offered = String(offer.text.dropFirst(from).prefix(to - from))
+            }
+            clauses.append(.init(reading: String(reading.dropFirst(start).prefix(end - start)), text: words, chosenOver: offered))
+            (start, words) = (end, "")
+        }
+        return clauses
+    }
+
     /// Word classes of names: places, people, organizations.
     private static let properNounClasses: Set<Int> = Set(
         [CIDData.固有名詞, .人名一般, .人名姓, .人名名, .固有名詞組織, .地名一般].map(\.cid)

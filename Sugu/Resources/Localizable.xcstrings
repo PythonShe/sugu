@@ -615,6 +615,29 @@
         }
       }
     },
+    "Choose candidates with Space": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スペースキーで候補を確定"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用空格键选择候选字词"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用空白鍵選擇候選字詞"
+          }
+        }
+      }
+    },
     "Choose candidates with number keys": {
       "extractionState": "manual",
       "localizations": {

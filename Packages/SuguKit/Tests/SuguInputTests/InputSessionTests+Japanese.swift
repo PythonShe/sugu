@@ -348,4 +348,125 @@ extension InputSessionTests {
         _ = session.handle(Key.backspace)
         #expect(client.markedText == "nihong")
     }
+
+    // MARK: Space chooses
+
+    private func spaceChoosing(_ configure: (inout Preferences) -> Void = { _ in }) -> InputSession {
+        let session = makeSession { $0.japaneseSpaceChooses = true; configure(&$0) }
+        session.setMode(.japanese)
+        return session
+    }
+
+    /// The first row stands highlighted while the field keeps what was
+    /// typed: Space takes the row, Return what the field shows.
+    @Test func spaceTakesTheHighlightedRow() {
+        let session = spaceChoosing()
+        type("nihongo", into: session)
+        #expect(client.markedText == "nihongo")
+        #expect(session.display.candidates?.highlightedIndex == 0)
+        _ = session.handle(Key.enter)
+        #expect(client.document == "nihongo")
+        type("nihongo", into: session)
+        _ = session.handle(Key.space)
+        #expect(client.document == "nihongo日本語")
+        #expect(session.isEmpty)
+        #expect(!session.handle(Key.space))
+    }
+
+    /// Going down the list shows the row in the field; back at the first,
+    /// nothing has been chosen, and typing goes on.
+    @Test func goingThroughTheListWhileTyping() {
+        let session = spaceChoosing()
+        type("nihongo", into: session)
+        _ = session.handle(Key.up)
+        #expect(client.markedText == "nihongo")
+        _ = session.handle(Key.tab)
+        #expect(client.markedText == "二本語")
+        #expect(session.display.candidates?.highlightedIndex == 1)
+        _ = session.handle(Key.shiftTab)
+        #expect(client.markedText == "nihongo")
+        #expect(session.display.candidates?.highlightedIndex == 0)
+        type("x", into: session)
+        #expect(client.markedText == "nihongox" && client.document.isEmpty)
+        _ = session.handle(Key.backspace)
+        _ = session.handle(Key.down)
+        _ = session.handle(Key.space)
+        #expect(client.document == "二本語")
+        #expect(store.words(showing: "二本語", mode: .japanese).first?.chosenOver == "日本語")
+    }
+
+    /// A page turned to has its first row highlighted, so Space never takes
+    /// a row out of sight.
+    @Test func pagesTurnedToAreChosenFrom() {
+        japanese.table["ka"] = (1...8).map { "可\($0)" }
+        let session = spaceChoosing { $0.candidatesPerPage = 5 }
+        type("ka", into: session)
+        _ = session.handle(Key.pageDown)
+        #expect(session.display.candidates?.highlightedIndex == 0)
+        #expect(client.markedText == "可6")
+        _ = session.handle(Key.pageUp)
+        #expect(client.markedText == "ka")
+        _ = session.handle(Key.pageDown)
+        _ = session.handle(Key.space)
+        #expect(client.document == "可6")
+    }
+
+    /// Space commits what a function key made of the input, and a
+    /// conversion.
+    @Test func spaceCommitsWhatWasMadeOfTheInput() {
+        let session = spaceChoosing()
+        type("nihongo", into: session)
+        _ = session.handle(KeyInput(keyCode: VirtualKey.f9, characters: "\u{F70C}"))
+        _ = session.handle(Key.space)
+        #expect(client.document == "ｎｉｈｏｎｇｏ")
+        type("nihongo", into: session)
+        let shiftSpace = KeyInput(keyCode: VirtualKey.space, characters: " ", modifiers: [.shift])
+        _ = session.handle(shiftSpace)
+        #expect(japanese.state.phase == .converting && session.display.candidates?.highlightedIndex == 0)
+        _ = session.handle(shiftSpace)
+        #expect(client.markedText == "二本語")
+        _ = session.handle(Key.space)
+        #expect(client.document == "ｎｉｈｏｎｇｏ二本語")
+    }
+
+    /// The setting is Japanese's: Chinese and a reconversion are as before.
+    @Test func spaceChoosesOnlyWhereItIsSet() {
+        let session = spaceChoosing()
+        client.selection = "nihongo"
+        #expect(session.reconvertSelection())
+        client.selection = nil
+        _ = session.handle(Key.space)
+        #expect(client.document == "日本語")
+        session.setMode(.chinese)
+        type("nihao", into: session)
+        _ = session.handle(Key.space)
+        #expect(client.document == "日本語你好")
+    }
+
+    /// A function key and Esc after turning a page go back to the first
+    /// page, whose first row Space takes.
+    @Test func escFromAFunctionKeyShowsWhatSpaceTakes() {
+        japanese.table["ka"] = (1...8).map { "可\($0)" }
+        let session = spaceChoosing { $0.candidatesPerPage = 5 }
+        type("ka", into: session)
+        _ = session.handle(Key.pageDown)
+        _ = session.handle(Key.f7)
+        _ = session.handle(Key.escape)
+        #expect(session.display.candidates?.candidates.first?.text == "可1")
+        #expect(session.display.candidates?.highlightedIndex == 0)
+        _ = session.handle(Key.space)
+        #expect(client.document == "可1")
+    }
+
+    /// Up right after a conversion opens the window, though the first row
+    /// is highlighted already.
+    @Test func upAfterConvertingOpensTheWindow() {
+        let session = makeSession()
+        session.setMode(.japanese)
+        type("nihongo", into: session)
+        _ = session.handle(Key.space)
+        #expect(session.display.candidates == nil)
+        _ = session.handle(Key.up)
+        #expect(session.display.candidates?.highlightedIndex == 0)
+    }
 }

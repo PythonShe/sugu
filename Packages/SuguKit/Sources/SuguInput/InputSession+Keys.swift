@@ -373,13 +373,15 @@ extension InputSession {
     /// typed goes on (the 0 of 2024, the 1 of 3.14); kana input's number row
     /// is kana.
     private func numberKeysChoose(in state: CompositionState) -> Bool {
-        guard preferences.japaneseNumberKeysChoose, preferences.japanesePredictions, !preferences.kanaInput else { return false }
+        guard preferences.japaneseNumberKeysChoose, preferences.japanesePredictions || spaceChooses, !preferences.kanaInput else { return false }
         let typed = state.typedText
         return !(typed.last?.isASCIIDigit ?? false) && !typed.allSatisfy { $0.isASCIIDigit || ".,:/-".contains($0) }
     }
 
     /// Typing shows predictions; Space converts, then moves through the
-    /// focused clause's candidates; arrows move and resize clauses.
+    /// focused clause's candidates; arrows move and resize clauses. Where
+    /// Space chooses, typing shows conversions, Space commits the one
+    /// highlighted, and Shift-Space does what Space does otherwise.
     private func handleStaged(_ key: KeyInput, engine: any CompositionEngine) -> Bool {
         let converting = engine.state.phase == .converting
 
@@ -395,28 +397,34 @@ extension InputSession {
                 commitConverted(engine)
             }
             return true
+        case VirtualKey.space where spaceChooses && !key.modifiers.contains(.shift) && (converting || transformed != nil || list.chosenIndex != nil):
+            if converting, transformed == nil, !highlightsOwnCandidate { commitConverted(engine) } else { commitHighlighted() }
+            return true
         case VirtualKey.space:
+            let backward = key.modifiers.contains(.shift) && !spaceChooses
             // A foreign word that leads the list was not typed as romaji, so
             // Space takes its katakana rather than convert half-formed kana;
             // Space again goes down the list, where the kana are.
-            if !converting, transformed == nil, foreignWordLeads {
+            if !converting, transformed == nil, foreignWordLeads, !spaceChooses {
                 if list.highlight == nil, showsSpelling(engine.state) {
                     list.setHighlight(0)
                     publish()
                     return true
                 }
                 if list.highlight != nil {
-                    moveHighlight(by: key.modifiers.contains(.shift) ? -1 : 1)
+                    moveHighlight(by: backward ? -1 : 1)
                     return true
                 }
             }
             transformed = nil
             if converting {
                 showsConversionWindow = true
-                moveHighlight(by: key.modifiers.contains(.shift) ? -1 : 1)
+                moveHighlight(by: backward ? -1 : 1)
             } else {
                 list.highlight = nil
                 engine.convert()
+                // The list was open, and a clause is to be put right in it.
+                if spaceChooses { showsConversionWindow = true }
                 refresh()
             }
             return true
@@ -444,7 +452,7 @@ extension InputSession {
                 moveHighlight(by: backward ? -1 : 1)
             } else if !list.candidates.isEmpty {
                 // Step into the predictions.
-                if list.highlight == nil { list.setHighlight(backward ? list.candidates.count - 1 : 0); publish() } else { moveHighlight(by: backward ? -1 : 1) }
+                if list.chosenIndex == nil { list.setHighlight(backward ? list.candidates.count - 1 : 0); publish() } else { moveHighlight(by: backward ? -1 : 1) }
             } else if key.keyCode == VirtualKey.tab {
                 // With nothing to step into, Tab converts, as in Kotoeri.
                 transformed = nil
@@ -590,7 +598,7 @@ extension InputSession {
         // in Zhuyin, whose keys are not its text; they do nothing.
         guard let text, active.map(composition(of:)) != .sentence else { return true }
         transformed = text
-        list.highlight = nil
+        list.setHighlight(nil)
         publish()
         return true
     }

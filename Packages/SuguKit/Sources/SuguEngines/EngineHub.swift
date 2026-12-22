@@ -177,7 +177,7 @@ public final class EngineHub: EngineSource {
         self.preferences = preferences
         chinese.apply(Self.chineseConfiguration(preferences, isRecovering: isRecovering))
         if let japanese, previous.kanaInput != preferences.kanaInput || previous.japanesePredictions != preferences.japanesePredictions
-            || previous.liveConversion != preferences.liveConversion
+            || previous.liveConversion != preferences.liveConversion || previous.japaneseSpaceChooses != preferences.japaneseSpaceChooses
             || previous.typoCorrection != preferences.typoCorrection || previous.phoneticRomaji != preferences.phoneticRomaji
             || previous.contextualN != preferences.contextualN
             || previous.zenzaiEnabled != preferences.zenzaiEnabled {
@@ -213,6 +213,7 @@ public final class EngineHub: EngineSource {
         configuration.kanaInput = preferences.kanaInput
         configuration.predictions = preferences.japanesePredictions
         configuration.liveConversion = preferences.liveConversion
+        configuration.listsConversions = preferences.japaneseSpaceChooses
         configuration.typoCorrection = preferences.typoCorrection
         configuration.phoneticRomaji = preferences.phoneticRomaji
         configuration.contextualN = preferences.contextualN

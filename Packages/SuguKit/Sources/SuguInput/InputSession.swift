@@ -294,7 +294,8 @@ public final class InputSession {
         if mode != .japanese {
             setMode(.japanese)
         } else if changed {
-            publish()
+            // What Space commits changes with the kana.
+            if list.firstStandsChosen { refresh() } else { publish() }
             onModeChange?(.japanese, true)
         }
     }

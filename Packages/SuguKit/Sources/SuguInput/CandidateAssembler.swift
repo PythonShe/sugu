@@ -18,6 +18,9 @@ struct CandidateAssembler {
         /// Text left of the caret whose words should rank first; empty for
         /// an engine that reads it itself.
         var context: String
+        /// Space commits the engine's first candidate: the context brings
+        /// words up behind it, as it does behind a conversion.
+        var firstStays = false
         /// The engine has the user's words and ranks them itself
         /// (`EngineTraits.readsContext`).
         var ranksLearnedWords = false
@@ -45,7 +48,8 @@ struct CandidateAssembler {
         guard input.includesSuguCandidates else { return state.candidates }
         var engine = state.candidates
         if !input.context.isEmpty || !input.vocabulary.isEmpty {
-            engine = rerank(engine, context: input.context, vocabulary: input.vocabulary)
+            let ranked = rerank(engine, context: input.context, vocabulary: input.vocabulary)
+            engine = input.firstStays ? engine.prefix(1) + ranked.filter { $0 != engine[0] } : ranked
         }
         // Sugu's candidates replace the whole reading, so they only apply
         // while nothing in the composition has been converted yet.

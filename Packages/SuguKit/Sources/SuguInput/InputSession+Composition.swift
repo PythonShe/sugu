@@ -126,7 +126,7 @@ extension InputSession {
             commitWhole(transformed)
             return
         }
-        guard let index = list.highlight ?? (composition(of: engine) == .live ? 0 : nil),
+        guard let index = list.chosenIndex ?? (composition(of: engine) == .live ? 0 : nil),
               list.candidates.indices.contains(index) else {
             commit(engine.commitConverted() ?? engine.commitRaw())
             return
@@ -204,7 +204,7 @@ extension InputSession {
     /// offered first.
     func commitWhole(_ text: String, word: String? = nil, insteadOf suggestion: String? = nil, spelling: String? = nil, learn: Bool = false, undoable: Bool = false) {
         guard let engine = active else { return }
-        let reading = spelling ?? engine.state.reading
+        let reading = spelling ?? readingToConvert(engine.state)
         engine.clear()
         let record = word.map { Commit(text: $0, reading: reading, clauses: [.init(reading: reading, text: $0, chosenOver: suggestion)]) }
         commitText(text, reading: reading, learn: learn, record: record, undoable: undoable)
@@ -216,7 +216,7 @@ extension InputSession {
     /// mode go, words the user added or pinned stay. False when it is no
     /// learned word.
     func forgetHighlighted() -> Bool {
-        guard let candidate = list.highlighted, let store else { return false }
+        guard let candidate = list.chosenIndex.flatMap({ list.candidates[safe: $0] }), let store else { return false }
         let shown = candidate.text
         let ids = store.words(showing: shown, mode: mode, script: chineseScript)
             .filter { $0.kind == .learned && !$0.pinned }

@@ -20,6 +20,21 @@ struct CandidateListTests {
         #expect(list.index(movingHighlightBy: -2) == 2)
     }
 
+    @Test func theFirstRowStandsChosenUntilAnotherIs() {
+        var list = list(5)
+        list.firstStandsChosen = true
+        #expect(list.currentPage.highlight == 0 && list.highlight == nil)
+        #expect(list.index(movingHighlightBy: 1) == 1)
+        list.setHighlight(4)
+        #expect(list.chosenIndex == 4 && list.currentPage.highlight == 1)
+        list.setHighlight(0)
+        #expect(list.highlight == nil && list.chosenIndex == 0)
+        list.page = 1
+        #expect(list.currentPage.highlight == nil)
+        list.candidates = []
+        #expect(list.chosenIndex == nil)
+    }
+
     @Test func pagesTurnWithinTheList() {
         var list = list(7)
         #expect(list.page(turnedBy: -1) == nil)

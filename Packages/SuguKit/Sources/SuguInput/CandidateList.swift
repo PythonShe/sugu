@@ -5,7 +5,11 @@ import SuguCore
 /// session decides what a highlight means for the engine.
 struct CandidateList {
     var candidates: [Candidate] = []
+    /// The row the user went to; nil while they have only typed.
     var highlight: Int?
+    /// The first row stands chosen until the user goes to another, and is
+    /// what the list goes back to: Japanese while Space chooses.
+    var firstStandsChosen = false
     var page = 0
     var pageSize = 5
 
@@ -13,15 +17,19 @@ struct CandidateList {
 
     var highlighted: Candidate? { highlight.flatMap { candidates[safe: $0] } }
 
+    /// The row shown highlighted.
+    var chosenIndex: Int? { highlight ?? (firstStandsChosen && !candidates.isEmpty ? 0 : nil) }
+
     mutating func clear() {
         candidates = []
         highlight = nil
+        firstStandsChosen = false
         page = 0
     }
 
     /// Highlights `index` (nil for none) and shows its page.
     mutating func setHighlight(_ index: Int?) {
-        highlight = index
+        highlight = firstStandsChosen && index == 0 ? nil : index
         page = (index ?? 0) / pageSize
     }
 
@@ -36,7 +44,7 @@ struct CandidateList {
     /// Without a highlight, moving forward starts at the first row.
     func index(movingHighlightBy delta: Int) -> Int? {
         guard !candidates.isEmpty else { return nil }
-        let current = highlight ?? (delta > 0 ? -1 : 0)
+        let current = chosenIndex ?? (delta > 0 ? -1 : 0)
         return min(max(0, current + delta), candidates.count - 1)
     }
 
@@ -54,7 +62,7 @@ struct CandidateList {
         let start = page * pageSize
         let end = min(candidates.count, start + pageSize)
         guard start < end else { return ([], nil, page > 0, false) }
-        let row = highlight.flatMap { (start..<end).contains($0) ? $0 - start : nil }
+        let row = chosenIndex.flatMap { (start..<end).contains($0) ? $0 - start : nil }
         return (Array(candidates[start..<end]), row, page > 0, end < candidates.count)
     }
 }

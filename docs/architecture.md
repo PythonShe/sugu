@@ -53,7 +53,9 @@ checks accuracy and latency budgets.
    - **live candidates** (`handleLive`: pinyin, expressions): candidates
      follow every key, the first is chosen by default, Space commits it;
    - **staged conversion** (`handleStaged`: AzooKey): typing shows
-     predictions, Space converts, arrows move and resize clauses. AzooKey's
+     predictions, Space converts, arrows move and resize clauses. Where the
+     user has Space choose, typing shows conversions, the first highlighted,
+     Space commits it and Shift-Space converts. AzooKey's
      whole-input sentences are reordered by `CharacterLanguageModel`
      (`SuguLM`) after the left context, unless Zenzai is on;
    - **sentence** (`handleSentence`: Zhuyin): the sentence stays converted

@@ -16,6 +16,9 @@ public final class AzooKeyEngine: CompositionEngine {
         /// Shows the converter's best sentence in place of the kana while
         /// typing; Enter commits it.
         public var liveConversion = false
+        /// Lists every conversion of the input while typing, the one Space
+        /// would give first, with the predictions after the best two.
+        public var listsConversions = false
         public var typoCorrection = true
         /// Particles typed as pronounced (wa, e, o) also read as は, へ and
         /// を, in romaji.
@@ -82,7 +85,7 @@ public final class AzooKeyEngine: CompositionEngine {
     /// went on after a conversion); Esc and stepping back stop there.
     private var conversionStart = 0
     /// The conversion as first shown, before the user changed any of it;
-    /// nil when clauses were fixed before it.
+    /// nil when clauses were fixed before it or the input changed since.
     private var firstConversion: String?
     private var focusCandidates: [KanaKanjiConverterModule.Candidate] = []
     private var highlighted = 0
@@ -126,6 +129,10 @@ public final class AzooKeyEngine: CompositionEngine {
         if previous.phoneticRomaji != configuration.phoneticRomaji || previous.contextualN != configuration.contextualN
             || previous.kanaInput != configuration.kanaInput {
             prepareConverter()
+        }
+        if previous.listsConversions != configuration.listsConversions, !converting, !composing.isEmpty {
+            // The list on screen is of the other kind.
+            refreshComposing()
         }
     }
 
@@ -389,6 +396,7 @@ public final class AzooKeyEngine: CompositionEngine {
 
     public func insert(_ text: String) {
         if converting { commitFixedPrefixForTyping() }
+        firstConversion = nil
         if let voiced = voicing(text) {
             composing.deleteBackwardFromCursorPosition(count: 1)
             composing.insertAtCursorPosition(String(voiced), inputStyle: inputStyle)
@@ -413,6 +421,7 @@ public final class AzooKeyEngine: CompositionEngine {
     /// the caret, takes the choice back, as in Chinese.
     public func deleteBackward() {
         if converting { cancelConversion(); return }
+        firstConversion = nil
         if let last = fixed.last, composing == last.after || composing.convertTargetCursorPosition == 0 {
             reopenLastClause()
         } else if !composing.isEmpty {
@@ -424,6 +433,7 @@ public final class AzooKeyEngine: CompositionEngine {
 
     public func deleteForward() {
         if converting { cancelConversion(); return }
+        firstConversion = nil
         composing.deleteForwardFromCursorPosition(count: 1)
         reopenWhenNothingIsLeft()
         refreshComposing()
@@ -478,7 +488,7 @@ public final class AzooKeyEngine: CompositionEngine {
         conversionStart = fixed.count
         focusLength = nil
         refocus()
-        firstConversion = fixed.isEmpty ? state.markedText : nil
+        if fixed.isEmpty { firstConversion = state.markedText }
         return true
     }
 
@@ -510,8 +520,10 @@ public final class AzooKeyEngine: CompositionEngine {
         publishConverting()
     }
 
-    public func select(_ index: Int) -> SelectionResult {
-        guard converting else { return selectListed(index) }
+    public func select(_ index: Int) -> SelectionResult { select(index, insteadOf: nil) }
+
+    public func select(_ index: Int, insteadOf suggestion: String?) -> SelectionResult {
+        guard converting else { return selectListed(index, insteadOf: suggestion) }
         guard focusCandidates.indices.contains(index) else { return .continued }
         fix(focusCandidates[index], among: focusCandidates)
         if composing.isEmpty {
@@ -527,21 +539,31 @@ public final class AzooKeyEngine: CompositionEngine {
 
     /// Chooses a candidate while typing. One for the start of the input is
     /// fixed, and the rest composes on.
-    private func selectListed(_ index: Int) -> SelectionResult {
+    private func selectListed(_ index: Int, insteadOf suggestion: String?) -> SelectionResult {
         guard let candidate = listed[safe: index] else { return .continued }
+        // Only a conversion list begins with an offer; the first of the
+        // predictions is not one.
+        let offers = configuration.listsConversions ? listed : []
         if leavesRest(candidate) {
+            if fixed.isEmpty { firstConversion = offers.first?.text }
             composing = atEnd(composing)
-            // The first of the predictions is no offer to choose it over.
-            fix(candidate, among: [])
+            fix(candidate, among: offers)
             refreshComposing()
             return .continued
         }
         let typed = listedInput.convertTarget
         let reading = candidate.isPrediction ? candidate.fullReading : spelledReading(of: candidate, typed: typed)
+        let chosen: [Commit.Clause]
+        if let suggestion, suggestion != offers.first?.text {
+            // The list began with one of Sugu's own.
+            chosen = [.init(reading: reading, text: candidate.text, chosenOver: candidate.isPrediction ? nil : suggestion)]
+        } else {
+            chosen = candidate.clauses(reading: reading, insteadOf: candidate.isPrediction ? nil : offers.first)
+        }
         let before = fixed.map(\.reading).joined()
-        var commit = Commit(text: fixed.map(\.text).joined() + candidate.text, reading: before + reading,
-                            clauses: fixedClauses + [.init(reading: reading, text: candidate.text)])
+        var commit = Commit(text: fixed.map(\.text).joined() + candidate.text, reading: before + reading, clauses: fixedClauses + chosen)
         if candidate.isPrediction { commit.typedReading = before + typed }
+        commit.offered = firstConversion
         clear()
         return .committed(commit)
     }
@@ -893,8 +915,20 @@ public final class AzooKeyEngine: CompositionEngine {
         var kana = composing
         _ = kana.moveCursorFromCursorPosition(count: -pending)
         let input = kana.prefixToCursorPosition()
+        // The list has just been ranked for the same input.
+        if configuration.listsConversions, input == listedInput, let first = listed.first { return first.text }
         let result = conversions(of: input)
         return ranked(result.mainResults, of: input, after: history).first.map { $0.text + target.suffix(pending) }
+    }
+
+    /// The input as Space converts it, then the other ways to write it and
+    /// words for its start. Predictions follow the best two conversions: a
+    /// word with one likely homophone is chosen as often as finished.
+    private func conversionsWhileTyping() -> [KanaKanjiConverterModule.Candidate] {
+        let results = request(listedInput).mainResults
+        var conversions = ranked(results.filter { !$0.isPrediction }, of: listedInput, after: history)
+        conversions.insert(contentsOf: results.filter(\.isPrediction), at: min(2, conversions.count))
+        return conversions
     }
 
     private func refreshComposing() {
@@ -907,10 +941,13 @@ public final class AzooKeyEngine: CompositionEngine {
             releaseZenzaiIfUnused()
             return
         }
-        if configuration.predictions, !composing.isEmpty {
-            listed = Array(request(composing).mainResults.prefix(9))
-        } else {
+        if composing.isEmpty {
             listed = []
+        } else if configuration.listsConversions {
+            listedInput = finished(atEnd(composing))
+            listed = conversionsWhileTyping()
+        } else {
+            listed = configuration.predictions ? Array(request(composing).mainResults.prefix(9)) : []
         }
         liveText = configuration.liveConversion ? liveConversion() : nil
         var segments = fixed.map { CompositionSegment($0.text, role: .converted) }

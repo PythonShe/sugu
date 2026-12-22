@@ -243,4 +243,16 @@ extension InputSessionTests {
         type("computer", into: session)
         #expect(!candidates(session).contains("コンピューター"))
     }
+
+    /// Where Space chooses, it commits the katakana that leads at once.
+    @Test func spaceCommitsAForeignWordWhereItChooses() throws {
+        let session = try foreignSession { $0.japaneseSpaceChooses = true }
+        type("computer", into: session)
+        #expect(client.markedText == "computer")
+        _ = session.handle(Key.space)
+        #expect(client.document == "コンピューター")
+        type("take", into: session)
+        _ = session.handle(Key.space)
+        #expect(client.document == "コンピューター竹")
+    }
 }

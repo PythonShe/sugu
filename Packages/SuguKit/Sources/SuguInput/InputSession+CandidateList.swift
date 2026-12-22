@@ -4,8 +4,11 @@ extension InputSession {
     // MARK: Candidate list
 
     var verticalLayout: Bool { preferences.candidateLayout == .vertical }
-    /// Whether the active engine's first candidate is chosen by default.
-    private var hasLiveCandidates: Bool { active.map { composition(of: $0) == .live } ?? false }
+    /// Whether the first candidate is chosen by default.
+    private var choosesFirst: Bool { list.firstStandsChosen || active.map { composition(of: $0) == .live } ?? false }
+
+    /// Space commits Japanese candidates, as it does Chinese ones.
+    var spaceChooses: Bool { mode == .japanese && preferences.japaneseSpaceChooses }
 
     func moveHighlight(by delta: Int) {
         guard let next = list.index(movingHighlightBy: delta) else { return }
@@ -15,7 +18,7 @@ extension InputSession {
     /// Turns the candidate list by `delta` pages, as the paging keys do.
     public func turnPage(by delta: Int) {
         guard let target = list.page(turnedBy: delta) else { return }
-        if list.highlight != nil || hasLiveCandidates {
+        if list.highlight != nil || choosesFirst {
             setHighlight(target * list.pageSize)
         } else {
             list.page = target
@@ -35,9 +38,10 @@ extension InputSession {
         list.setHighlight(index)
         loadCandidates()
         if let engine = active, engine.state.phase == .converting, let engineIndex = list.candidates[index].engineIndex {
+            // The focused clause's text follows the highlight. The list
+            // stays as it is, with Sugu's own rows, or the highlight would
+            // be on another.
             engine.highlight(engineIndex)
-            // The focused clause text follows the highlight.
-            list.candidates = assembled(engine.state)
         }
         publish()
     }
@@ -54,6 +58,7 @@ extension InputSession {
         }
         let state = engine.state
         composedTyped = state.typedText
+        list.firstStandsChosen = spaceChooses && composition(of: engine) == .staged && state.phase == .composing
         list.candidates = assembled(state)
         suggested = suggestion(in: state)
         scheduleSuggestions()
@@ -72,17 +77,20 @@ extension InputSession {
     /// when that is no word of Sugu's: kana, or the letters typed.
     private func suggestion(in state: CompositionState) -> String? {
         if state.phase == .converting { return state.markedText }
-        guard hasLiveCandidates, let first = list.candidates.first else { return nil }
+        guard choosesFirst, let first = list.candidates.first else { return nil }
         return first.source == .latin || first.source == .computed ? nil : first.text
     }
 
     private func assembled(_ state: CompositionState) -> [Candidate] {
         let readsContext = active?.traits.readsContext ?? false
-        let candidates = assembler.assemble(.init(
+        var converted = state
+        if list.firstStandsChosen { converted.reading = readingToConvert(state) }
+        var candidates = assembler.assemble(.init(
             mode: mode,
             includesSuguCandidates: active?.traits.takesSuguCandidates ?? false,
-            state: state,
+            state: converted,
             context: preferences.leftContextRanking && !readsContext ? context : "",
+            firstStays: list.firstStandsChosen,
             ranksLearnedWords: readsContext,
             vocabulary: preferences.leftContextRanking && preferences.documentVocabulary ? vocabulary : "",
             pageSize: list.pageSize,
@@ -91,7 +99,19 @@ extension InputSession {
             offersChineseForms: preferences.enabledModes.contains(.chinese),
             foreignWords: preferences.foreignWordKatakana ? engines.foreignWords : nil
         ))
+        if list.firstStandsChosen, showsKatakana(state) {
+            // Katakana is being typed, and Space commits it.
+            let katakana = WidthConversion.katakana(converted.reading)
+            candidates.removeAll { $0.text == katakana }
+            candidates.insert(Candidate(text: katakana, source: .computed), at: 0)
+        }
         return mergingSuggestions(into: candidates, reading: state.reading).filter { !forgotten.contains($0.text) }
+    }
+
+    /// The reading as Space converts it: a romaji n still open is ん.
+    func readingToConvert(_ state: CompositionState) -> String {
+        guard mode == .japanese, !preferences.kanaInput, state.phase == .composing, state.reading.last == "n" else { return state.reading }
+        return state.reading.dropLast() + "ん"
     }
 
     func publish() {
@@ -135,7 +155,7 @@ extension InputSession {
                 // Zhuyin opens the window only to choose.
                 showWindow = showsConversionWindow || composition(of: engine) == .sentence
             } else {
-                showWindow = composition(of: engine) != .staged || preferences.japanesePredictions
+                showWindow = composition(of: engine) != .staged || preferences.japanesePredictions || list.firstStandsChosen
             }
             let page = list.currentPage
             if showWindow, !page.rows.isEmpty {
@@ -145,7 +165,7 @@ extension InputSession {
                     page: list.page,
                     hasPreviousPage: page.hasPrevious,
                     hasNextPage: page.hasNext,
-                    isPrediction: state.phase == .composing && composition(of: engine) == .staged
+                    isPrediction: state.phase == .composing && composition(of: engine) == .staged && !list.firstStandsChosen
                 )
             }
         }
