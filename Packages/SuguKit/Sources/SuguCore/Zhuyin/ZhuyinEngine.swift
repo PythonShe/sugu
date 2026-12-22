@@ -5,12 +5,14 @@ public protocol ZhuyinConverter: AnyObject {
     var script: ChineseScript { get set }
     /// Whether any character is read so.
     func reads(_ code: String) -> Bool
-    /// The syllables as a sentence that follows `context`; nil when one of
-    /// them is none.
-    func sentence(for codes: [String], after context: String) -> String?
+    /// The text before the composition that begins.
+    func setContext(_ text: String)
+    /// The syllables as a sentence that follows `settled`, the composition's
+    /// own text before them; nil when one of them is none.
+    func sentence(for codes: [String], after settled: String) -> String?
     /// The words that are read exactly so, best first; empty when only a
     /// sentence is.
-    func words(for codes: [String], after context: String) -> [String]
+    func words(for codes: [String], after settled: String) -> [String]
 }
 
 /// Chinese typed in Zhuyin, composed as Taiwanese input methods compose
@@ -52,7 +54,17 @@ public final class ZhuyinEngine: CompositionEngine {
     /// in the script in use: learned or added in Zhuyin, they lead the
     /// other words of their length at the caret.
     public var learnedWords: ((String) -> [String])?
-    private var leftContext = ""
+    /// Text of this composition let go of already, which the rest follows.
+    private var passed = ""
+
+    /// Syllables converted together, and what they follow.
+    private struct Run: Hashable {
+        var codes: [String]
+        var settled: String
+    }
+    /// The runs as last converted, so a key converts only the run it
+    /// changes.
+    private var converted: [Run: String?] = [:]
 
     private struct Fixed: Equatable {
         var range: Range<Int>
@@ -72,9 +84,12 @@ public final class ZhuyinEngine: CompositionEngine {
     public func setScript(_ script: ChineseScript) {
         guard script != converter.script else { return }
         converter.script = script
-        // Chosen words are in the old script; the converter chooses afresh.
+        // Chosen words, and those offered, are in the old script; the
+        // converter chooses afresh.
         fixed = []
         lastCommit = nil
+        converted = [:]
+        closeChoices()
         guard !syllables.isEmpty else { return }
         reconvert()
         update()
@@ -160,13 +175,18 @@ public final class ZhuyinEngine: CompositionEngine {
         // A guess, not yet the user's; only chosen words teach.
         var commit = self.commit(of: head)
         commit.mayBeWord = false
-        overflow = overflow.map { Commit(text: $0.text + commit.text, reading: $0.reading + commit.reading, clauses: $0.clauses + commit.clauses, mayBeWord: false) } ?? commit
-        leftContext += commit.text
+        overflow = commit.following(overflow)
+        passed += commit.text
         syllables.removeSubrange(head)
         literals.removeSubrange(head)
         texts.removeSubrange(head)
         caret -= cut
         fixed = fixed.filter { $0.range.lowerBound >= cut }.map { Fixed(range: ($0.range.lowerBound - cut)..<($0.range.upperBound - cut), text: $0.text) }
+        // What is left of a run cut in two stays as it was converted.
+        let rest = 0..<min(literals.firstIndex { $0 != nil } ?? syllables.count, fixed.first?.range.lowerBound ?? syllables.count)
+        if !rest.isEmpty, texts[rest].allSatisfy({ $0.count == 1 }) {
+            converted[Run(codes: syllables[rest].compactMap(\.code), settled: passed)] = .some(text(of: rest))
+        }
         reconvert()
     }
 
@@ -280,7 +300,7 @@ public final class ZhuyinEngine: CompositionEngine {
         lastCommit = (commit.reading, syllables, literals, fixed)
         // Ending the pending syllable may have let go of the start.
         if let head = takeOverflow() {
-            commit = Commit(text: head.text + commit.text, reading: head.reading + commit.reading, clauses: head.clauses + commit.clauses, mayBeWord: false)
+            commit = commit.following(head)
             lastCommit = nil
         }
         clear()
@@ -309,6 +329,8 @@ public final class ZhuyinEngine: CompositionEngine {
 
     public func clear() {
         overflow = nil
+        passed = ""
+        converted = [:]
         syllables = []
         literals = []
         texts = []
@@ -338,7 +360,8 @@ public final class ZhuyinEngine: CompositionEngine {
     }
 
     public func setLeftContext(_ text: String) {
-        leftContext = text
+        converter.setContext(text)
+        converted = [:]
     }
 
     // MARK: Conversion
@@ -354,19 +377,24 @@ public final class ZhuyinEngine: CompositionEngine {
     /// Converts every run of syllables between the chosen words and the
     /// literals.
     private func reconvert() {
+        let last = converted
+        converted = [:]
         var start = 0
         let literalSpans = literals.indices.compactMap { index in literals[index].map { Fixed(range: index..<(index + 1), text: $0) } }
         let spans = (fixed + literalSpans).sorted { $0.range.lowerBound < $1.range.lowerBound }
         for span in spans + [Fixed(range: syllables.count..<syllables.count, text: "")] {
-            if start < span.range.lowerBound { convertRun(start..<span.range.lowerBound) }
+            if start < span.range.lowerBound { convertRun(start..<span.range.lowerBound, unlessIn: last) }
             place(span.text, in: span.range)
             start = span.range.upperBound
         }
     }
 
-    private func convertRun(_ range: Range<Int>) {
+    private func convertRun(_ range: Range<Int>, unlessIn last: [Run: String?]) {
         func sentence(_ range: Range<Int>) -> String? {
-            converter.sentence(for: syllables[range].compactMap(\.code), after: leftContext + text(of: 0..<range.lowerBound))
+            let run = Run(codes: syllables[range].compactMap(\.code), settled: passed + text(of: 0..<range.lowerBound))
+            let sentence = last[run] ?? converter.sentence(for: run.codes, after: run.settled)
+            converted[run] = .some(sentence)
+            return sentence
         }
         if let sentence = sentence(range), sentence.count == range.count {
             place(sentence, in: range)
@@ -401,7 +429,7 @@ public final class ZhuyinEngine: CompositionEngine {
         for length in stride(from: longest, through: 1, by: -1) {
             let range = position == 0 ? 0..<length : (position - length)..<position
             let learned = (learnedWords?(reading(of: range)) ?? []).filter { $0.count == length }
-            let words = converter.words(for: syllables[range].compactMap(\.code), after: leftContext + text(of: 0..<range.lowerBound))
+            let words = converter.words(for: syllables[range].compactMap(\.code), after: passed + text(of: 0..<range.lowerBound))
                 .filter { $0.count == length && $0.allSatisfy(\.isHan) && !learned.contains($0) }
             result += (learned + words).map { Fixed(range: range, text: $0) }
         }

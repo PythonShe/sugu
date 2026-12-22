@@ -41,6 +41,13 @@ public struct Commit: Sendable, Equatable {
         self.clauses = clauses
         self.mayBeWord = mayBeWord
     }
+
+    /// This commit with the start of its composition, which was let go of
+    /// (`CompositionEngine.takeOverflow`).
+    public func following(_ head: Commit?) -> Commit {
+        guard let head else { return self }
+        return Commit(text: head.text + text, reading: head.reading + reading, clauses: head.clauses + clauses, mayBeWord: false)
+    }
 }
 
 /// How an engine composes, which decides how the input session binds keys
@@ -106,6 +113,9 @@ public protocol CompositionEngine: AnyObject {
     /// `index`; false when there are no more.
     func loadCandidates(upTo index: Int) -> Bool
     func select(_ index: Int) -> SelectionResult
+    /// Chooses only the first or last character of a word; nil when the
+    /// engine does not.
+    func selectCharacter(_ index: Int, last: Bool) -> SelectionResult?
     /// Moves the focus to the neighboring clause (Japanese).
     func moveFocus(forward: Bool)
     /// Grows or shrinks the focused clause by one character (Japanese).
@@ -123,8 +133,8 @@ public protocol CompositionEngine: AnyObject {
     /// Drops input not yet part of the composition's text (a half-typed
     /// Zhuyin syllable); false when there is none.
     func clearPending() -> Bool
-    /// Text the composition let go of from its start (a long Zhuyin
-    /// sentence), to commit while the rest composes on.
+    /// Text the composition let go of from its start (a long sentence), to
+    /// commit while the rest composes on.
     func takeOverflow() -> Commit?
     /// Puts text typed as is (punctuation, a Latin letter) into the
     /// composition at the caret; false when the engine does not keep it.
@@ -133,6 +143,7 @@ public protocol CompositionEngine: AnyObject {
 
 extension CompositionEngine {
     public func loadCandidates(upTo index: Int) -> Bool { false }
+    public func selectCharacter(_ index: Int, last: Bool) -> SelectionResult? { nil }
     public func clearPending() -> Bool { false }
     public func takeOverflow() -> Commit? { nil }
     public func insertLiteral(_ text: String) -> Bool { false }

@@ -36,8 +36,8 @@ import Testing
         converter.setContext("你好")
         _ = converter.convert("zhongguoren")
         #expect(converter.charactersRead == converted)
-        converter.setChosen("中国")
-        converter.setChosen("")
+        converter.setSettled("中国")
+        converter.setSettled("")
         #expect(converter.convert("zhongguoren").first?.text == sentence)
     }
 }
@@ -116,15 +116,45 @@ struct ChineseEngineTests {
         #expect(candidates("wogfsuguytuo", in: doublePinyin).first == text)
     }
 
-    /// Typed key by key, long input stays within the memory and time a
-    /// keystroke may take, and converts whole.
-    @Test func longInputStaysBounded() throws {
+    /// Typed on without a commit, input lets go of its start and converts
+    /// the rest as before.
+    @Test func longInputCommitsItsStart() throws {
         let engine = try engine()
-        let keys = String(repeating: "womenjintianxiawuyiqiqugongyuansanbuba", count: 6)
+        let keys = String(repeating: "womenjintianxiawuyiqiqugongyuansanbuba", count: 6), text = String(repeating: "我们今天下午一起去公园散步吧", count: 6)
         engine.setLeftContext("你好")
-        for key in keys { engine.insert(String(key)) }
-        #expect(engine.state.candidates.first?.text.count == 84)
-        #expect(engine.commitConverted()?.reading == keys)
+        var before = Commit(text: "", reading: "")
+        for key in keys {
+            engine.insert(String(key))
+            #expect(engine.state.reading.count <= PinyinEngine.longest)
+            guard let head = engine.takeOverflow() else { continue }
+            #expect(!head.mayBeWord && head.clauses.isEmpty)
+            before = head.following(before)
+        }
+        #expect(before.reading + engine.state.reading == keys)
+        #expect(before.text + (engine.state.candidates.first?.text ?? "") == text)
+        // One not asked about goes with the commit.
+        engine.clear()
+        engine.insert(keys)
+        let commit = try #require(engine.commitConverted())
+        #expect(commit.reading == keys && commit.text.count == text.count && !commit.mayBeWord)
+        #expect(engine.takeOverflow() == nil)
+    }
+
+    /// A key held down costs no more the longer it is held, though every
+    /// way to read it stays in question.
+    @Test(arguments: ["a", "n", "'"]) func heldKeysStayBounded(_ key: String) throws {
+        let resources = try Bundled.resources.get(), converter = ChineseConverter(resources: resources), engine = PinyinEngine(converter: converter)
+        engine.setLeftContext(String(repeating: "今天天气很好", count: 20))
+        engine.insert("n")
+        var most = 0
+        for _ in 0..<200 {
+            let read = converter.charactersRead
+            engine.insert(key)
+            most = max(most, converter.charactersRead - read)
+            #expect(converter.charactersKept < 2500)
+        }
+        #expect(most < 1300)
+        #expect(engine.commitConverted()?.reading.count == 201)
     }
 
     @Test func charactersKnowTheirReadings() throws {

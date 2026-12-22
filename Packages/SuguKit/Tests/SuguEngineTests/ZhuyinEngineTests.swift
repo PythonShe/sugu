@@ -201,6 +201,28 @@ struct ZhuyinEngineTests {
         }
     }
 
+    /// A key costs the reading of the syllables between the punctuation
+    /// around it, not of the whole sentence, also as its start is let go.
+    @Test func onlyTheRunTypedInIsConverted() throws {
+        let resources = try Self.resources.get(), converter = ChineseConverter(resources: resources)
+        let engine = ZhuyinEngine(converter: ChineseZhuyinConverter(converter: converter, resources: resources) { text, _ in text })
+        var most = 0
+        for _ in 0..<8 {
+            // 今天天氣很好
+            for syllable in ["rup ", "wu0 ", "wu0 ", "fu4", "cp3", "cl3"] {
+                let read = converter.charactersRead
+                engine.insert(syllable)
+                most = max(most, converter.charactersRead - read)
+            }
+            #expect(engine.insertLiteral("，"))
+        }
+        #expect(most < 60, "\(most)")
+        #expect(engine.state.markedText.hasSuffix("今天天气很好，"))
+        // What was let go of and what is left are the sentence as typed.
+        #expect((engine.takeOverflow()?.text ?? "") + engine.state.markedText == String(repeating: "今天天气很好，", count: 8))
+        engine.clear()
+    }
+
     // MARK: Through the input session
 
     private func session() throws -> (InputSession, ZhuyinClient) {

@@ -111,8 +111,8 @@ checks accuracy and latency budgets.
 - `SuguTests` (the scheme's test action): shell code that needs
   InputMethodKit, such as `TextInputClient`'s UTF-16 offsets, against a fake
   field; a logic-test bundle with no host app.
-- `sugu-bench`: accuracy and keystroke latency over `Bench/`, memory, and
-  learned words in sentences (`--zenzai` for that model); `--fuzz` types
-  at random through the whole pipeline.
+- `sugu-bench`: accuracy and keystroke latency over `Bench/`, memory,
+  learned words in sentences, and long input (`--zenzai` for that model);
+  `--fuzz` types at random through the whole pipeline.
 - `Sugu --measure-draw`: candidate-window layout and drawing time, offscreen.
 - `scripts/ci.sh` runs all of these after a Release build.

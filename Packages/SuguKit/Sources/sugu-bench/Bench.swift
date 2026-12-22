@@ -87,6 +87,7 @@ enum Bench {
             report.foreignWords = try measureForeignWords(session, set: foreignSet)
         }
         report.memory = Memory.current()
+        report.longInput = measureLongInput(session, cases: try chineseCases("zh.tsv"), zhuyin: zhuyin)
 
         // The same readings after different text: with the field read and
         // with it hidden.
@@ -251,6 +252,48 @@ enum Bench {
                 result.misses.append("\(fields[0]) → \(page.prefix(3).joined(separator: " "))")
             }
             _ = session.handle(KeyInput(keyCode: VirtualKey.escape, characters: "\u{1b}"))
+        }
+        return result
+    }
+
+    /// Chinese past what sentences are like: keys held down, sentences run
+    /// together with nothing committed between, and a word chosen at each
+    /// step of a long composition.
+    private static func measureLongInput(_ session: InputSession, cases: [Case], zhuyin: Bool) -> LongInputResult {
+        session.setMode(.chinese)
+        func press(_ key: KeyInput) -> Double {
+            let started = DispatchTime.now().uptimeNanoseconds
+            _ = session.handle(key)
+            return Double(DispatchTime.now().uptimeNanoseconds - started) / 1_000_000
+        }
+        func escape() {
+            for _ in 0..<3 where !session.isEmpty { _ = session.handle(KeyInput(keyCode: VirtualKey.escape, characters: "\u{1b}")) }
+        }
+        var result = LongInputResult()
+        if !zhuyin {
+            for letter in "anshzgxi" {
+                for _ in 0..<130 { result.held.append(press(key(letter))) }
+                escape()
+            }
+        }
+        let sentences = cases.prefix(60).map { keys(for: $0.typed, zhuyin: zhuyin) }
+        for group in stride(from: 0, to: sentences.count, by: 12) {
+            for sentence in sentences[group..<min(group + 12, sentences.count)] {
+                for character in sentence { result.runOn.append(press(key(character))) }
+                // Zhuyin keeps punctuation in the sentence.
+                if zhuyin { result.runOn.append(press(KeyInput(keyCode: 0x2B, characters: "<", charactersIgnoringModifiers: ",", modifiers: .shift))) }
+            }
+            if zhuyin {
+                result.choices.append(press(KeyInput(keyCode: VirtualKey.down, characters: "")))
+                result.choices.append(press(KeyInput(keyCode: VirtualKey.returnKey, characters: "\r")))
+            } else {
+                // The shortest words on the page, as someone does whose
+                // sentence is misread.
+                while !session.isEmpty, let page = session.display.candidates, let shortest = page.candidates.indices.min(by: { page.candidates[$0].text.count < page.candidates[$1].text.count }) {
+                    result.choices.append(press(key(Character(String(shortest + 1)))))
+                }
+            }
+            escape()
         }
         return result
     }

@@ -35,6 +35,13 @@ struct ForeignWordResult: Codable {
     var misses: [String] = []
 }
 
+/// Times, in milliseconds, of input past what sentences are like.
+struct LongInputResult: Codable {
+    var held: [Double] = []
+    var runOn: [Double] = []
+    var choices: [Double] = []
+}
+
 struct LearnedResult: Codable {
     var before: LanguageResult
     var after = LanguageResult()
@@ -92,6 +99,7 @@ struct Report: Codable {
     var context: [String: ContextResult] = [:]
     /// Foreign words typed in Latin letters, in Japanese mode.
     var foreignWords: ForeignWordResult?
+    var longInput = LongInputResult()
 
     var keystrokeP99: Double { percentile(chinese.keystrokes + japanese.keystrokes, 0.99) }
 
@@ -148,8 +156,10 @@ struct Report: Codable {
                 sections.append("  misses:\n" + foreignWords.misses.map { "    \($0)" }.joined(separator: "\n"))
             }
         }
+        for (name, times) in [("Keys held down", longInput.held), ("Chinese sentences run together", longInput.runOn), ("Words chosen in them", longInput.choices)] where !times.isEmpty {
+            sections.append(String(format: "%@ (%d): p50 %.2f ms  p99 %.2f ms  max %.2f ms", name, times.count, percentile(times, 0.5), percentile(times, 0.99), times.max() ?? 0))
+        }
         return (sections + [
-
             String(format: "Memory: footprint %.0f MB, resident %.0f MB", memory.footprintMB, memory.residentMB),
             String(format: "Budgets: keystroke p99 %.2f ms (< %.0f), footprint %.0f MB (< %.0f) — %@",
                    keystrokeP99, Self.keystrokeBudget, memory.footprintMB, Self.memoryBudget, withinBudgets ? "pass" : "FAIL"),

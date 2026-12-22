@@ -22,16 +22,20 @@ public final class ChineseZhuyinConverter: ZhuyinConverter {
         syllables(of: [code]).map { words.reads($0[0]) } ?? false
     }
 
-    public func sentence(for codes: [String], after context: String) -> String? {
+    public func setContext(_ text: String) {
+        converter.setContext(convert(text, .simplified))
+    }
+
+    public func sentence(for codes: [String], after settled: String) -> String? {
         guard let syllables = syllables(of: codes), syllables.allSatisfy(words.reads) else { return nil }
-        converter.setContext(convert(context, .simplified))
+        converter.setSettled(convert(settled, .simplified))
         converter.update(syllables)
         return converter.decoder.sentences().first.map { shown(converter.text(of: $0, endingAt: syllables.count)) }
     }
 
-    public func words(for codes: [String], after context: String) -> [String] {
+    public func words(for codes: [String], after settled: String) -> [String] {
         guard let syllables = syllables(of: codes) else { return [] }
-        converter.setContext(convert(context, .simplified))
+        converter.setSettled(convert(settled, .simplified))
         converter.update(syllables)
         var seen = Set<String>()
         return converter.decoder.sentences().filter { $0.start == 0 }

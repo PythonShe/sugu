@@ -5,18 +5,21 @@ import SuguLM
 /// What the engine reads from disk, once for the process.
 public final class ChineseResources: Sendable {
     public let words: WordLexicon
-    /// Nil when its file is missing or damaged: sentences then go by the
-    /// dictionary's frequencies alone.
+    /// Nil when its file is missing or damaged, or was not asked for:
+    /// sentences then go by the dictionary's frequencies alone.
     public let model: CharacterModel?
+    /// The model's token for each of the dictionary's characters.
+    let tokens: [Int32]
 
     public init(words: WordLexicon, model: CharacterModel?) {
         self.words = words
         self.model = model
+        tokens = SentenceDecoder.tokens(of: words, in: model)
     }
 
-    public convenience init(directory: URL) throws {
+    public convenience init(directory: URL, usesModel: Bool = true) throws {
         self.init(words: try WordLexicon(contentsOf: directory.appendingPathComponent(ChineseData.wordsFile)),
-                  model: CharacterModel(contentsOf: directory.appendingPathComponent(ChineseData.modelFile)))
+                  model: usesModel ? CharacterModel(contentsOf: directory.appendingPathComponent(ChineseData.modelFile)) : nil)
         // Reads the weights in from disk now rather than on the first key.
         if let model { TextTree(model: model, threads: 1).setContext([CharacterModel.unknownToken]) }
     }
@@ -38,11 +41,18 @@ public final class ChineseConverter {
     private let resources: ChineseResources
     private let spellings: PinyinSpellings
     private let tree: TextTree?
+    /// The text before the composition.
     private var context = ""
-    /// What the model has read of it.
+    /// The composition's own text before the keys read: words chosen, and
+    /// a start already let go of.
+    private var settled = ""
+    /// What of `settled` the tree's root stands for already, besides the
+    /// context.
+    private var rooted = ""
+    /// What the model has read of the text the root stands for.
     private var readContext: [Int32] = []
-    /// Words chosen already, which the rest follows.
-    private var chosen = ""
+    /// The user's words from the next composition on.
+    private var nextUserWords: WordLexicon??
     /// The user's n-grams as sentences were last scored with them.
     private var personalVersion: Int?
 
@@ -50,14 +60,18 @@ public final class ChineseConverter {
         self.resources = resources
         spellings = PinyinSpellings(syllabary: resources.words.syllabary, scheme: scheme, fuzzy: fuzzy)
         tree = resources.model.map { TextTree(model: $0, threads: threads) }
-        decoder = SentenceDecoder(lexicons: [resources.words] + (userWords.map { [$0] } ?? []), spellings: spellings, tree: tree)
+        decoder = SentenceDecoder(lexicons: [resources.words] + (userWords.map { [$0] } ?? []), tokens: [resources.tokens], spellings: spellings, tree: tree)
     }
 
-    /// The user's own words, in the dictionary's syllables.
-    public func setUserWords(_ words: WordLexicon?) {
-        let personal = decoder.personal
-        decoder = SentenceDecoder(lexicons: [resources.words] + (words.map { [$0] } ?? []), spellings: spellings, tree: tree)
-        decoder.personal = personal
+    /// The user's own words, in the dictionary's syllables. A composition
+    /// in progress keeps the old ones, which its candidates are made of.
+    public func setUserWords(_ words: WordLexicon?, isComposing: Bool = false) {
+        guard !isComposing else { return nextUserWords = .some(words) }
+        nextUserWords = nil
+        let last = decoder
+        decoder = SentenceDecoder(lexicons: [resources.words] + (words.map { [$0] } ?? []), tokens: [resources.tokens], spellings: spellings, tree: tree)
+        decoder.personal = last.personal
+        decoder.settings = last.settings
         setRoot()
     }
 
@@ -68,27 +82,55 @@ public final class ChineseConverter {
 
     // MARK: What comes before
 
-    /// The text before what is typed.
+    /// Begins a composition after `text`.
     public func setContext(_ text: String) {
+        if let nextUserWords { setUserWords(nextUserWords) }
         let version = decoder.personal?.version
         let isLarge = (tree?.nodeCount ?? 0) > Self.nodesKept
-        guard text != context || !chosen.isEmpty || version != personalVersion || isLarge else { return }
+        guard text != context || !settled.isEmpty || version != personalVersion || isLarge else { return }
         context = text
-        chosen = ""
+        settled = ""
         personalVersion = version
-        if let tree {
-            let tokens = text.unicodeScalars.filter { !$0.properties.isWhitespace }.suffix(200).map { tree.model.token(of: $0) }
-            readContext = Self.window(of: tokens, reading: readContext)
-            tree.setContext(readContext)
-        }
+        read("")
         setRoot()
     }
+
+    /// The composition's text that the keys read next follow.
+    func setSettled(_ text: String) {
+        guard text != settled else { return }
+        settled = text
+        // Taken back, or grown too long for a path below the root. With much
+        // read already there would soon be no room for more, and all of it
+        // would be read once now and once again then.
+        if !text.hasPrefix(rooted) || text.unicodeScalars.count - rooted.unicodeScalars.count > Self.longestPath || (tree?.nodeCount ?? 0) > Self.mostNodes / 2 { read(text) }
+        setRoot()
+    }
+
+    /// Has the model read the context and `settled` as one text, which
+    /// drops all it read after them.
+    private func read(_ settled: String) {
+        rooted = settled
+        room = Self.mostNodes
+        guard let tree else { return }
+        let tokens = (context + settled).unicodeScalars.filter { !$0.properties.isWhitespace }.suffix(200).map { tree.model.token(of: $0) }
+        readContext = Self.window(of: tokens, reading: readContext)
+        tree.setContext(readContext)
+    }
+
+    /// Settled characters below the root, at most: with the context and as
+    /// many keys as an engine converts at once, they fit in the positions
+    /// the model has.
+    private static let longestPath = 48
 
     /// Characters read that are kept, about 30 KB each: from one
     /// composition to the next, and while one goes on, which takes four or
     /// five for each key.
     private static let nodesKept = 300
-    private static let mostNodes = 2000
+    private static let mostNodes = 1500
+    /// Those kept now. More than `mostNodes` when the keys being read need
+    /// them: dropped, they would only be read again for the next key.
+    private var room = mostNodes
+    private var justMadeRoom = false
 
     /// Reads other keys, or syllables typed whole, after the same text.
     func update(_ keys: [UInt8]) {
@@ -102,9 +144,15 @@ public final class ChineseConverter {
     }
 
     private func makeRoom() {
-        guard let tree, tree.nodeCount >= Self.mostNodes else { return }
-        tree.setContext(readContext)
+        guard let tree else { return }
+        if justMadeRoom {
+            justMadeRoom = false
+            room = max(Self.mostNodes, 2 * tree.nodeCount)
+        }
+        guard tree.nodeCount >= room else { return }
+        read(settled)
         setRoot()
+        justMadeRoom = true
     }
 
     /// The end of `tokens` to read: from where the last context read began
@@ -120,20 +168,14 @@ public final class ChineseConverter {
         return Array(tokens.suffix(contextLength))
     }
 
-    /// Words the user chose for the first keys typed.
-    func setChosen(_ text: String) {
-        guard text != chosen else { return }
-        chosen = text
-        setRoot()
-    }
-
     private func setRoot() {
         var node = tree?.root
-        if let tree, !chosen.isEmpty {
-            for scalar in chosen.unicodeScalars { node = node.flatMap { tree.child(of: $0, tree.model.token(of: scalar)) } }
+        let path = settled.unicodeScalars.dropFirst(rooted.unicodeScalars.count)
+        if let tree, !path.isEmpty {
+            for scalar in path { node = node.flatMap { tree.child(of: $0, tree.model.token(of: scalar)) } }
             tree.evaluate()
         }
-        decoder.setRoot(node, text: (context + chosen).suffix(8))
+        decoder.setRoot(node, text: (context + settled).suffix(8))
     }
 
     // MARK: Measuring
@@ -158,6 +200,8 @@ public final class ChineseConverter {
     }
 
     public var charactersRead: Int { tree?.nodesRun ?? 0 }
+    /// Those kept, which take the memory.
+    var charactersKept: Int { tree?.nodeCount ?? 0 }
 
     public func set(beam: Int, read: Int, wordWeight: Float) {
         decoder.settings.beam = beam

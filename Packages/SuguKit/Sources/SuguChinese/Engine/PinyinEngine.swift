@@ -12,7 +12,10 @@ public final class PinyinEngine: CompositionEngine {
     /// Converts candidates from Simplified to the script in use; nil leaves
     /// them.
     public var toScript: ((String) -> String)? {
-        didSet { shown = [:]; refresh() }
+        didSet {
+            inScript = [:]
+            refresh()
+        }
     }
     /// Converts the text before the composition to Simplified, which the
     /// model reads best.
@@ -39,7 +42,18 @@ public final class PinyinEngine: CompositionEngine {
     private var hasMore = false
     private var highlighted = 0
     /// Texts converted to the script in use, for the composition.
-    private var shown: [String: String] = [:]
+    private var inScript: [String: String] = [:]
+    /// The start of a composition grown past `longest`, let go of, and all
+    /// that was let go of in this one, as the dictionary writes it.
+    private var overflow: Commit?
+    private var passed = ""
+
+    /// Keys converted together, some 25 syllables. Past that a composition
+    /// commits its start, down to about `kept` keys, as a Zhuyin sentence
+    /// does: each key would cost more than the last (a key held down types
+    /// thirty a second).
+    static let longest = 80
+    private static let kept = 60
 
     private static let initialLimit = 60
     /// Sentences of several words offered after the first, and how much
@@ -52,12 +66,23 @@ public final class PinyinEngine: CompositionEngine {
 
     /// A word chosen for some of the keys.
     private struct Chosen {
-        /// As the dictionary writes it: what the rest follows.
-        var text: String
-        var shown: String
+        /// As the dictionary writes it.
+        var word: String
+        /// An emoji taken for it.
+        var emoji: String?
+        /// The one character of it taken, its last or else its first.
+        var takesLast: Bool?
         /// The keys it was typed by.
         var keys: Range<Int>
         var end: Int
+
+        /// What the rest follows.
+        var text: String { part(of: word) }
+
+        func part(of word: String) -> String {
+            guard let takesLast else { return word }
+            return (takesLast ? word.last : word.first).map(String.init) ?? ""
+        }
     }
 
     private struct Choice {
@@ -88,6 +113,32 @@ public final class PinyinEngine: CompositionEngine {
         keys.insert(contentsOf: typed, at: caret)
         caret += typed.count
         edited()
+    }
+
+    /// Commits the words chosen and the first of the rest; false when they
+    /// cannot be read.
+    private func letGoOfStart() -> Bool {
+        read(keys[start..<(start + Self.longest)])
+        guard let best = decoder.sentences().first else { return false }
+        let pieces = decoder.pieces(of: best, endingAt: decoder.graph.end)
+        // The first at least, however many keys it has.
+        let going = pieces.prefix { $0.start < Self.longest - Self.kept }
+        let text = going.map { decoder.text(of: $0.word) }.joined()
+        var cut = start + going.last!.end
+        while cut < caret, keys[cut] == SyllableGraph.separator { cut += 1 }
+        // Only chosen words teach; the rest is a guess, not yet the user's.
+        let head = Commit(text: shownBefore + inScript(text), reading: String(decoding: keys[..<cut], as: UTF8.self), clauses: clauses, mayBeWord: false)
+        overflow = head.following(overflow)
+        passed += chosen.map(\.text).joined() + text
+        keys.removeFirst(cut)
+        caret -= cut
+        chosen = []
+        return true
+    }
+
+    public func takeOverflow() -> Commit? {
+        defer { overflow = nil }
+        return overflow
     }
 
     public func deleteBackward() {
@@ -146,13 +197,17 @@ public final class PinyinEngine: CompositionEngine {
         return true
     }
 
-    public func select(_ index: Int) -> SelectionResult {
+    public func select(_ index: Int) -> SelectionResult { select(index, takesLast: nil) }
+
+    public func selectCharacter(_ index: Int, last: Bool) -> SelectionResult? { select(index, takesLast: last) }
+
+    private func select(_ index: Int, takesLast: Bool?) -> SelectionResult {
         guard choices.indices.contains(index) else { return .continued }
         let choice = choices[index]
         let typed = start..<(start + choice.length)
         var end = typed.upperBound
         while end < keys.count, keys[end] == SyllableGraph.separator { end += 1 }
-        chosen.append(Chosen(text: choice.text, shown: choice.emoji ?? shown(choice.text), keys: typed, end: end))
+        chosen.append(Chosen(word: choice.text, emoji: takesLast == nil ? choice.emoji : nil, takesLast: takesLast, keys: typed, end: end))
         if end == keys.count { return .committed(finish()) }
         // Keys after the caret waited for these.
         if end >= caret { caret = keys.count }
@@ -178,8 +233,9 @@ public final class PinyinEngine: CompositionEngine {
     public func commitRaw() -> Commit? {
         guard !keys.isEmpty else { return nil }
         let typed = String(decoding: keys, as: UTF8.self)
+        let head = overflow
         clear()
-        return Commit(text: typed, reading: typed)
+        return Commit(text: typed, reading: typed).following(head)
     }
 
     public func clear() {
@@ -190,7 +246,9 @@ public final class PinyinEngine: CompositionEngine {
         justChose = false
         limit = Self.initialLimit
         highlighted = 0
-        shown = [:]
+        inScript = [:]
+        overflow = nil
+        passed = ""
         state = .empty
     }
 
@@ -209,23 +267,34 @@ public final class PinyinEngine: CompositionEngine {
     /// that ends the composition.
     private func finish() -> Commit {
         let reading = String(decoding: keys, as: UTF8.self), rest = String(decoding: keys[start...], as: UTF8.self)
-        let text = chosen.map(\.shown).joined() + rest
-        var commit = Commit(text: text, reading: reading)
+        var commit = Commit(text: shownBefore + rest, reading: reading)
         // Words chosen one at a time are each a word; what they make up
-        // together is not.
-        if chosen.count > 1 || !rest.isEmpty {
+        // together is not, nor is a character taken from one.
+        if chosen.count > 1 || !rest.isEmpty || chosen.contains(where: { $0.takesLast != nil }) {
             commit.mayBeWord = false
-            commit.clauses = chosen.map { Commit.Clause(reading: String(decoding: keys[$0.keys], as: UTF8.self), text: $0.shown) }
+            commit.clauses = clauses
         }
+        let head = overflow
         clear()
-        return commit
+        return commit.following(head)
     }
+
+    /// The words chosen, in the script in use.
+    private var shownBefore: String { chosen.map(shown).joined() }
+
+    private var clauses: [Commit.Clause] {
+        chosen.filter { $0.takesLast == nil }.map { Commit.Clause(reading: String(decoding: keys[$0.keys], as: UTF8.self), text: shown($0)) }
+    }
+
+    private func shown(_ chosen: Chosen) -> String { chosen.emoji ?? chosen.part(of: inScript(chosen.word)) }
 
     /// Takes back the last word chosen, whose keys convert again.
     private func reopen() {
         guard let last = chosen.popLast() else { return }
         // The keys after it wait again only if they did before.
         caret = max(caret, last.end)
+        // With too many to convert at once, the rest waits for this word.
+        if caret - start > Self.longest { caret = last.end }
         edited()
     }
 
@@ -235,12 +304,24 @@ public final class PinyinEngine: CompositionEngine {
         refresh()
     }
 
-    private func shown(_ text: String) -> String {
+    private func inScript(_ text: String) -> String {
         guard let toScript else { return text }
-        if let known = shown[text] { return known }
+        if let known = inScript[text] { return known }
         let converted = toScript(text)
-        shown[text] = converted
+        inScript[text] = converted
         return converted
+    }
+
+    /// Reads keys after the words chosen; those that no syllable begins
+    /// with, and any after them, are left out.
+    private func read(_ typed: ArraySlice<UInt8>) {
+        converter.setSettled(passed + chosen.map(\.text).joined())
+        converter.update(Array(typed))
+        var typed = typed
+        while !decoder.graph.cost.isFinite, !typed.isEmpty {
+            typed.removeLast()
+            decoder.update(Array(typed))
+        }
     }
 
     private func refresh() {
@@ -248,23 +329,18 @@ public final class PinyinEngine: CompositionEngine {
             clear()
             return
         }
-        converter.setChosen(chosen.map(\.text).joined())
-        // Keys no syllable begins with are left as typed, after what could
-        // be read before them.
-        var typed = Array(keys[start..<caret])
-        converter.update(typed)
-        while !decoder.graph.cost.isFinite, !typed.isEmpty {
-            typed.removeLast()
-            decoder.update(typed)
-        }
+        while caret - start > Self.longest, letGoOfStart() {}
+        // Keys that cannot be read are left as typed, after what could.
+        read(keys[start..<min(caret, start + Self.longest)])
+        let typed = decoder.graph.keys
         let conversions = decoder.sentences()
         // Two of the dictionary's words can be one in another script.
         var seen = Set<String>()
-        choices = choices(from: conversions).filter { seen.insert($0.emoji ?? shown($0.text)).inserted }
+        choices = choices(from: conversions).filter { seen.insert($0.emoji ?? inScript($0.text)).inserted }
         highlighted = 0
-        let candidates = choices.enumerated().map { Candidate(text: $1.emoji ?? shown($1.text), source: .engine(index: $0)) }
+        let candidates = choices.enumerated().map { Candidate(text: $1.emoji ?? inScript($1.text), source: .engine(index: $0)) }
         var segments: [CompositionSegment] = []
-        let before = chosen.map(\.shown).joined(), active = conversions.first.map(spaced) ?? String(decoding: typed, as: UTF8.self)
+        let before = shownBefore, active = conversions.first.map(spaced) ?? String(decoding: typed, as: UTF8.self)
         let unread = String(decoding: keys[(start + typed.count)..<caret], as: UTF8.self), after = String(decoding: keys[caret...], as: UTF8.self)
         if !before.isEmpty { segments.append(CompositionSegment(before, role: .converted)) }
         if !(active + unread).isEmpty { segments.append(CompositionSegment(active + unread, role: .input)) }

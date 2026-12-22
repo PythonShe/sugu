@@ -145,6 +145,12 @@ enum Fuzz {
                         case .select(let count): field.select(last: count); try check(session, field, fail); continue
                         case .secureInput: session.isSecureInput.toggle(); try check(session, field, fail); continue
                         case .retryChinese: engines.retryChinese(); try check(session, field, fail); continue
+                        case .hold(let key, let count):
+                            for _ in 0..<count {
+                                if !session.handle(key) { field.typeUnhandled(key) }
+                                try check(session, field, fail)
+                            }
+                            continue
                         }
                         // 英数 or かな twice retypes the last commit, as the
                         // shell checks before the session has the key.
@@ -237,6 +243,8 @@ enum Fuzz {
         case secureInput
         /// Chinese loaded again after it failed, as from Settings.
         case retryChinese
+        /// A key held down until it has repeated so often.
+        case hold(KeyInput, Int)
     }
 
     /// What a person might do while composing, with its name for the
@@ -261,6 +269,9 @@ enum Fuzz {
             return ("select \(count)", .select(count))
         case 38..<40: return ("secure", .secureInput)
         case 40..<41: return ("retry", .retryChinese)
+        case 41..<43:
+            let (name, key) = randomKey(&random, mode: mode, zhuyin: zhuyin), count = 10 + random.next(below: 120)
+            return ("\(name)×\(count)", .hold(key, count))
         default:
             let (name, key) = randomKey(&random, mode: mode, zhuyin: zhuyin)
             return (name, .key(key))

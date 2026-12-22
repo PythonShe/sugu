@@ -62,6 +62,14 @@ decisions 6 and 8 of ADR 0005.
 10. **Budgets hold.** Decoding is synchronous. A key takes about 2.5 ms p99
     on Apple silicon, and the process has a footprint of about 80 MB.
 
+11. **A composition does not grow without end.** Past 80 keys, some 25
+    syllables, pinyin commits its start, as Zhuyin does past 20 syllables,
+    so a key costs no more the longer a composition gets. Two things take
+    longer than a keystroke may, because the keys that follow are converted
+    again: letting go of the start, and choosing a word early in a long
+    composition. Both take 10 to 40 ms. A key held down, which leaves every
+    reading open, takes up to 150 ms once in about 20 repeats.
+
 ## Measured
 
 The same keys through the whole input pipeline, with the text before them.
