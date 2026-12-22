@@ -234,8 +234,11 @@ public final class LearnedStore {
                         kept.count += word.count
                         kept.pinned = kept.pinned || word.pinned
                         if word.kind == .user { kept.kind = .user }
-                        try database.run("UPDATE words SET count = ?, pinned = ?, kind = ? WHERE id = ?",
-                                         [.integer(Int64(kept.count)), .integer(kept.pinned ? 1 : 0), .integer(Int64(kept.kind.rawValue)), .integer(other)])
+                        kept.firstUsed = min(kept.firstUsed, word.firstUsed)
+                        kept.lastUsed = max(kept.lastUsed, word.lastUsed)
+                        try database.run("UPDATE words SET count = ?, pinned = ?, kind = ?, first_used = ?, last_used = ? WHERE id = ?",
+                                         [.integer(Int64(kept.count)), .integer(kept.pinned ? 1 : 0), .integer(Int64(kept.kind.rawValue)),
+                                          .real(kept.firstUsed.timeIntervalSinceReferenceDate), .real(kept.lastUsed.timeIntervalSinceReferenceDate), .integer(other)])
                         try database.run("DELETE FROM words WHERE id = ?", [.integer(id)])
                         words[other] = kept
                         removeFromMemory(id)

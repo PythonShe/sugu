@@ -439,10 +439,11 @@ struct LearnedStoreScriptTests {
     @Test func wordsStoredWronglyArePutRight() throws {
         do {
             let store = try LearnedStore(url: url, clock: { [clock] in clock.now })
+            store.learn(Commit(text: "学习", reading: "xuexi"), mode: .chinese, script: .simplified)
+            clock.now += 60
             for (typed, script) in [("硏究", ChineseScript.simplified), ("學習", .traditional)] {
                 store.learn(Commit(text: typed, reading: "xuexi"), mode: .chinese, script: script)
             }
-            store.learn(Commit(text: "学习", reading: "xuexi"), mode: .chinese, script: .simplified)
             store.learn(Commit(text: "硏", reading: "yan"), mode: .chinese)
             store.delete(ids: store.lookup("yan", mode: .chinese).map(\.id))
         }
@@ -456,7 +457,8 @@ struct LearnedStoreScriptTests {
         store.restoreChineseForms()
         for words in [store.allWords(), try LearnedStore(url: url).allWords()] {
             #expect(Set(words.map(\.text)) == ["研究", "学习"])
-            #expect(words.first { $0.text == "学习" }?.count == 2)
+            let merged = try #require(words.first { $0.text == "学习" })
+            #expect(merged.count == 2 && merged.lastUsed == clock.now && merged.firstUsed == clock.now - 60)
         }
         #expect(store.allDeletions().map(\.text) == ["研"])
         // Done once.
