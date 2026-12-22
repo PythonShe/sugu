@@ -15,7 +15,8 @@ enum MeasureChinese {
         if let settings { converter.set(beam: settings.beam, read: settings.read, wordWeight: settings.wordWeight) }
         let clock = ContinuousClock()
         var keyTimes: [Double] = []
-        for (index, line) in try String(contentsOf: input, encoding: .utf8).split(separator: "\n").enumerated() where index % shards == shard {
+        let lines = try String(contentsOf: input, encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: false)
+        for (index, line) in lines.enumerated() where index % shards == shard && !line.isEmpty {
             let columns = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard columns.count >= 3, !columns[2].isEmpty else { throw UnreadableLine(number: index + 1) }
             let contextTime = clock.measure { converter.setContext(columns[1]) }

@@ -16,7 +16,9 @@ enum Convert {
             started = Date()
             engine.insert(reading)
             let conversion = milliseconds(since: started)
-            print("\(reading) [\(conversion) ms]: \(engine.state.candidates.prefix(9).map(\.text).joined(separator: " "))")
+            // The start of a long reading is let go of, converted.
+            let start = engine.takeOverflow()?.text ?? ""
+            print("\(reading) [\(conversion) ms]: \(engine.state.candidates.prefix(9).map { start + $0.text }.joined(separator: " "))")
             engine.clear()
         }
     }
