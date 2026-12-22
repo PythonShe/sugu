@@ -162,6 +162,27 @@ struct ChineseHostTests {
         #expect(try first("shijian", after: "这是历史上的重大", in: hub) == first("shijian", in: hub))
     }
 
+    /// The model is not so much as opened until the recovery is over, and
+    /// then taken up between compositions.
+    @Test func theModelIsLoadedOnceRecovered() async throws {
+        var configuration = ChineseHost.Configuration(keyboard: .pinyin, scheme: .fullPinyin, fuzzy: [], usesModel: false)
+        let host = ChineseHost(locations: locations, configuration: configuration, script: .simplified, store: nil)
+        await host.waitUntilReady()
+        #expect(host.resources != nil && host.resources?.model == nil)
+        let engine = try #require(host.engine)
+        engine.insert("nihao")
+        configuration.usesModel = true
+        host.apply(configuration)
+        while host.resources?.model == nil { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(host.engine === engine && engine.state.reading == "nihao")
+        engine.clear()
+        await host.waitUntilReady()
+        #expect(host.engine !== engine && host.error == nil)
+        host.engine?.setLeftContext("这是历史上的重大")
+        host.engine?.insert("shijian")
+        #expect(host.engine?.state.candidates.first?.text == "事件")
+    }
+
     // MARK: Zhuyin
 
     @Test func zhuyinConvertsAndChooses() async throws {

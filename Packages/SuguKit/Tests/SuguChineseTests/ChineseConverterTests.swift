@@ -109,7 +109,9 @@ struct ChineseEngineTests {
     @Test func userWordsJoinSentences() throws {
         let sentence = "wogensuguyueshuo", text = "我跟苏谷粤说"
         #expect(candidates(sentence, in: try engine()).first != text)
-        for reading in ["suguyue", "suguyt", "su1gu3yue4"] {
+        // Typed whole, in double pinyin, in Zhuyin and with the last
+        // syllable unfinished.
+        for reading in ["suguyue", "suguyt", "su1gu3yue4", "suguyu", "suguy"] {
             #expect(candidates(sentence, in: try engine(userWords: [UserWord(reading: reading, text: "苏谷粤", uses: 1, isAdded: false)])).first == text, "\(reading)")
         }
         let doublePinyin = try engine(.xiaohe, userWords: [UserWord(reading: "suguyt", text: "苏谷粤", uses: 1, isAdded: false)])

@@ -88,8 +88,9 @@ checks accuracy and latency budgets.
   fresh one opened.
 - Learned words and phrases stay in the store's directory, excluded from
   backups; phrases are not synced. The Chinese words are also a second
-  dictionary for the engine, made in memory after every change, so they take
-  part in sentences. Sync writes one file per Mac to a folder the user
+  dictionary for the engine, so they take part in sentences: `ChineseHost`
+  makes it in memory, off the main thread, every two seconds while words
+  change and at once when one is deleted. Sync writes one file per Mac to a folder the user
   picks, carrying deletions so a word deleted on one Mac stays deleted
   everywhere.
 - Foreign words come from UniDic, CLDR and a tracked Wikidata extract

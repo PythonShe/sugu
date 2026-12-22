@@ -28,8 +28,8 @@ public final class EngineHub: EngineSource {
     /// Reads AzooKey's dictionary into memory once the Japanese engine is made.
     private var japaneseDictionaryLoading: Task<Void, Never>?
     private var userWordsRefresh: Task<Void, Never>?
-    /// How long learned-word changes settle before Chinese reads them, so a
-    /// burst of commits is read once.
+    /// How long Chinese waits to read changed words, so a burst of commits
+    /// is read once.
     private let chineseWordsDelay: Duration
     /// Called when Chinese has begun or ceased to fail (`isFailing`).
     public var onChineseStatusChange: (() -> Void)?
@@ -50,7 +50,7 @@ public final class EngineHub: EngineSource {
         self.version = version
         self.chineseWordsDelay = chineseWordsDelay
         self.chineseScript = preferences.chineseScript
-        self.chinese = ChineseHost(locations: locations, configuration: Self.chineseConfiguration(preferences, isRecovering: false), script: preferences.chineseScript)
+        self.chinese = ChineseHost(locations: locations, configuration: Self.chineseConfiguration(preferences, isRecovering: false), script: preferences.chineseScript, store: store)
         // Chinese words and n-grams are stored in Simplified, the script
         // of the engine's dictionary and model (D-094).
         store?.chineseForms = self
@@ -65,7 +65,6 @@ public final class EngineHub: EngineSource {
             }
             if chinese.engine != nil { onEngineReady?(.chinese) }
         }
-        updateChineseWords(after: .zero)
     }
 
     // MARK: EngineSource
@@ -97,10 +96,11 @@ public final class EngineHub: EngineSource {
         return store.lookup(codes, mode: .chinese).map { store.text(of: $0, in: chineseScript) }
     }
 
-    /// Refreshes AzooKey's user words once per run-loop turn, however many
-    /// changes arrive (a commit both notifies the store and calls this).
+    /// Hands the engines the changed words: Chinese after a delay, AzooKey
+    /// once per run-loop turn, however many changes arrive (a commit both
+    /// notifies the store and calls this).
     public func learnedWordsDidChange() {
-        updateChineseWords()
+        chinese.updateUserWords(after: chineseWordsDelay)
         guard japanese != nil, userWordsRefresh == nil else { return }
         userWordsRefresh = Task { [weak self] in
             guard let self else { return }
@@ -157,24 +157,6 @@ public final class EngineHub: EngineSource {
 
     /// Waits until the Chinese engine is ready (for tools and tests).
     public func waitUntilReady() async { await chinese.waitUntilReady() }
-
-    // MARK: The user's Chinese words
-
-    /// Hands the engine the store's words once changes have settled.
-    private func updateChineseWords(after delay: Duration? = nil) {
-        guard let store else { return }
-        chinese.setUserWords(Self.chineseUserWords(in: store), after: delay ?? chineseWordsDelay)
-    }
-
-    private static func chineseUserWords(in store: LearnedStore) -> [UserWord] {
-        // Only the most used, should there be more than are worth reading
-        // again on every change.
-        let words = store.allWords(mode: .chinese), now = Date()
-        let best = words.count > mostChineseWords ? Array(words.map { ($0.score(at: now), $0) }.sorted { $0.0 > $1.0 }.prefix(mostChineseWords).map(\.1)) : words
-        return best.map { UserWord(reading: $0.reading, text: $0.text, uses: $0.count, isAdded: $0.pinned || $0.kind == .user) }
-    }
-
-    private static let mostChineseWords = 20_000
 
     /// Waits until both engines have the store's latest words (for tools
     /// and tests).

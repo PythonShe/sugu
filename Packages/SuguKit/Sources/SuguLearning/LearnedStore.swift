@@ -252,7 +252,16 @@ public final class LearnedStore {
             .sorted { $0.lastUsed > $1.lastUsed }
     }
 
+    /// Every word in no order, for reading them off the main thread:
+    /// nothing is copied until the store changes.
+    public var unsortedWords: UnsortedWords { words.values }
+    public typealias UnsortedWords = Dictionary<Int64, LearnedWord>.Values
+
     public var count: Int { words.count }
+
+    /// Counts words deleted, however they were, so those who keep copies
+    /// can let go of them at once.
+    public private(set) var removals = 0
 
     /// Text in the form words are stored and matched in: Chinese in
     /// Simplified, so a word typed in either script is one word.
@@ -727,6 +736,7 @@ public final class LearnedStore {
 
     private func removeFromMemory(_ id: Int64) {
         guard let word = words.removeValue(forKey: id) else { return }
+        removals += 1
         let key = IndexKey(mode: word.mode, reading: word.reading)
         index[key]?.removeAll { $0 == id }
         if index[key]?.isEmpty == true { index[key] = nil }

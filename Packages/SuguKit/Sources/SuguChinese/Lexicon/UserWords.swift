@@ -58,6 +58,8 @@ public final class UserWordReader {
 
     /// Nil when none of the words can be read.
     public func lexicon(of userWords: [UserWord]) -> WordLexicon? {
+        // Words since deleted are not kept for good.
+        if read.count > 2 * userWords.count + 1000 { read = [:] }
         var builder = WordLexiconBuilder(syllabary: words.syllabary)
         for word in userWords where word.text.unicodeScalars.count <= Self.longest {
             guard let characters = characters(of: word) else { continue }
@@ -129,7 +131,8 @@ public final class UserWordReader {
             var next: [Int: Step] = [:]
             let isLast = character == allowed.count - 1
             for boundary in isLast ? [graph.end] : Array(1...max(1, graph.end)) {
-                for edge in graph.edges(into: boundary) {
+                // The last syllable may have been typed in part (niha).
+                for edge in isLast ? graph.lastEdges : graph.edges(into: boundary) {
                     guard let before = reached[edge.from],
                           // Readings come likeliest first; a rare one counts
                           // a little against another parse of the keys.

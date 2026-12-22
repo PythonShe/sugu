@@ -2,6 +2,7 @@ import Foundation
 import os
 import SuguChinese
 import SuguCore
+import SuguLearning
 import SuguLM
 
 /// Loads the Chinese engine and keeps it in step with the settings and the
@@ -14,7 +15,8 @@ final class ChineseHost {
         var keyboard: ChineseKeyboard
         var scheme: PinyinScheme
         var fuzzy: Set<FuzzyPinyin>
-        /// Off after a crash loop, as the likeliest to have caused it.
+        /// Off after a crash loop: loading it is the likeliest to have
+        /// caused that.
         var usesModel: Bool
     }
 
@@ -22,7 +24,9 @@ final class ChineseHost {
     private(set) var configuration: Configuration
     private(set) var engine: (any CompositionEngine)?
     private var converter: ChineseConverter?
-    private var resources: ChineseResources?
+    private(set) var resources: ChineseResources?
+    /// Whether the model was asked for when `resources` were loaded.
+    private var triedModel = false
     private var emoji: EmojiTable?
     private(set) var loading: Task<Void, Never>?
     /// The files are missing or damaged: Chinese does not convert.
@@ -44,14 +48,23 @@ final class ChineseHost {
         didSet { converter?.personal = personal }
     }
 
-    private var wordBuilder = UserWordBuilder()
-    private var userWords: [UserWord] = []
+    private let store: LearnedStore?
+    private let wordBuilder = UserWordBuilder()
+    /// Counts changes to the user's words, up to those the engine has.
+    private var wordsVersion = 0
+    private var wordsRead = 0
+    /// The store's count of deleted words at the last change.
+    private var removals = 0
     private var wordsUpdate: Task<Void, Never>?
+    /// The wait for more changes, which an urgent one ends.
+    private var wordsPause: Task<Void, Never>?
+    private var isUrgent = false
 
-    init(locations: EngineHub.Locations, configuration: Configuration, script: ChineseScript) {
+    init(locations: EngineHub.Locations, configuration: Configuration, script: ChineseScript, store: LearnedStore?) {
         self.locations = locations
         self.configuration = configuration
         self.script = script
+        self.store = store
     }
 
     // MARK: Engine
@@ -60,38 +73,52 @@ final class ChineseHost {
     /// or failed a moment ago.
     func prepare() {
         guard engine == nil, loading == nil, error == nil || ContinuousClock.now >= retryAt else { return }
+        load()
+    }
+
+    /// Loads what the settings ask for and makes the engine, as the settings
+    /// are by then, once nothing is being composed.
+    private func load() {
         loading = Task {
             let started = ContinuousClock.now
             do {
-                let resources: ChineseResources
-                if let loaded = self.resources {
-                    resources = loaded
-                } else {
-                    let locations = locations
-                    let (loaded, emoji) = try await Task.detached(priority: .userInitiated) {
-                        (try ChineseResources(directory: locations.chinese), try? EmojiTable(contentsOf: locations.chinese.appendingPathComponent(ChineseData.emojiFile)))
-                    }.value
-                    if loaded.model == nil { Log.engines.error("The Chinese language model did not load") }
-                    resources = loaded
-                    self.resources = loaded
-                    self.emoji = emoji
-                }
-                makeEngine(with: resources)
+                repeat {
+                    if !isLoaded { try await read(usingModel: configuration.usesModel) }
+                    while let engine, !engine.state.isEmpty { try? await Task.sleep(for: .milliseconds(100)) }
+                } while !isLoaded
+                makeEngine()
                 error = nil
                 Log.engines.notice("Chinese ready in \(ContinuousClock.now - started, privacy: .public)")
             } catch {
                 Log.engines.error("Chinese data did not load: \(String(describing: error), privacy: .public)")
-                self.error = error
-                retryAt = ContinuousClock.now + Self.retryDelay
+                // An engine made before goes on with what it has.
+                if engine == nil {
+                    self.error = error
+                    retryAt = ContinuousClock.now + Self.retryDelay
+                }
             }
             loading = nil
             onReady?()
         }
     }
 
-    private func makeEngine(with resources: ChineseResources) {
-        let used = configuration.usesModel ? resources : ChineseResources(words: resources.words, model: nil)
-        let converter = ChineseConverter(resources: used, scheme: configuration.scheme, fuzzy: configuration.keyboard == .pinyin ? configuration.fuzzy : [])
+    /// Whether what the settings ask for is in memory.
+    private var isLoaded: Bool { resources != nil && (triedModel || !configuration.usesModel) }
+
+    private func read(usingModel: Bool) async throws {
+        let folder = locations.chinese
+        let (loaded, emoji) = try await Task.detached(priority: .userInitiated) {
+            (try ChineseResources(directory: folder, usesModel: usingModel), try? EmojiTable(contentsOf: folder.appendingPathComponent(ChineseData.emojiFile)))
+        }.value
+        if usingModel, loaded.model == nil { Log.engines.error("The Chinese language model did not load") }
+        resources = loaded
+        triedModel = usingModel
+        self.emoji = emoji
+    }
+
+    private func makeEngine() {
+        guard let resources else { return }
+        let converter = ChineseConverter(resources: resources, scheme: configuration.scheme, fuzzy: configuration.keyboard == .pinyin ? configuration.fuzzy : [])
         converter.personal = personal
         self.converter = converter
         switch configuration.keyboard {
@@ -101,12 +128,12 @@ final class ChineseHost {
             pinyin.toSimplified = { [weak self] in self?.convert($0, .simplified) ?? $0 }
             engine = pinyin
         case .zhuyin:
-            let zhuyin = ZhuyinEngine(converter: ChineseZhuyinConverter(converter: converter, resources: used) { [weak self] in self?.convert($0, $1) ?? $0 })
+            let zhuyin = ZhuyinEngine(converter: ChineseZhuyinConverter(converter: converter, resources: resources) { [weak self] in self?.convert($0, $1) ?? $0 })
             zhuyin.learnedWords = { [weak self] in self?.learnedWords?($0) ?? [] }
             engine = zhuyin
         }
         applyScript()
-        setUserWords(userWords, after: .zero)
+        updateUserWords(after: .zero)
     }
 
     /// Makes the engine anew when the settings ask for another, once no
@@ -114,11 +141,9 @@ final class ChineseHost {
     func apply(_ configuration: Configuration) {
         guard configuration != self.configuration else { return }
         self.configuration = configuration
-        guard engine != nil || loading != nil else { return }
-        whenIdle { host in
-            guard let resources = host.resources else { return }
-            host.makeEngine(with: resources)
-        }
+        // One on its way is made for these.
+        guard let engine, loading == nil else { return }
+        if isLoaded, engine.state.isEmpty { makeEngine() } else { load() }
     }
 
     func setScript(_ script: ChineseScript) {
@@ -139,34 +164,40 @@ final class ChineseHost {
         prepare()
     }
 
-    /// Runs `body` as soon as nothing is being composed.
-    private func whenIdle(_ body: @escaping (ChineseHost) -> Void) {
-        if engine?.state.isEmpty ?? true { return body(self) }
-        Task { [weak self] in
-            while let engine = self?.engine, !engine.state.isEmpty { try? await Task.sleep(for: .milliseconds(250)) }
-            if let self { body(self) }
+    // MARK: The user's words
+
+    /// Makes the store's words part of the dictionary after a change: at
+    /// most once every `delay`, however fast changes come, but at once when
+    /// a word was deleted.
+    func updateUserWords(after delay: Duration) {
+        guard let store else { return }
+        wordsVersion += 1
+        if delay == .zero || store.removals != removals {
+            removals = store.removals
+            isUrgent = true
+            wordsPause?.cancel()
+        }
+        guard converter != nil, wordsUpdate == nil else { return }
+        wordsUpdate = Task {
+            while wordsRead != wordsVersion {
+                if !isUrgent {
+                    let pause = Task { _ = try? await Task.sleep(for: delay) }
+                    wordsPause = pause
+                    await pause.value
+                }
+                isUrgent = false
+                await readUserWords(of: store)
+            }
+            wordsUpdate = nil
         }
     }
 
-    // MARK: The user's words
-
-    /// Makes `words` part of the dictionary, once changes to them have
-    /// settled.
-    func setUserWords(_ words: [UserWord], after delay: Duration) {
-        userWords = words
+    private func readUserWords(of store: LearnedStore) async {
+        let version = wordsVersion
+        defer { wordsRead = version }
         guard let resources else { return }
-        wordsUpdate?.cancel()
-        let scheme = configuration.scheme
-        wordsUpdate = Task { [weak self, wordBuilder] in
-            if delay > .zero { try? await Task.sleep(for: delay) }
-            guard !Task.isCancelled else { return }
-            let lexicon = await wordBuilder.lexicon(of: words, resources: resources, scheme: scheme)
-            // Between compositions: its candidates are the old words'.
-            while let engine = self?.engine, !engine.state.isEmpty, !Task.isCancelled { try? await Task.sleep(for: .milliseconds(100)) }
-            guard !Task.isCancelled, let self else { return }
-            converter?.setUserWords(lexicon)
-            wordsUpdate = nil
-        }
+        let lexicon = await wordBuilder.lexicon(of: store.unsortedWords, resources: resources, scheme: configuration.scheme)
+        converter?.setUserWords(lexicon, isComposing: engine?.state.isEmpty == false)
     }
 
     /// Waits until the engine is ready and has the latest words (for tools
@@ -190,10 +221,18 @@ final class ChineseHost {
 /// at a time.
 private actor UserWordBuilder {
     private var reader: (scheme: PinyinScheme, reader: UserWordReader)?
+    private static let mostWords = 20_000
 
-    func lexicon(of words: [UserWord], resources: ChineseResources, scheme: PinyinScheme) -> WordLexicon? {
-        guard !words.isEmpty, !Task.isCancelled else { return nil }
+    func lexicon(of learned: LearnedStore.UnsortedWords, resources: ChineseResources, scheme: PinyinScheme) -> WordLexicon? {
+        var words = learned.filter { $0.mode == .chinese }
+        guard !words.isEmpty else { return nil }
+        // Only the most used, should there be more than are worth reading
+        // again on every change.
+        if words.count > Self.mostWords {
+            let now = Date()
+            words = words.map { ($0.score(at: now), $0) }.sorted { $0.0 > $1.0 }.prefix(Self.mostWords).map(\.1)
+        }
         if reader?.scheme != scheme { reader = (scheme, UserWordReader(resources: resources, scheme: scheme)) }
-        return reader?.reader.lexicon(of: words)
+        return reader?.reader.lexicon(of: words.map { UserWord(reading: $0.reading, text: $0.text, uses: $0.count, isAdded: $0.pinned || $0.kind == .user) })
     }
 }
