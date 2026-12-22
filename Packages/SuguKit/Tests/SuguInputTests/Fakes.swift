@@ -188,7 +188,7 @@ final class FakeEngineSource: EngineSource {
     /// Script conversions by text, standing in for OpenCC.
     var conversions: [String: String] = [:]
     func setChineseScript(_ script: ChineseScript) { self.script = script }
-    func chineseText(_ text: String) -> String? { conversions[text] }
+    func chineseText(_ text: String, isJapanese: Bool) -> String? { conversions[text] }
     /// Readings by text, standing in for the word list.
     var readings: [String: String] = [:]
     func chineseReading(of text: String) -> String? { readings[text] }
@@ -199,8 +199,7 @@ final class FakeEngineSource: EngineSource {
 /// The store's conversions, from the same table: `conversions` gives the
 /// script in use, taken to be Simplified.
 extension FakeEngineSource: ChineseForms {
-    func simplified(_ text: String) -> String? { conversions[text] ?? text }
-    func text(_ text: String, in script: ChineseScript) -> String? { conversions[text] }
+    func text(_ text: String, from source: ChineseScript?, in script: ChineseScript) -> String? { conversions[text] }
 }
 
 @MainActor

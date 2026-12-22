@@ -57,8 +57,10 @@ decisions 6 and 8 of ADR 0005.
 9. **Scripts by OpenCC's tables, without its library.** The dictionary and
    model are Simplified. OpenCC's dictionaries (Apache-2.0) are compiled
    into one memory-mapped file (1.2 MB), and `ScriptConverter` looks up the
-   longest match in it. On 2.1 million texts it writes what OpenCC writes in
-   every script but Japanese, where 52 differ, for the better (方便麺).
+   longest match in it. It writes what OpenCC writes, except where OpenCC
+   reads Chinese as Japanese or picks old printing forms: 欠款 stays 欠款 and
+   not 缺款, 研究 is never 硏究. Characters both languages write are read as
+   Japanese only in text known to be in Japanese forms.
 
 10. **Budgets hold.** Decoding is synchronous. A key takes about 2.5 ms p99
     on an Apple M5 Pro, and the process has a footprint of about 80 MB.

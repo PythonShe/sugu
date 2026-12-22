@@ -78,7 +78,7 @@ extension InputSession {
             vocabulary: preferences.leftContextRanking && preferences.documentVocabulary ? vocabulary : "",
             pageSize: list.pageSize,
             chineseScript: chineseScript,
-            chineseText: { [engines] in engines.chineseText($0) },
+            chineseText: { [engines, mode] in engines.chineseText($0, isJapanese: mode == .japanese) },
             offersChineseForms: preferences.enabledModes.contains(.chinese),
             foreignWords: preferences.foreignWordKatakana ? engines.foreignWords : nil
         ))

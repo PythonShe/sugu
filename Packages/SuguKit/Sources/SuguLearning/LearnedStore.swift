@@ -155,6 +155,13 @@ public final class LearnedStore {
         ALTER TABLE words ADD COLUMN shown TEXT NOT NULL DEFAULT '';
         ALTER TABLE words ADD COLUMN script TEXT NOT NULL DEFAULT '';
         """,
+        // Chinese words to put into Simplified again, for
+        // `restoreChineseForms`: up to 1.2.2 they were read as Japanese
+        // (研究 became 硏究, 欠款 became 缺款).
+        """
+        CREATE TABLE IF NOT EXISTS stale_forms (word_id INTEGER PRIMARY KEY);
+        INSERT INTO stale_forms SELECT id FROM words WHERE mode = 'chinese' AND shown <> '';
+        """,
     ]
 
     private func migrate() throws {
@@ -203,6 +210,50 @@ public final class LearnedStore {
         try loadNGrams()
     }
 
+    /// Puts the words that `schema` marked into Simplified again, once
+    /// `chineseForms` is set. N-grams are left: they do not keep the text
+    /// as typed, and new ones take their place.
+    public func restoreChineseForms() {
+        do {
+            var stale: [Int64] = []
+            try database.query("SELECT word_id FROM stale_forms") { stale.append($0.int(0)) }
+            guard !stale.isEmpty, let chineseForms, chineseForms.text("研", from: nil, in: .simplified) != nil else { return }
+            try write {
+                for id in stale {
+                    guard var word = words[id] else { continue }
+                    let text = storedText(word.shown, mode: word.mode, script: word.script)
+                    guard text != word.text else { continue }
+                    let key = IndexKey(mode: word.mode, reading: word.reading)
+                    if let other = index[key]?.first(where: { words[$0]?.text == text }), var kept = words[other] {
+                        // Both are this word: one stays, with every use.
+                        kept.count += word.count
+                        kept.pinned = kept.pinned || word.pinned
+                        if word.kind == .user { kept.kind = .user }
+                        try database.run("UPDATE words SET count = ?, pinned = ?, kind = ? WHERE id = ?",
+                                         [.integer(Int64(kept.count)), .integer(kept.pinned ? 1 : 0), .integer(Int64(kept.kind.rawValue)), .integer(other)])
+                        try database.run("DELETE FROM words WHERE id = ?", [.integer(id)])
+                        words[other] = kept
+                        removeFromMemory(id)
+                    } else {
+                        word.text = text
+                        try database.run("UPDATE words SET text = ? WHERE id = ?", [.text(text), .integer(id)])
+                        words[id] = word
+                    }
+                }
+                for var deletion in Array(deletions.values) where deletion.mode == .chinese {
+                    let text = storedText(deletion.text, mode: .chinese)
+                    guard text != deletion.text else { continue }
+                    try forgetDeletion(WordKey(mode: .chinese, reading: deletion.reading, text: deletion.text))
+                    deletion.text = text
+                    try remember(deletion)
+                }
+                try database.execute("DELETE FROM stale_forms")
+            }
+        } catch {
+            Log.learning.error("Chinese forms not restored: \(String(describing: error), privacy: .public)")
+        }
+    }
+
     // MARK: Reading
 
     /// Words for this reading, best first. A reading typed with an
@@ -235,10 +286,11 @@ public final class LearnedStore {
         return splits.count == 1 && breaks.isSubset(of: splits[0])
     }
 
-    /// The best-known reading of a text in any script, for reconversion.
-    public func reading(for text: String, mode: InputMode) -> String? {
+    /// The best-known reading of a text, for reconversion. `script` is the
+    /// one it is most likely in.
+    public func reading(for text: String, mode: InputMode, script: ChineseScript? = nil) -> String? {
         let now = clock()
-        let stored = storedText(text, mode: mode)
+        let stored = storedText(text, mode: mode, script: script)
         return words.values
             .filter { $0.mode == mode && $0.text == stored }
             .max { $0.score(at: now) < $1.score(at: now) }?
@@ -264,9 +316,10 @@ public final class LearnedStore {
     public private(set) var removals = 0
 
     /// Text in the form words are stored and matched in: Chinese in
-    /// Simplified, so a word typed in either script is one word.
-    public func storedText(_ text: String, mode: InputMode) -> String {
-        mode == .chinese ? chineseForms?.simplified(text) ?? text : text
+    /// Simplified, so a word typed in either script is one word. `script`
+    /// is the script it is in, when known.
+    public func storedText(_ text: String, mode: InputMode, script: ChineseScript? = nil) -> String {
+        mode == .chinese ? chineseForms?.text(text, from: script, in: .simplified) ?? text : text
     }
 
     /// A word as it is written in `script`: as typed when it was typed in
@@ -275,7 +328,7 @@ public final class LearnedStore {
     /// (发: 發 or 髮); the typed form keeps the one the user chose.
     public func text(of word: LearnedWord, in script: ChineseScript) -> String {
         guard word.mode == .chinese, word.script != script else { return word.shown }
-        return chineseForms?.text(word.shown, in: script) ?? word.shown
+        return chineseForms?.text(word.shown, from: word.script, in: script) ?? word.shown
     }
 
     /// Whether the store has a word, as an imported or added one is keyed.
@@ -285,9 +338,9 @@ public final class LearnedStore {
         return index[key]?.contains { words[$0]?.text == stored } == true
     }
 
-    /// The learned words a candidate shown in the script in use stands for.
-    public func words(showing text: String, mode: InputMode) -> [LearnedWord] {
-        let stored = storedText(text, mode: mode)
+    /// The learned words a candidate shown in `script` stands for.
+    public func words(showing text: String, mode: InputMode, script: ChineseScript? = nil) -> [LearnedWord] {
+        let stored = storedText(text, mode: mode, script: script)
         return words.values.filter { $0.mode == mode && $0.text == stored }
     }
 
@@ -309,7 +362,7 @@ public final class LearnedStore {
                 for (reading, text) in Self.pairs(learnedFrom: commit) {
                     try recordUse(reading: reading, text: text, script: script, mode: mode, kind: .learned, at: now)
                 }
-                try learnNGrams(of: commit, mode: mode, at: now)
+                try learnNGrams(of: commit, mode: mode, script: script, at: now)
                 try database.run("DELETE FROM events WHERE at < ?", [.real(now.addingTimeInterval(-7_200).timeIntervalSinceReferenceDate)])
             }
             learningFailedAt = nil
@@ -324,12 +377,12 @@ public final class LearnedStore {
     /// of each word, and the word itself when that was its only use. A word
     /// taken back is remembered as deleted, so a copy another Mac synced in
     /// the meantime, and used no later, does not return it.
-    public func unlearn(_ commit: Commit, mode: InputMode) {
+    public func unlearn(_ commit: Commit, mode: InputMode, script: ChineseScript? = nil) {
         do {
             try write {
                 for (rawReading, text) in Self.pairs(learnedFrom: commit) {
                     let reading = LearnedWord.normalize(rawReading, mode: mode)
-                    let stored = storedText(text, mode: mode)
+                    let stored = storedText(text, mode: mode, script: script)
                     guard let id = index[IndexKey(mode: mode, reading: reading)]?.first(where: { words[$0]?.text == stored }),
                           var word = words[id] else { continue }
                     word.count = max(0, word.count - 1)
@@ -345,7 +398,7 @@ public final class LearnedStore {
                         try database.run("DELETE FROM events WHERE rowid = (SELECT MAX(rowid) FROM events WHERE word_id = ?)", [.integer(id)])
                     }
                 }
-                try unlearnNGrams(of: commit, mode: mode)
+                try unlearnNGrams(of: commit, mode: mode, script: script)
             }
         } catch {
             Log.learning.error("Unlearning not saved: \(String(describing: error), privacy: .public)")
@@ -455,9 +508,9 @@ public final class LearnedStore {
         for var word in incoming {
             let reading = LearnedWord.normalize(word.reading, mode: word.mode)
             guard !reading.isEmpty, !word.text.isEmpty else { continue }
-            // A file from an older Sugu, or another script, has the word
-            // as typed.
-            word.text = storedText(word.text, mode: word.mode)
+            // From the word as typed: an older Sugu's file has its text
+            // unconverted, or read as Japanese.
+            word.text = storedText(word.shown, mode: word.mode, script: word.script)
             let wordKey = WordKey(mode: word.mode, reading: reading, text: word.text)
             if restoring {
                 try forgetDeletion(wordKey)
@@ -563,8 +616,8 @@ public final class LearnedStore {
                            at now: Date, logEvent: Bool = true) throws {
         let reading = LearnedWord.normalize(rawReading, mode: mode)
         guard !reading.isEmpty, !typed.isEmpty else { return }
-        let text = storedText(typed, mode: mode)
         let script = mode == .chinese ? script : nil
+        let text = storedText(typed, mode: mode, script: script)
         // Typing a deleted word again brings it back.
         try forgetDeletion(WordKey(mode: mode, reading: reading, text: text))
         let key = IndexKey(mode: mode, reading: reading)

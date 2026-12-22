@@ -137,11 +137,11 @@ extension InputSession {
             added.append(Candidate(text: text, source: .model(learns: learns)))
         }
         for text in suggestions.result.conversions {
-            add(mode == .chinese ? engines.chineseText(text) ?? text : text, learns: true)
+            add(mode == .chinese ? engines.chineseText(text, isJapanese: false) ?? text : text, learns: true)
         }
         for language in suggestions.languages {
             guard let text = suggestions.result.translations[language] else { continue }
-            add(language == .chinese ? engines.chineseText(text) ?? text : text, learns: false)
+            add(language == .chinese ? engines.chineseText(text, isJapanese: false) ?? text : text, learns: false)
         }
         var merged = candidates
         merged.insert(contentsOf: added, at: 1)

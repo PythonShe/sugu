@@ -49,6 +49,28 @@ final class ChineseSessionTests {
         return Setup(hub: hub, store: store, session: session, field: field)
     }
 
+    /// What is learned is the word the dictionary has, so it is listed once
+    /// in every script.
+    @Test(arguments: ChineseScript.allCases) func aLearnedWordIsListedOnce(_ script: ChineseScript) async throws {
+        let setup = try await setUp { $0.chineseScript = script }
+        for (keys, text) in [("yanjiu", "研究"), ("gainian", "概念"), ("qiankuan", "欠款")] {
+            setup.type(keys)
+            let words = setup.page.filter { $0.count == text.count }
+            if script != .japanese { #expect(words.contains(text)) }
+            setup.press(VirtualKey.escape)
+            setup.press(VirtualKey.escape)
+            setup.store.learn(Commit(text: text, reading: keys), mode: .chinese, script: script)
+            setup.hub.learnedWordsDidChange()
+            await setup.hub.waitForLearnedWords()
+            setup.type(keys)
+            #expect(setup.page.filter { $0 == text }.count == 1)
+            #expect(!setup.page.contains { $0.contains("硏") || $0.contains("槪") || $0.hasPrefix("缺") })
+            setup.press(VirtualKey.escape)
+            setup.press(VirtualKey.escape)
+        }
+        #expect(script == .japanese || Set(setup.store.allWords().map(\.text)) == ["研究", "概念", "欠款"])
+    }
+
     /// Selected text is converted after the text it follows, not after what
     /// was typed last in another field.
     @Test func reconversionReadsItsOwnField() async throws {

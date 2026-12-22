@@ -13,15 +13,35 @@ public struct ScriptTablesBuilder {
 
     public enum BuildError: Error { case conflict(String) }
 
+    /// Chinese forms of Japanese characters that OpenCC leaves as they are
+    /// or turns into old printing forms (郷 into 鄕, which few fonts draw).
+    private static let chineseForms = [
+        "倶": "俱", "値": "值", "兎": "兔", "呉": "吳", "呪": "咒", "塡": "填", "姉": "姊", "姫": "姬", "戸": "戶", "挙": "舉",
+        "曁": "暨", "楡": "榆", "氷": "冰", "汚": "污", "渋": "澀", "溌": "潑", "焔": "焰", "皐": "皋", "竃": "竈", "粧": "妝",
+        "繋": "繫", "聡": "聰", "舎": "舍", "舗": "鋪", "茘": "荔", "輌": "輛", "郷": "鄉", "醗": "醱", "鉱": "礦", "闘": "鬥",
+        "隣": "鄰", "駈": "驅", "鬪": "鬥", "鼈": "鱉",
+    ]
+
     public func data() throws -> Data {
         let compatibility = try entries("CJK_Compatibility_Ideographs")
-        let toTraditional = try merged([entries("JPShinjitaiPhrases"), entries("JPShinjitaiCharacters")])
         // Rare characters whose Simplified form few fonts draw are converted
         // too, as OpenCC does by default: text is mostly read this way.
-        let toSimplified = try merged([entries("TSPhrases"), rareCharacters(), entries("TSCharacters")])
+        var toSimplified = try merged([entries("TSPhrases"), rareCharacters(), entries("TSCharacters")])
         // The words a region has of its own, in Simplified, so that the
         // first pass keeps each in one piece for the second.
-        let reader = try ScriptConverter(data: NSData(data: Self.file([compatibility, [], toSimplified, [], [], [], []])))
+        let reader = try ScriptConverter(data: NSData(data: Self.file([compatibility, [], [], toSimplified, [], [], [], []])))
+        // OpenCC's Japanese phrases are left out: they respell words Chinese
+        // writes the same way (停泊 as 碇泊).
+        var japanese: Entries = [], shared: Entries = []
+        for (key, value) in try entries("JPShinjitaiCharacters") {
+            var form = value
+            if !Self.isWrittenInChinese(reader.convert(value, to: .simplified)) {
+                form = Self.chineseForms[key] ?? key
+                if value != form { toSimplified.append((value, reader.convert(form, to: .simplified))) }
+            }
+            guard form != key else { continue }
+            if Self.isWrittenInChinese(key) { shared.append((key, form)) } else { japanese.append((key, form)) }
+        }
         var regional: [String: String] = [:]
         for (key, _) in try entries("HKPhrases") + entries("TWPhrases") {
             let simplified = reader.convert(key, to: .simplified)
@@ -34,13 +54,23 @@ public struct ScriptTablesBuilder {
         let words = phrases + regional.filter { !known.contains($0.key) }.map { ($0.key, $0.value) }
         return Self.file([
             compatibility,
-            toTraditional,
+            japanese,
+            shared,
             toSimplified,
             merged([words, try entries("STCharacters")]),
             merged([try entries("TWPhrases"), try entries("TWVariantsPhrases"), try entries("TWVariants")]),
             merged([try entries("HKVariantsPhrases"), try entries("HKVariants")]),
             try reversed("JPShinjitaiCharacters"),
         ])
+    }
+
+    /// Whether the everyday character sets of Simplified (GB 2312) or
+    /// Traditional Chinese (Big5) have every character of the text.
+    private static func isWrittenInChinese(_ text: String) -> Bool {
+        [CFStringEncodings.EUC_CN, .big5].contains { set in
+            let encoding = CFStringConvertEncodingToNSStringEncoding(CFStringEncoding(set.rawValue))
+            return text.canBeConverted(to: String.Encoding(rawValue: encoding))
+        }
     }
 
     private func lines(_ name: String) throws -> [Substring] {
@@ -69,7 +99,8 @@ public struct ScriptTablesBuilder {
     }
 
     /// The table the other way around: where several keys share a value,
-    /// the one its marks prefer, or the first.
+    /// the one its marks prefer, or the first. The Chinese forms that take
+    /// the place of its values are read back too.
     private func reversed(_ name: String) throws -> Entries {
         var result: [String: String] = [:]
         for line in try lines(name) {
@@ -81,6 +112,7 @@ public struct ScriptTablesBuilder {
             let preference = line.dropFirst(mark.count).split(separator: " ").map(String.init)
             if let key = preference.first, let value = preference.last { result[key] = value }
         }
+        for (character, form) in Self.chineseForms.sorted(by: { $0.key < $1.key }) where result[form] == nil { result[form] = character }
         return result.map { ($0.key, $0.value) }
     }
 

@@ -55,7 +55,7 @@ struct LearnedStoreTests {
         let store = try makeStore()
         var version = 0
         try SQLiteDatabase(url: url).query("PRAGMA user_version") { version = Int($0.int(0)) }
-        #expect(version == 3)
+        #expect(version == 4)
         #expect(store.lookup("きょう", mode: .japanese).map(\.text) == ["今日"])
     }
 
@@ -379,6 +379,44 @@ struct LearnedStoreScriptTests {
         #expect(store.lookup("xuexi", mode: .chinese).isEmpty)
     }
 
+    /// Sugu 1.2.2 read Chinese words as Japanese, so its stores and files
+    /// have 硏究 for 研究; the word as typed puts them right.
+    @Test func wordsStoredWronglyArePutRight() throws {
+        do {
+            let store = try LearnedStore(url: url, clock: { [clock] in clock.now })
+            for (typed, script) in [("硏究", ChineseScript.simplified), ("學習", .traditional)] {
+                store.learn(Commit(text: typed, reading: "xuexi"), mode: .chinese, script: script)
+            }
+            store.learn(Commit(text: "学习", reading: "xuexi"), mode: .chinese, script: .simplified)
+            store.learn(Commit(text: "硏", reading: "yan"), mode: .chinese)
+            store.delete(ids: store.lookup("yan", mode: .chinese).map(\.id))
+        }
+        do {
+            let database = try SQLiteDatabase(url: url)
+            try database.execute("UPDATE words SET shown = '研究' WHERE text = '硏究'; DROP TABLE stale_forms; PRAGMA user_version = 3")
+        }
+        // Without the tables they wait for the next start.
+        try LearnedStore(url: url).restoreChineseForms()
+        let store = try makeStore()
+        store.restoreChineseForms()
+        for words in [store.allWords(), try LearnedStore(url: url).allWords()] {
+            #expect(Set(words.map(\.text)) == ["研究", "学习"])
+            #expect(words.first { $0.text == "学习" }?.count == 2)
+        }
+        #expect(store.allDeletions().map(\.text) == ["研"])
+        // Done once.
+        store.learn(Commit(text: "臺灣", reading: "taiwan"), mode: .chinese, script: .traditional)
+        store.restoreChineseForms()
+        #expect(store.count == 3)
+        // Another Mac still on 1.2.2 has it the old way.
+        let old = clock.now
+        let count = store.count
+        try store.merge([LearnedWord(id: 0, mode: .chinese, reading: "xuexi", text: "硏究", kind: .learned, count: 9, pinned: false,
+                                     firstUsed: old, lastUsed: old, shown: "研究", script: .simplified)])
+        #expect(store.count == count)
+        #expect(store.words(showing: "研究", mode: .chinese).map(\.count) == [9])
+    }
+
     @Test func japaneseIsStoredAsTyped() throws {
         let store = try makeStore()
         store.learn(Commit(text: "学習", reading: "がくしゅう"), mode: .japanese, script: .traditional)
@@ -391,14 +429,10 @@ struct LearnedStoreScriptTests {
 /// A few characters of OpenCC's tables, enough for the tests.
 @MainActor
 final class TestChineseForms: ChineseForms {
-    static let traditional: [Character: Character] = ["學": "学", "習": "习", "臺": "台", "灣": "湾", "異": "异", "議": "议", "頭": "头", "髮": "发", "發": "发"]
+    static let traditional: [Character: Character] = ["學": "学", "習": "习", "臺": "台", "灣": "湾", "異": "异", "議": "议", "頭": "头", "髮": "发", "發": "发", "硏": "研"]
     static let simplified: [Character: Character] = ["学": "學", "习": "習", "台": "臺", "湾": "灣", "异": "異", "议": "議", "头": "頭", "发": "發"]
 
-    func simplified(_ text: String) -> String? {
-        String(text.map { Self.traditional[$0] ?? $0 })
-    }
-
-    func text(_ text: String, in script: ChineseScript) -> String? {
+    func text(_ text: String, from source: ChineseScript?, in script: ChineseScript) -> String? {
         let simplified = String(text.map { Self.traditional[$0] ?? $0 })
         return script == .simplified ? simplified : String(simplified.map { Self.simplified[$0] ?? $0 })
     }

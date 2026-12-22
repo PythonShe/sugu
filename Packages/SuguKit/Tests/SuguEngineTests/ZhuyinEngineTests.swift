@@ -340,7 +340,7 @@ private final class ZhuyinSource: EngineSource {
     func isFailing(_ mode: InputMode) -> Bool { false }
     func learnedWordsDidChange() {}
     func setChineseScript(_ script: ChineseScript) {}
-    func chineseText(_ text: String) -> String? { text }
+    func chineseText(_ text: String, isJapanese: Bool) -> String? { text }
     func chineseReading(of text: String) -> String? { nil }
     func pinyin(of text: String) -> String? { nil }
 }

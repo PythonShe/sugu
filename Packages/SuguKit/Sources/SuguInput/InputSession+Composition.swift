@@ -214,7 +214,7 @@ extension InputSession {
     func forgetHighlighted() -> Bool {
         guard let candidate = list.highlighted, let store else { return false }
         let shown = candidate.text
-        let ids = store.words(showing: shown, mode: mode)
+        let ids = store.words(showing: shown, mode: mode, script: chineseScript)
             .filter { $0.kind == .learned && !$0.pinned }
             .map(\.id)
         guard !ids.isEmpty else { return false }
@@ -326,7 +326,7 @@ extension InputSession {
         self.undoable = nil
         // The commit was a mistake; so was what it taught.
         if undoable.learned, let store {
-            store.unlearn(undoable.commit, mode: undoable.mode)
+            store.unlearn(undoable.commit, mode: undoable.mode, script: chineseScript)
             engines.learnedWordsDidChange()
         }
         let engine = undoable.engine
@@ -367,7 +367,7 @@ extension InputSession {
         } else {
             // A word learned with the other keyboard has a reading this one
             // cannot type: codes with tones for Zhuyin, letters for pinyin.
-            let learned = store?.reading(for: selected, mode: mode).flatMap { reading in
+            let learned = store?.reading(for: selected, mode: mode, script: chineseScript).flatMap { reading in
                 typesZhuyin == (Zhuyin.syllables(ofCodes: reading) != nil) ? reading : nil
             }
             guard let known = learned ?? engines.chineseReading(of: selected) else { return false }
@@ -409,7 +409,7 @@ extension InputSession {
               !selected.isEmpty, selected.count <= LearnedStore.maximumWordLength else {
             return WordDraft(text: "", reading: "", mode: mode)
         }
-        let learned = store?.reading(for: selected, mode: mode)
+        let learned = store?.reading(for: selected, mode: mode, script: chineseScript)
         let reading: String?
         switch mode {
         case .japanese:

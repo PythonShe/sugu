@@ -25,12 +25,17 @@ public final class ScriptConverter: @unchecked Sendable {
     enum Table: Int, CaseIterable {
         /// Characters Unicode encodes twice.
         case compatibility
-        case japaneseToTraditional, traditionalToSimplified, simplifiedToTraditional
+        /// Characters only Japanese writes, read in any text.
+        case japaneseToTraditional
+        /// Characters Chinese writes too, as another character (欠 is 缺 in
+        /// Japanese): read only in text known to be in Japanese forms.
+        case sharedToTraditional
+        case traditionalToSimplified, simplifiedToTraditional
         case traditionalToTaiwan, traditionalToHongKong, traditionalToJapanese
     }
 
     static let magic: UInt32 = 0x4353_4753 // "SGSC"
-    static let version: UInt32 = 1
+    static let version: UInt32 = 2
 
     private struct Entries {
         var firsts: UnsafeBufferPointer<UInt16>
@@ -93,12 +98,16 @@ public final class ScriptConverter: @unchecked Sendable {
     }
 
     /// Text in any script (Simplified, Traditional or Japanese forms) in
-    /// `script`, by way of Simplified.
-    public func convert(_ text: String, to script: ChineseScript) -> String {
+    /// `script`, by way of Simplified. `source` is the script it is in, when
+    /// known: some characters are read as Japanese ones only then.
+    public func convert(_ text: String, from source: ChineseScript? = nil, to script: ChineseScript) -> String {
         // Only text beyond ASCII has other forms.
         guard text.utf8.contains(where: { $0 >= 0x80 }) else { return text }
         var units = Array(text.utf16)
-        for table in [Table.compatibility, .japaneseToTraditional, .traditionalToSimplified] { units = convert(units[...], with: table) }
+        for table in [Table.compatibility, .japaneseToTraditional, .sharedToTraditional, .traditionalToSimplified]
+        where table != .sharedToTraditional || source == .japanese {
+            units = convert(units[...], with: table)
+        }
         let forms: Table? = switch script {
         case .simplified, .traditional: nil
         case .traditionalTaiwan: .traditionalToTaiwan

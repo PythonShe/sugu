@@ -54,7 +54,12 @@ public final class EngineHub: EngineSource {
         // Chinese words and n-grams are stored in Simplified, the script
         // of the engine's dictionary and model (D-094).
         store?.chineseForms = self
-        chinese.convert = { [weak self] in self?.text($0, in: $1) ?? $0 }
+        store?.restoreChineseForms()
+        // The engine writes Simplified, and reads text in the script in use.
+        chinese.convert = { [weak self] text, script in
+            guard let self else { return text }
+            return self.text(text, from: script == .simplified ? chineseScript : .simplified, in: script) ?? text
+        }
         chinese.learnedWords = { [weak self] codes in self?.learnedWords(readAs: codes) ?? [] }
         chinese.personal = personalNGrams(for: .chinese)
         chinese.onReady = { [weak self] in
@@ -123,7 +128,9 @@ public final class EngineHub: EngineSource {
 
     public private(set) lazy var foreignWords: ForeignWords? = ForeignWords(lexicon: locations.lexicon, download: locations.loanwordDictionary)
 
-    public func chineseText(_ text: String) -> String? { self.text(text, in: chineseScript) }
+    public func chineseText(_ text: String, isJapanese: Bool) -> String? {
+        self.text(text, from: isJapanese ? .japanese : nil, in: chineseScript)
+    }
 
     public func pinyin(of text: String) -> String? {
         chinese.reading(of: simplified(text) ?? text)?.map(\.name).joined()
@@ -312,11 +319,12 @@ public final class EngineHub: EngineSource {
 }
 
 extension EngineHub: ChineseForms {
-    public func simplified(_ text: String) -> String? { self.text(text, in: .simplified) }
+    /// Text in the script in use, in Simplified.
+    private func simplified(_ text: String) -> String? { self.text(text, from: chineseScript, in: .simplified) }
 
-    public func text(_ text: String, in script: ChineseScript) -> String? {
+    public func text(_ text: String, from source: ChineseScript?, in script: ChineseScript) -> String? {
         // Not kept when it fails, to be tried again.
         if scripts == nil { scripts = try? ScriptConverter(contentsOf: locations.scripts) }
-        return scripts?.convert(text, to: script)
+        return scripts?.convert(text, from: source, to: script)
     }
 }

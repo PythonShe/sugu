@@ -7,8 +7,7 @@ import Testing
 @Suite struct ScriptConverterTests {
     private static let dictionaries = [
         "CJK_Compatibility_Ideographs": "\u{F900}\t豈\n",
-        "JPShinjitaiPhrases": "",
-        "JPShinjitaiCharacters": "国\t國\n弁\t辨 瓣 辯\n弍\t貳\n弐\t貳\n# @reverse-prefer: 貳 弐\n",
+        "JPShinjitaiCharacters": "国\t國\n弁\t辨 瓣 辯\n欠\t缺\n訳\t譯\n研\t硏\n郷\t鄕\n弍\t貳\n弐\t貳\n# @reverse-prefer: 貳 弐\n",
         "TSPhrases": "乾坤\t乾坤\n",
         "TSCharacters": "乾\t干 乾\n頭\t头\n髮\t发\n發\t发\n裏\t里\n麵\t面\n國\t国\n體\t体\n電\t电\n腦\t脑\n軟\t软\n# @tofu-risk: 鿁\n䲁\t䲁 鳚\n",
         "STPhrases": "头发\t頭髮\n干面\t乾麵\n",
@@ -61,6 +60,20 @@ import Testing
         }
     }
 
+    /// What Chinese writes as another character is Japanese only in text
+    /// known to be; old printing forms are read, never written.
+    @Test func japaneseFormsLeaveChineseAlone() throws {
+        let converter = try ScriptConverter(data: NSData(data: tables()))
+        for script in [ChineseScript.simplified, .traditional] {
+            #expect(converter.convert("欠弁研", to: script) == "欠弁研")
+            #expect(converter.convert("欠弁研", from: .japanese, to: script) == "缺辨研")
+            #expect(converter.convert("訳", to: script) == "譯")
+            #expect(converter.convert("郷", to: script) == "鄉")
+        }
+        #expect(converter.convert("硏鄕", to: .simplified) == "研鄉")
+        #expect(converter.convert("鄉", to: .japanese) == "郷")
+    }
+
     /// A damaged file is refused, or read without harm.
     @Test func damageIsRefused() throws {
         let data = try tables()
@@ -89,5 +102,26 @@ import Testing
         check("方便面", .japanese, "方便麺")
         check("這是歷史上的重大事件", .simplified, "这是历史上的重大事件")
         check("乾隆皇帝喝乾了", .simplified, "乾隆皇帝喝干了")
+        let everyday = "研究概念翻译欠款给予停泊郎瓶萌慎"
+        check(everyday, .simplified, everyday)
+        check("研究概念翻译欠款给予停泊", .traditional, "研究概念翻譯欠款給予停泊")
+        check("故乡的矿石", .japanese, "故郷的鉱石")
+        #expect(converter.convert("神戸と渋谷の芸術", from: .japanese, to: .simplified) == "神户と涩谷の艺术")
+    }
+
+    /// Typed in any script, a word is stored as the dictionary has it.
+    @Test(.enabled(if: hasChineseData)) func dictionaryWordsKeepTheirForm() throws {
+        let converter = try ScriptConverter(contentsOf: chineseDataDirectory.appendingPathComponent(ChineseData.scriptsFile))
+        let lexicon = try WordLexicon(contentsOf: chineseDataDirectory.appendingPathComponent(ChineseData.wordsFile))
+        var words = 0, changed = 0
+        for length in 1...lexicon.longestWord {
+            for word in stride(from: 0, to: lexicon.tables[length - 1].count, by: 20) {
+                let text = lexicon.text(length: length, word: word)
+                words += 1
+                if converter.convert(text, to: .simplified) != text { changed += 1 }
+            }
+        }
+        // The few that change are Traditional or rare forms.
+        #expect(changed * 200 < words)
     }
 }

@@ -30,15 +30,15 @@ extension LearnedStore {
 
     /// The n-grams a commit teaches; none when it was made without its
     /// context, which is how a commit opts out.
-    private func grams(of commit: Commit, mode: InputMode) -> [String] {
+    private func grams(of commit: Commit, mode: InputMode, script: ChineseScript?) -> [String] {
         guard mode != .english, let context = commit.context else { return [] }
         // In Simplified for Chinese, the script the language models read.
-        let form = { (text: String) in self.storedText(text, mode: mode) }
+        let form = { (text: String) in self.storedText(text, mode: mode, script: script) }
         return PersonalNGrams.grams(of: form(commit.text), after: form(context))
     }
 
-    func learnNGrams(of commit: Commit, mode: InputMode, at now: Date) throws {
-        let grams = grams(of: commit, mode: mode)
+    func learnNGrams(of commit: Commit, mode: InputMode, script: ChineseScript?, at now: Date) throws {
+        let grams = grams(of: commit, mode: mode, script: script)
         guard !grams.isEmpty else { return }
         let model = personalNGrams(for: mode)
         let at = SQLiteDatabase.Value.real(now.timeIntervalSinceReferenceDate)
@@ -62,8 +62,8 @@ extension LearnedStore {
         }
     }
 
-    func unlearnNGrams(of commit: Commit, mode: InputMode) throws {
-        for gram in grams(of: commit, mode: mode) {
+    func unlearnNGrams(of commit: Commit, mode: InputMode, script: ChineseScript?) throws {
+        for gram in grams(of: commit, mode: mode, script: script) {
             try use(gram, mode: mode, count: -1)
             try database.run("DELETE FROM ngram_events WHERE rowid = (SELECT MAX(rowid) FROM ngram_events WHERE mode = ? AND gram = ?)",
                              [.text(mode.rawValue), .text(gram)])
