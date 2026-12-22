@@ -14,3 +14,8 @@ overrides:
   # function). Hold both to 1.x until the 2.0 line is released.
   '@emnapi/core': ^1.11.3
   '@emnapi/runtime': ^1.11.3
+  # svgo 4.1.0, the latest, asks for css-what 7, which has three advisories
+  # fixed only in 8.1. svgo's own fix (svg/svgo#2357) is these two versions;
+  # drop both once it is released.
+  css-select: ^7.0.0
+  css-what: ^8.1.0
