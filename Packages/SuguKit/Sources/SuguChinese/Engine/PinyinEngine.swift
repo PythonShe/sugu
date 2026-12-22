@@ -70,6 +70,11 @@ public final class PinyinEngine: CompositionEngine {
         var word: String
         /// An emoji taken for it.
         var emoji: String?
+        /// What was offered first for its keys, in the script in use.
+        var offered: String
+        /// What was offered first for all the keys from its first on, and
+        /// where those ended.
+        var offeredRest: (text: String, end: Int)
         /// The one character of it taken, its last or else its first.
         var takesLast: Bool?
         /// The keys it was typed by.
@@ -91,6 +96,8 @@ public final class PinyinEngine: CompositionEngine {
         var emoji: String?
         /// The keys it stands for, from `start`.
         var length: Int
+        /// Whether the keys are only its beginning.
+        var isCompletion = false
     }
 
     public init(converter: ChineseConverter, scheme: PinyinScheme = .fullPinyin) {
@@ -199,15 +206,18 @@ public final class PinyinEngine: CompositionEngine {
 
     public func select(_ index: Int) -> SelectionResult { select(index, takesLast: nil) }
 
+    public func select(_ index: Int, insteadOf suggestion: String?) -> SelectionResult { select(index, takesLast: nil, insteadOf: suggestion) }
+
     public func selectCharacter(_ index: Int, last: Bool) -> SelectionResult? { select(index, takesLast: last) }
 
-    private func select(_ index: Int, takesLast: Bool?) -> SelectionResult {
+    private func select(_ index: Int, takesLast: Bool?, insteadOf suggestion: String? = nil) -> SelectionResult {
         guard choices.indices.contains(index) else { return .continued }
         let choice = choices[index]
         let typed = start..<(start + choice.length)
         var end = typed.upperBound
         while end < keys.count, keys[end] == SyllableGraph.separator { end += 1 }
-        chosen.append(Chosen(word: choice.text, emoji: takesLast == nil ? choice.emoji : nil, takesLast: takesLast, keys: typed, end: end))
+        chosen.append(Chosen(word: choice.text, emoji: takesLast == nil ? choice.emoji : nil, offered: offered(for: choice, first: suggestion),
+                             offeredRest: (suggestion ?? inScript(choices[0].text), caret), takesLast: takesLast, keys: typed, end: end))
         if end == keys.count { return .committed(finish()) }
         // Keys after the caret waited for these.
         if end >= caret { caret = keys.count }
@@ -215,6 +225,21 @@ public final class PinyinEngine: CompositionEngine {
         limit = Self.initialLimit
         refresh()
         return .continued
+    }
+
+    /// What was offered first for the keys of a choice, `first` when the
+    /// list began with another text than the engine's. A word finished
+    /// early is chosen over nothing.
+    private func offered(for choice: Choice, first: String?) -> String {
+        guard !choice.isCompletion, let best = decoder.sentences().first else { return inScript(choice.text) }
+        let own = inScript(choices[0].text), first = first ?? own
+        guard choice.length < choices[0].length else { return first }
+        let pieces = decoder.pieces(of: best, endingAt: decoder.graph.end)
+        if first == own, let last = pieces.firstIndex(where: { $0.end == choice.length }) {
+            return inScript(pieces[...last].map { decoder.text(of: $0.word) }.joined())
+        }
+        // The choice ends inside a word: a character is a syllable.
+        return String(first.prefix(choice.text.count))
     }
 
     public func commitConverted() -> Commit? {
@@ -267,13 +292,11 @@ public final class PinyinEngine: CompositionEngine {
     /// that ends the composition.
     private func finish() -> Commit {
         let reading = String(decoding: keys, as: UTF8.self), rest = String(decoding: keys[start...], as: UTF8.self)
-        var commit = Commit(text: shownBefore + rest, reading: reading)
         // Words chosen one at a time are each a word; what they make up
         // together is not, nor is a character taken from one.
-        if chosen.count > 1 || !rest.isEmpty || chosen.contains(where: { $0.takesLast != nil }) {
-            commit.mayBeWord = false
-            commit.clauses = clauses
-        }
+        let isWord = chosen.count == 1 && rest.isEmpty && chosen[0].takesLast == nil
+        var commit = Commit(text: shownBefore + rest, reading: reading, clauses: clauses, mayBeWord: isWord)
+        if let first = chosen.first?.offeredRest, first.end == keys.count { commit.offered = first.text }
         let head = overflow
         clear()
         return commit.following(head)
@@ -283,7 +306,9 @@ public final class PinyinEngine: CompositionEngine {
     private var shownBefore: String { chosen.map(shown).joined() }
 
     private var clauses: [Commit.Clause] {
-        chosen.filter { $0.takesLast == nil }.map { Commit.Clause(reading: String(decoding: keys[$0.keys], as: UTF8.self), text: shown($0)) }
+        chosen.filter { $0.takesLast == nil }.map { choice in
+            Commit.Clause(reading: String(decoding: keys[choice.keys], as: UTF8.self), text: shown(choice), chosenOver: choice.emoji == nil ? choice.offered : nil)
+        }
     }
 
     private func shown(_ chosen: Chosen) -> String { chosen.emoji ?? chosen.part(of: inScript(chosen.word)) }
@@ -367,7 +392,7 @@ public final class PinyinEngine: CompositionEngine {
             texts.append(Choice(text: converter.text(of: conversion, endingAt: end), length: end))
         }
         let longer = decoder.completions(limit: Self.completions).filter { $0.score > best.score - Self.completionGap }
-        texts.insert(contentsOf: longer.map { Choice(text: decoder.text(of: $0.word), length: end) }, at: 1)
+        texts.insert(contentsOf: longer.map { Choice(text: decoder.text(of: $0.word), length: end, isCompletion: true) }, at: 1)
         if texts.count < limit {
             texts += decoder.beginnings(limit: limit - texts.count).map { Choice(text: decoder.text(of: $0.word.word), length: $0.end) }
         }

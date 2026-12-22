@@ -69,6 +69,12 @@ public final class ZhuyinEngine: CompositionEngine {
     private struct Fixed: Equatable {
         var range: Range<Int>
         var text: String
+        /// What the sentence had there before the choice.
+        var offered: String?
+
+        func moved(by distance: Int) -> Fixed {
+            Fixed(range: (range.lowerBound + distance)..<(range.upperBound + distance), text: text, offered: offered)
+        }
     }
 
     /// Longest word offered at the caret, in syllables.
@@ -143,7 +149,7 @@ public final class ZhuyinEngine: CompositionEngine {
     private func add(_ syllable: Zhuyin.Syllable, literal: String?) {
         // Typing inside a chosen word undoes the choice.
         fixed.removeAll { $0.range.lowerBound < caret && caret < $0.range.upperBound }
-        fixed = fixed.map { $0.range.lowerBound >= caret ? Fixed(range: ($0.range.lowerBound + 1)..<($0.range.upperBound + 1), text: $0.text) : $0 }
+        fixed = fixed.map { $0.range.lowerBound >= caret ? $0.moved(by: 1) : $0 }
         syllables.insert(syllable, at: caret)
         literals.insert(literal, at: caret)
         texts.insert(literal ?? "", at: caret)
@@ -181,7 +187,7 @@ public final class ZhuyinEngine: CompositionEngine {
         literals.removeSubrange(head)
         texts.removeSubrange(head)
         caret -= cut
-        fixed = fixed.filter { $0.range.lowerBound >= cut }.map { Fixed(range: ($0.range.lowerBound - cut)..<($0.range.upperBound - cut), text: $0.text) }
+        fixed = fixed.filter { $0.range.lowerBound >= cut }.map { $0.moved(by: -cut) }
         // What is left of a run cut in two stays as it was converted.
         let rest = 0..<min(literals.firstIndex { $0 != nil } ?? syllables.count, fixed.first?.range.lowerBound ?? syllables.count)
         if !rest.isEmpty, texts[rest].allSatisfy({ $0.count == 1 }) {
@@ -228,7 +234,7 @@ public final class ZhuyinEngine: CompositionEngine {
         literals.remove(at: index)
         texts.remove(at: index)
         fixed.removeAll { $0.range.contains(index) }
-        fixed = fixed.map { $0.range.lowerBound > index ? Fixed(range: ($0.range.lowerBound - 1)..<($0.range.upperBound - 1), text: $0.text) : $0 }
+        fixed = fixed.map { $0.range.lowerBound > index ? $0.moved(by: -1) : $0 }
     }
 
     public func moveCaret(_ motion: CaretMotion) {
@@ -275,7 +281,9 @@ public final class ZhuyinEngine: CompositionEngine {
 
     public func select(_ index: Int) -> SelectionResult {
         guard choices.indices.contains(index) else { return .continued }
-        let choice = choices[index]
+        var choice = choices[index]
+        let earlier = fixed.first { $0.range == choice.range }
+        choice.offered = earlier?.offered ?? text(of: choice.range)
         fixed.removeAll { $0.range.overlaps(choice.range) }
         fixed.append(choice)
         fixed.sort { $0.range.lowerBound < $1.range.lowerBound }
@@ -314,7 +322,7 @@ public final class ZhuyinEngine: CompositionEngine {
             text: text(of: range),
             reading: reading(of: range),
             clauses: fixed.filter { $0.range.upperBound <= range.upperBound && $0.range.lowerBound >= range.lowerBound }
-                .map { Commit.Clause(reading: reading(of: $0.range), text: $0.text) },
+                .map { Commit.Clause(reading: reading(of: $0.range), text: $0.text, chosenOver: $0.offered) },
             mayBeWord: literals[range].allSatisfy { $0 == nil }
         )
     }

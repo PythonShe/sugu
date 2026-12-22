@@ -53,6 +53,31 @@ struct InputSessionTests {
         #expect(session.display.candidates?.candidates.first?.text == "拟好")
     }
 
+    /// A word is the user's choice when it was not what the list began
+    /// with, whoever put that there; taking the first teaches no choice.
+    @Test func choicesAreMadeOverWhatTheListBeganWith() {
+        let session = makeSession()
+        func chosenOver(_ text: String) -> String? { store.words(showing: text, mode: .chinese).first?.chosenOver }
+        type("nihao", into: session)
+        _ = session.handle(Key.space)
+        #expect(chosenOver("你好") == nil && store.count == 1)
+        type("nihao", into: session)
+        _ = session.handle(Key.char("2"))
+        #expect(chosenOver("拟好") == "你好")
+        // Learned twice, it leads: now the engine's first is the choice.
+        type("nihao", into: session)
+        _ = session.handle(Key.char("2"))
+        type("nihao", into: session)
+        let page = session.display.candidates?.candidates.map(\.text) ?? []
+        _ = session.handle(Key.char("2"))
+        #expect(chosenOver(page[1]) == page[0])
+        // Letters are no word to choose over.
+        type("github", into: session)
+        #expect(session.display.candidates?.candidates.first?.text == "github")
+        _ = session.handle(Key.char("2"))
+        #expect(chosenOver("给他不") == nil && !store.words(showing: "给他不", mode: .chinese).isEmpty)
+    }
+
     /// Letters typed while Chinese loads stay in the composition and
     /// move to it once it is ready.
     @Test func lettersWaitForTheChineseEngine() {

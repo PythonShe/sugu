@@ -32,10 +32,12 @@ import Testing
     @Test func theFirstCandidateCommits() {
         let engine = engine()
         engine.insert("nihao")
-        #expect(engine.select(0) == .committed(Commit(text: "你好", reading: "nihao")))
+        var whole = Commit(text: "你好", reading: "nihao", clauses: [.init(reading: "nihao", text: "你好")])
+        whole.offered = "你好"
+        #expect(engine.select(0) == .committed(whole))
         #expect(engine.state.isEmpty)
         engine.insert("nihao")
-        #expect(engine.commitConverted() == Commit(text: "你好", reading: "nihao"))
+        #expect(engine.commitConverted() == whole)
         engine.insert("nihao")
         #expect(engine.commitRaw() == Commit(text: "nihao", reading: "nihao"))
         #expect(engine.commitConverted() == nil && engine.commitRaw() == nil)
@@ -49,8 +51,31 @@ import Testing
         #expect(engine.state.segments.first == CompositionSegment("你", role: .converted))
         #expect(engine.state.reading == "nihaozhongguo")
         #expect(try select("号", in: engine) == .continued)
-        let commit = Commit(text: "你号中国", reading: "nihaozhongguo", clauses: [.init(reading: "ni", text: "你"), .init(reading: "hao", text: "号"), .init(reading: "zhongguo", text: "中国")], mayBeWord: false)
+        var commit = Commit(text: "你号中国", reading: "nihaozhongguo", clauses: [
+            .init(reading: "ni", text: "你"), .init(reading: "hao", text: "号", chosenOver: "好"), .init(reading: "zhongguo", text: "中国"),
+        ], mayBeWord: false)
+        commit.offered = "你好中国"
         #expect(engine.select(0) == .committed(commit))
+    }
+
+    /// What a choice was made over is what the list began with, which the
+    /// session may have put there, cut to the keys the choice took.
+    @Test func aChoiceKnowsWhatItWasMadeOver() throws {
+        let engine = engine()
+        func chosenOver(_ text: String, insteadOf suggestion: String?) throws -> String? {
+            engine.clear()
+            engine.insert("nihao")
+            let index = try #require(engine.state.candidates.firstIndex { $0.text == text })
+            switch engine.select(index, insteadOf: suggestion) {
+            case .committed(let commit): return commit.clauses.first?.chosenOver
+            case .continued: return engine.commitConverted()?.clauses.first?.chosenOver
+            }
+        }
+        engine.insert("nihao")
+        guard case .committed(let commit) = engine.select(0, insteadOf: "拟号") else { Issue.record("goes on"); return }
+        #expect(commit.clauses.map(\.chosenOver) == ["拟号"])
+        #expect(try chosenOver("你", insteadOf: nil) == nil)
+        #expect(try chosenOver("你", insteadOf: "拟号") == "拟")
     }
 
     @Test func deletingAfterAChoiceTakesItBack() throws {
@@ -166,7 +191,9 @@ import Testing
         engine.emoji = EmojiTable(table: "中国\t🇨🇳\n好\t👌 👍\nbroken")
         engine.insert("zhongguo")
         #expect(texts(engine).prefix(2) == ["中国", "🇨🇳"])
-        #expect(engine.select(1) == .committed(Commit(text: "🇨🇳", reading: "zhongguo")))
+        guard case .committed(let commit) = engine.select(1) else { Issue.record("goes on"); return }
+        // An emoji is not chosen over the word that names it.
+        #expect(commit.text == "🇨🇳" && commit.clauses.allSatisfy { $0.chosenOver == nil })
         engine.insert("haoren")
         #expect(try select("👍", in: engine) == .continued)
         #expect(engine.commitConverted()?.text == "👍人")

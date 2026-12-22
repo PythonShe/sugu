@@ -176,6 +176,18 @@ private final class ManualClock: @unchecked Sendable {
         #expect(words.map(\.text) == ["一行 二行 三行"])
     }
 
+    /// Version 3 carries what a word was chosen over; a version 2 line,
+    /// without it, still reads.
+    @Test func carriesWhatAWordWasChosenOver() throws {
+        let date = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        let word = LearnedWord(id: 0, mode: .japanese, reading: "しき", text: "四季", kind: .learned, count: 2, pinned: false,
+                               firstUsed: date, lastUsed: date, chosenOver: "式")
+        let line = try #require(String(decoding: SuguDictionaryFile.encode([word]), as: UTF8.self).split(separator: "\n").last)
+        #expect(SuguDictionaryFile.decode(Data(line.utf8)).map(\.chosenOver) == ["式"])
+        let old = line.split(separator: "\t", omittingEmptySubsequences: false).dropLast().joined(separator: "\t")
+        #expect(SuguDictionaryFile.decode(Data(old.utf8)).map { $0.text + ($0.chosenOver ?? "") } == ["四季"])
+    }
+
     /// Version 2 carries the word as typed and its script; a version 1
     /// line, without them, still reads.
     @Test func carriesTheFormTypedAndReadsVersionOne() throws {

@@ -162,6 +162,10 @@ public final class LearnedStore {
         CREATE TABLE IF NOT EXISTS stale_forms (word_id INTEGER PRIMARY KEY);
         INSERT INTO stale_forms SELECT id FROM words WHERE mode = 'chinese' AND shown <> '';
         """,
+        // `LearnedWord.chosenOver`; empty for none.
+        """
+        ALTER TABLE words ADD COLUMN chosen_over TEXT NOT NULL DEFAULT '';
+        """,
     ]
 
     private func migrate() throws {
@@ -184,15 +188,16 @@ public final class LearnedStore {
     private func loadAll() throws {
         var loadedWords: [Int64: LearnedWord] = [:]
         var loadedIndex: [IndexKey: [Int64]] = [:]
-        try database.query("SELECT id, mode, reading, text, kind, count, pinned, first_used, last_used, shown, script FROM words") { row in
+        try database.query("SELECT id, mode, reading, text, kind, count, pinned, first_used, last_used, shown, script, chosen_over FROM words") { row in
             guard let mode = InputMode(rawValue: row.string(1)), let kind = LearnedWord.Kind(rawValue: Int(row.int(4))) else { return }
-            let shown = row.string(9)
+            let shown = row.string(9), chosenOver = row.string(11)
             let word = LearnedWord(
                 id: row.int(0), mode: mode, reading: row.string(2), text: row.string(3), kind: kind,
                 count: Int(row.int(5)), pinned: row.int(6) != 0,
                 firstUsed: Date(timeIntervalSinceReferenceDate: row.double(7)),
                 lastUsed: Date(timeIntervalSinceReferenceDate: row.double(8)),
-                shown: shown.isEmpty ? nil : shown, script: ChineseScript(rawValue: row.string(10))
+                shown: shown.isEmpty ? nil : shown, script: ChineseScript(rawValue: row.string(10)),
+                chosenOver: chosenOver.isEmpty ? nil : chosenOver
             )
             loadedWords[word.id] = word
             loadedIndex[IndexKey(mode: mode, reading: word.reading), default: []].append(word.id)
@@ -359,8 +364,8 @@ public final class LearnedStore {
         if let failed = learningFailedAt, now.timeIntervalSince(failed) < Self.learningRetry { return }
         do {
             try write {
-                for (reading, text) in Self.pairs(learnedFrom: commit) {
-                    try recordUse(reading: reading, text: text, script: script, mode: mode, kind: .learned, at: now)
+                for lesson in Self.lessons(of: commit) {
+                    try recordUse(reading: lesson.reading, text: lesson.text, script: script, mode: mode, kind: .learned, chosenOver: lesson.chosenOver, at: now)
                 }
                 try learnNGrams(of: commit, mode: mode, script: script, at: now)
                 try database.run("DELETE FROM events WHERE at < ?", [.real(now.addingTimeInterval(-7_200).timeIntervalSinceReferenceDate)])
@@ -380,9 +385,9 @@ public final class LearnedStore {
     public func unlearn(_ commit: Commit, mode: InputMode, script: ChineseScript? = nil) {
         do {
             try write {
-                for (rawReading, text) in Self.pairs(learnedFrom: commit) {
-                    let reading = LearnedWord.normalize(rawReading, mode: mode)
-                    let stored = storedText(text, mode: mode, script: script)
+                for lesson in Self.lessons(of: commit) {
+                    let reading = LearnedWord.normalize(lesson.reading, mode: mode)
+                    let stored = storedText(lesson.text, mode: mode, script: script)
                     guard let id = index[IndexKey(mode: mode, reading: reading)]?.first(where: { words[$0]?.text == stored }),
                           var word = words[id] else { continue }
                     word.count = max(0, word.count - 1)
@@ -406,16 +411,16 @@ public final class LearnedStore {
         notify()
     }
 
-    /// The (reading, text) pairs a commit teaches: each converted clause and,
-    /// when it is short enough to be a word, the whole commit.
+    /// The words a commit teaches: each converted clause and, when it is
+    /// short enough to be a word, the whole commit.
     /// Emoji are not learned: the word that names one offers it, and a
     /// learned emoji would take that word's place.
-    private static func pairs(learnedFrom commit: Commit) -> [(String, String)] {
-        var pairs = commit.clauses.filter { $0.text != $0.reading }.map { ($0.reading, $0.text) }
-        if commit.mayBeWord, commit.text.count <= maximumWordLength, commit.text != commit.reading, !pairs.contains(where: { $0.1 == commit.text }) {
-            pairs.append((commit.reading, commit.text))
+    private static func lessons(of commit: Commit) -> [Commit.Clause] {
+        var lessons = commit.clauses.filter { $0.text != $0.reading }
+        if commit.mayBeWord, commit.text.count <= maximumWordLength, commit.text != commit.reading, !lessons.contains(where: { $0.text == commit.text }) {
+            lessons.append(.init(reading: commit.reading, text: commit.text))
         }
-        return pairs.filter { !containsEmoji($0.1) }
+        return lessons.filter { !containsEmoji($0.text) }
     }
 
     private static func containsEmoji(_ text: String) -> Bool {
@@ -527,6 +532,9 @@ public final class LearnedStore {
                 if word.lastUsed > existing.lastUsed {
                     existing.shown = word.shown
                     existing.script = word.script
+                    existing.chosenOver = word.chosenOver ?? existing.chosenOver
+                } else {
+                    existing.chosenOver = existing.chosenOver ?? word.chosenOver
                 }
                 existing.count = max(existing.count, word.count)
                 existing.lastUsed = max(existing.lastUsed, word.lastUsed)
@@ -535,10 +543,10 @@ public final class LearnedStore {
                 if word.kind == .user { existing.kind = .user }
                 guard existing != before else { continue }
                 try database.run(
-                    "UPDATE words SET count = ?, pinned = ?, kind = ?, first_used = ?, last_used = ?, shown = ?, script = ? WHERE id = ?",
+                    "UPDATE words SET count = ?, pinned = ?, kind = ?, first_used = ?, last_used = ?, shown = ?, script = ?, chosen_over = ? WHERE id = ?",
                     [.integer(Int64(existing.count)), .integer(existing.pinned ? 1 : 0), .integer(Int64(existing.kind.rawValue)),
                      .real(existing.firstUsed.timeIntervalSinceReferenceDate), .real(existing.lastUsed.timeIntervalSinceReferenceDate),
-                     .text(existing.shown), .text(existing.script?.rawValue ?? ""), .integer(id)]
+                     .text(existing.shown), .text(existing.script?.rawValue ?? ""), .text(existing.chosenOver ?? ""), .integer(id)]
                 )
                 words[id] = existing
                 changed = true
@@ -549,10 +557,10 @@ public final class LearnedStore {
                     continue
                 }
                 let id = try database.run(
-                    "INSERT INTO words (mode, reading, text, kind, count, pinned, first_used, last_used, shown, script) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO words (mode, reading, text, kind, count, pinned, first_used, last_used, shown, script, chosen_over) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     [.text(word.mode.rawValue), .text(reading), .text(word.text), .integer(Int64(word.kind.rawValue)), .integer(Int64(word.count)),
                      .integer(word.pinned ? 1 : 0), .real(word.firstUsed.timeIntervalSinceReferenceDate), .real(word.lastUsed.timeIntervalSinceReferenceDate),
-                     .text(word.shown), .text(word.script?.rawValue ?? "")]
+                     .text(word.shown), .text(word.script?.rawValue ?? ""), .text(word.chosenOver ?? "")]
                 )
                 var stored = word
                 stored.id = id
@@ -611,9 +619,10 @@ public final class LearnedStore {
 
     /// Records a use of `typed`, stored in Simplified when Chinese: a word
     /// typed in another script is the same word, and its typed form and
-    /// script follow the latest use.
+    /// script follow the latest use. `chosenOver` is what it was chosen
+    /// over in this use, if anything; the last such stands.
     private func recordUse(reading rawReading: String, text typed: String, script: ChineseScript?, mode: InputMode, kind: LearnedWord.Kind,
-                           at now: Date, logEvent: Bool = true) throws {
+                           chosenOver: String? = nil, at now: Date, logEvent: Bool = true) throws {
         let reading = LearnedWord.normalize(rawReading, mode: mode)
         guard !reading.isEmpty, !typed.isEmpty else { return }
         let script = mode == .chinese ? script : nil
@@ -626,21 +635,23 @@ public final class LearnedStore {
             word.lastUsed = now
             word.shown = typed
             word.script = script
+            word.chosenOver = chosenOver ?? word.chosenOver
             if kind == .user { word.kind = .user }
-            try database.run("UPDATE words SET count = ?, last_used = ?, kind = ?, shown = ?, script = ? WHERE id = ?",
+            try database.run("UPDATE words SET count = ?, last_used = ?, kind = ?, shown = ?, script = ?, chosen_over = ? WHERE id = ?",
                              [.integer(Int64(word.count)), .real(now.timeIntervalSinceReferenceDate), .integer(Int64(word.kind.rawValue)),
-                              .text(typed), .text(script?.rawValue ?? ""), .integer(id)])
+                              .text(typed), .text(script?.rawValue ?? ""), .text(word.chosenOver ?? ""), .integer(id)])
             words[id] = word
             if logEvent { try database.run("INSERT INTO events (word_id, at) VALUES (?, ?)", [.integer(id), .real(now.timeIntervalSinceReferenceDate)]) }
             return
         }
         let id = try database.run(
-            "INSERT INTO words (mode, reading, text, kind, count, pinned, first_used, last_used, shown, script) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?)",
+            "INSERT INTO words (mode, reading, text, kind, count, pinned, first_used, last_used, shown, script, chosen_over) VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?)",
             [.text(mode.rawValue), .text(reading), .text(text), .integer(Int64(kind.rawValue)), .integer(kind == .learned ? 1 : 0),
-             .real(now.timeIntervalSinceReferenceDate), .real(now.timeIntervalSinceReferenceDate), .text(typed), .text(script?.rawValue ?? "")]
+             .real(now.timeIntervalSinceReferenceDate), .real(now.timeIntervalSinceReferenceDate), .text(typed), .text(script?.rawValue ?? ""),
+             .text(chosenOver ?? "")]
         )
         insertInMemory(LearnedWord(id: id, mode: mode, reading: reading, text: text, kind: kind, count: kind == .learned ? 1 : 0, pinned: false,
-                                   firstUsed: now, lastUsed: now, shown: typed, script: script))
+                                   firstUsed: now, lastUsed: now, shown: typed, script: script, chosenOver: chosenOver))
         if logEvent { try database.run("INSERT INTO events (word_id, at) VALUES (?, ?)", [.integer(id), .real(now.timeIntervalSinceReferenceDate)]) }
     }
 

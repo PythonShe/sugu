@@ -72,9 +72,10 @@ checks accuracy and latency budgets.
    not excluded, teaches `LearnedStore` its words and its character
    n-grams after the text Sugu typed just before (`typedBefore`, never
    read from the field), which `BlendedLanguageModel` mixes into the
-   models at once; `⌃⌫` can take the last commit back, and 英数 pressed
-   twice retypes a Japanese one as its romaji. Neither edits committed text
-   in terminals (`canEditCommitted`).
+   models at once. Each word carries what Sugu offered first when the user
+   picked another (`chosenOver`). `⌃⌫` can take the last commit back, and
+   英数 pressed twice retypes a Japanese one as its romaji. Neither edits
+   committed text in terminals (`canEditCommitted`).
 
 ## Data and privacy
 

@@ -22,6 +22,9 @@ public struct LearnedWord: Sendable, Hashable, Identifiable {
     /// The script `shown` is in; nil for Japanese, and for Chinese words
     /// from a file that does not say.
     public var script: ChineseScript?
+    /// What Sugu offered first when the user last chose this word instead;
+    /// nil when they never did.
+    public var chosenOver: String?
     public var kind: Kind
     public var count: Int
     public var pinned: Bool
@@ -29,13 +32,14 @@ public struct LearnedWord: Sendable, Hashable, Identifiable {
     public var lastUsed: Date
 
     public init(id: Int64, mode: InputMode, reading: String, text: String, kind: Kind, count: Int, pinned: Bool, firstUsed: Date, lastUsed: Date,
-                shown: String? = nil, script: ChineseScript? = nil) {
+                shown: String? = nil, script: ChineseScript? = nil, chosenOver: String? = nil) {
         self.id = id
         self.mode = mode
         self.reading = reading
         self.text = text
         self.shown = shown ?? text
         self.script = script
+        self.chosenOver = chosenOver
         self.kind = kind
         self.count = count
         self.pinned = pinned
@@ -56,6 +60,13 @@ public struct LearnedWord: Sendable, Hashable, Identifiable {
     /// follows it, so one stray choice does not take over the reading.
     public var isEstablished: Bool {
         pinned || kind == .user || count >= 2
+    }
+
+    /// Whether the user had a hand in the word: chose it over what Sugu
+    /// offered, added it or pinned it. The others only count how often
+    /// Sugu's own first choice was accepted.
+    public var isUsersChoice: Bool {
+        pinned || kind == .user || chosenOver != nil
     }
 
     /// The key words are stored and looked up under: case-insensitive

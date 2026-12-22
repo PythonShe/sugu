@@ -55,6 +55,7 @@ extension InputSession {
         let state = engine.state
         composedTyped = state.typedText
         list.candidates = assembled(state)
+        suggested = suggestion(in: state)
         scheduleSuggestions()
         if state.phase == .converting {
             let index = state.highlightedIndex.flatMap { engineIndex in list.candidates.firstIndex { $0.engineIndex == engineIndex } }
@@ -65,6 +66,14 @@ extension InputSession {
             list.setHighlight(nil)
         }
         publish()
+    }
+
+    /// What the composition becomes when the user picks no candidate; nil
+    /// when that is no word of Sugu's: kana, or the letters typed.
+    private func suggestion(in state: CompositionState) -> String? {
+        if state.phase == .converting { return state.markedText }
+        guard hasLiveCandidates, let first = list.candidates.first else { return nil }
+        return first.source == .latin || first.source == .computed ? nil : first.text
     }
 
     private func assembled(_ state: CompositionState) -> [Candidate] {

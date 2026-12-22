@@ -37,6 +37,8 @@ public final class AzooKeyEngine: CompositionEngine {
     private struct FixedClause {
         var text: String
         var reading: String
+        /// What was offered first, when that is another text.
+        var chosenOver: String?
         /// The keys typed for this clause, for F9/F10.
         var typed: String
         /// The composition before this clause was fixed, to step back to.
@@ -76,6 +78,9 @@ public final class AzooKeyEngine: CompositionEngine {
     /// Clauses fixed before the current conversion began (kept when typing
     /// went on after a conversion); Esc and stepping back stop there.
     private var conversionStart = 0
+    /// The conversion as first shown, before the user changed any of it;
+    /// nil when clauses were fixed before it.
+    private var firstConversion: String?
     private var focusCandidates: [KanaKanjiConverterModule.Candidate] = []
     private var highlighted = 0
     /// Clause length chosen with Shift-arrows, in kana; nil lets the
@@ -431,6 +436,7 @@ public final class AzooKeyEngine: CompositionEngine {
         conversionStart = fixed.count
         focusLength = nil
         refocus()
+        firstConversion = fixed.isEmpty ? state.markedText : nil
         return true
     }
 
@@ -539,6 +545,7 @@ public final class AzooKeyEngine: CompositionEngine {
         converting = false
         fixed = []
         conversionStart = 0
+        firstConversion = nil
         focusCandidates = []
         predictions = []
         highlighted = 0
@@ -572,12 +579,26 @@ public final class AzooKeyEngine: CompositionEngine {
 
     // MARK: Conversion state
 
+    /// What was offered first for the kana of `candidate`, when that is
+    /// another text.
+    private func offered(insteadOf candidate: KanaKanjiConverterModule.Candidate) -> String? {
+        guard let first = focusCandidates.first, !first.text.hasPrefix(candidate.text) else { return nil }
+        guard first.rubyCount > candidate.rubyCount else { return first.text }
+        var words = "", length = 0
+        for word in first.data where length < candidate.rubyCount {
+            words += word.word
+            length += word.ruby.count
+        }
+        return length == candidate.rubyCount ? words : first.text
+    }
+
     private func fix(_ candidate: KanaKanjiConverterModule.Candidate) {
         let before = composing
         composing.prefixComplete(composingCount: candidate.composingCount)
         let reading = String(before.convertTarget.dropLast(composing.convertTarget.count))
         let typed = Self.typed(before.input.dropLast(composing.input.count))
-        fixed.append(FixedClause(text: candidate.text, reading: spelledReading(of: candidate, typed: reading), typed: typed, before: before))
+        fixed.append(FixedClause(text: candidate.text, reading: spelledReading(of: candidate, typed: reading), chosenOver: offered(insteadOf: candidate),
+                                 typed: typed, before: before))
     }
 
     /// Typing during conversion commits nothing; it keeps the fixed clauses
@@ -595,12 +616,12 @@ public final class AzooKeyEngine: CompositionEngine {
     }
 
     private func makeCommit(trailing candidate: KanaKanjiConverterModule.Candidate?) -> Commit {
-        var clauses = fixed.map { Commit.Clause(reading: $0.reading, text: $0.text) }
+        var clauses = fixed.map { Commit.Clause(reading: $0.reading, text: $0.text, chosenOver: $0.chosenOver) }
         if let candidate {
             var remainder = composing
             remainder.prefixComplete(composingCount: candidate.composingCount)
             let reading = String(composing.convertTarget.dropLast(remainder.convertTarget.count))
-            clauses.append(.init(reading: spelledReading(of: candidate, typed: reading), text: candidate.text))
+            clauses.append(.init(reading: spelledReading(of: candidate, typed: reading), text: candidate.text, chosenOver: offered(insteadOf: candidate)))
             if !remainder.isEmpty {
                 let reading = followingReading.isEmpty ? remainder.convertTarget : followingReading
                 clauses.append(.init(reading: reading, text: followingText.isEmpty ? remainder.convertTarget : followingText))
@@ -608,11 +629,13 @@ public final class AzooKeyEngine: CompositionEngine {
         } else if !composing.isEmpty {
             clauses.append(.init(reading: composing.convertTarget, text: liveText ?? composing.convertTarget))
         }
-        return Commit(
+        var commit = Commit(
             text: clauses.map(\.text).joined(),
             reading: clauses.map(\.reading).joined(),
             clauses: clauses
         )
+        commit.offered = firstConversion
+        return commit
     }
 
     /// Recomputes candidates for the focused clause at the start of the

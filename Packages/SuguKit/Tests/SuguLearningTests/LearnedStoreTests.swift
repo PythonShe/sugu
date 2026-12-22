@@ -34,6 +34,45 @@ struct LearnedStoreTests {
         #expect(store.lookup("きょうは", mode: .chinese).isEmpty)
     }
 
+    /// What a word was chosen over stays when it is later offered first,
+    /// and across launches.
+    @Test func whatAWordWasChosenOverStays() throws {
+        let store = try makeStore()
+        func learn(_ text: String, over first: String?) {
+            store.learn(Commit(text: text, reading: "しき", clauses: [.init(reading: "しき", text: text, chosenOver: first)]), mode: .japanese)
+        }
+        learn("式", over: "式")
+        learn("四季", over: "式")
+        learn("四季", over: nil)
+        for store in [store, try makeStore()] {
+            let words = store.allWords()
+            #expect(words.first { $0.text == "四季" }?.chosenOver == "式")
+            #expect(words.filter(\.isUsersChoice).map(\.text) == ["四季"])
+        }
+        learn("四季", over: "士気")
+        #expect(store.lookup("しき", mode: .japanese).first?.chosenOver == "士気")
+        // Pinned and added words are the user's too.
+        store.setPinned(true, id: try #require(store.lookup("しき", mode: .japanese).first { $0.text == "式" }).id)
+        store.addUserWord(reading: "しき", text: "志木", mode: .japanese)
+        #expect(store.allWords().filter(\.isUsersChoice).count == 3)
+    }
+
+    /// A copy from another Mac brings what it was chosen over, the later
+    /// one winning; one without it takes nothing away.
+    @Test func mergingKeepsWhatWordsWereChosenOver() throws {
+        let store = try makeStore()
+        store.learn(Commit(text: "四季", reading: "しき"), mode: .japanese)
+        func incoming(_ over: String?, after seconds: Double) -> LearnedWord {
+            let date = clock.now.addingTimeInterval(seconds)
+            return LearnedWord(id: 0, mode: .japanese, reading: "しき", text: "四季", kind: .learned, count: 1, pinned: false, firstUsed: date, lastUsed: date, chosenOver: over)
+        }
+        for (over, seconds, expected) in [("式", -9.0, "式"), ("士気", 9, "士気"), (nil, 20, "士気"), ("式", 1, "士気")] as [(String?, Double, String)] {
+            try store.merge([incoming(over, after: seconds)])
+            #expect(store.lookup("しき", mode: .japanese).map(\.chosenOver) == [expected])
+        }
+        #expect(try makeStore().allWords().map(\.chosenOver) == ["士気"])
+    }
+
     /// A commit holding text typed as is teaches only its clauses.
     @Test func learnsOnlyClausesOfACommitThatIsNoWord() throws {
         let store = try makeStore()
@@ -51,11 +90,11 @@ struct LearnedStoreTests {
         }
         let database = try SQLiteDatabase(url: url)
         // As before versions: without the columns a later step adds.
-        try database.execute("ALTER TABLE words DROP COLUMN shown; ALTER TABLE words DROP COLUMN script; PRAGMA user_version = 0")
+        try database.execute("ALTER TABLE words DROP COLUMN shown; ALTER TABLE words DROP COLUMN script; ALTER TABLE words DROP COLUMN chosen_over; PRAGMA user_version = 0")
         let store = try makeStore()
         var version = 0
         try SQLiteDatabase(url: url).query("PRAGMA user_version") { version = Int($0.int(0)) }
-        #expect(version == 4)
+        #expect(version == 5)
         #expect(store.lookup("きょう", mode: .japanese).map(\.text) == ["今日"])
     }
 
@@ -67,7 +106,7 @@ struct LearnedStoreTests {
         }
         try SQLiteDatabase(url: url).execute("""
             DROP TABLE ngrams; DROP TABLE ngram_events;
-            ALTER TABLE words DROP COLUMN shown; ALTER TABLE words DROP COLUMN script; PRAGMA user_version = 1
+            ALTER TABLE words DROP COLUMN shown; ALTER TABLE words DROP COLUMN script; ALTER TABLE words DROP COLUMN chosen_over; PRAGMA user_version = 1
             """)
         let store = try makeStore()
         var commit = Commit(text: "描く", reading: "かく")
@@ -393,7 +432,7 @@ struct LearnedStoreScriptTests {
         }
         do {
             let database = try SQLiteDatabase(url: url)
-            try database.execute("UPDATE words SET shown = '研究' WHERE text = '硏究'; DROP TABLE stale_forms; PRAGMA user_version = 3")
+            try database.execute("UPDATE words SET shown = '研究' WHERE text = '硏究'; DROP TABLE stale_forms; ALTER TABLE words DROP COLUMN chosen_over; PRAGMA user_version = 3")
         }
         // Without the tables they wait for the next start.
         try LearnedStore(url: url).restoreChineseForms()

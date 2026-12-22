@@ -25,13 +25,18 @@ public struct Commit: Sendable, Equatable {
     /// which the commit's n-grams are learned after (D-079); nil when they
     /// are not learned. Never text read from the document.
     public var context: String?
+    /// What Sugu offered first for all of it, when the engine knows.
+    public var offered: String?
 
     public struct Clause: Sendable, Equatable {
         public var reading: String
         public var text: String
-        public init(reading: String, text: String) {
+        /// What Sugu offered first, where the user chose `text` instead.
+        public var chosenOver: String?
+        public init(reading: String, text: String, chosenOver: String? = nil) {
             self.reading = reading
             self.text = text
+            self.chosenOver = chosenOver == text ? nil : chosenOver
         }
     }
 
@@ -113,6 +118,9 @@ public protocol CompositionEngine: AnyObject {
     /// `index`; false when there are no more.
     func loadCandidates(upTo index: Int) -> Bool
     func select(_ index: Int) -> SelectionResult
+    /// Chooses where the list began with `suggestion`, which need not be
+    /// the engine's own first; nil when it did.
+    func select(_ index: Int, insteadOf suggestion: String?) -> SelectionResult
     /// Chooses only the first or last character of a word; nil when the
     /// engine does not.
     func selectCharacter(_ index: Int, last: Bool) -> SelectionResult?
@@ -143,6 +151,7 @@ public protocol CompositionEngine: AnyObject {
 
 extension CompositionEngine {
     public func loadCandidates(upTo index: Int) -> Bool { false }
+    public func select(_ index: Int, insteadOf suggestion: String?) -> SelectionResult { select(index) }
     public func selectCharacter(_ index: Int, last: Bool) -> SelectionResult? { nil }
     public func clearPending() -> Bool { false }
     public func takeOverflow() -> Commit? { nil }

@@ -137,6 +137,22 @@ import SuguLM
         #expect(engine.state.segments.first?.role == .focused)
     }
 
+    /// A clause is chosen over the one shown first; clauses left as they
+    /// were are not chosen.
+    @Test func aChosenClauseKnowsWhatItWasChosenOver() throws {
+        let engine = try makeEngine()
+        engine.insert("shiki")
+        _ = engine.convert()
+        let first = engine.state.markedText
+        let other = try #require(engine.state.candidates.dropFirst().first { $0.text.count > 1 && $0.text != first })
+        guard case .committed(let commit) = engine.select(try #require(other.engineIndex)) else { Issue.record("goes on"); return }
+        #expect(commit.clauses.map(\.text) == [other.text] && commit.clauses.map(\.chosenOver) == [first])
+        #expect(commit.offered == first)
+        engine.insert("watashihagakuseidesu")
+        _ = engine.convert()
+        #expect(engine.commitConverted()?.clauses.contains { $0.chosenOver != nil } == false)
+    }
+
     @Test func commitsCarryEachClauseWithItsReading() throws {
         let engine = try makeEngine()
         engine.insert("watashihagakuseidesu")

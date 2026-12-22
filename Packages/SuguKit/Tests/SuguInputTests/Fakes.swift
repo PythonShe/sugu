@@ -123,6 +123,12 @@ final class FakeEngine: CompositionEngine {
         refresh()
         return true
     }
+    func select(_ index: Int, insteadOf suggestion: String?) -> SelectionResult {
+        let first = suggestion ?? table[input]?.first
+        guard case .committed(var commit) = select(index) else { return .continued }
+        commit.clauses = commit.clauses.map { .init(reading: $0.reading, text: $0.text, chosenOver: first) }
+        return .committed(commit)
+    }
     func select(_ index: Int) -> SelectionResult {
         if index == 0, let split = partial[input] {
             selected += split.text

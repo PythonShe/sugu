@@ -63,7 +63,7 @@ struct ZhuyinEngineTests {
         engine.insert("fu/6")
         #expect(engine.state.markedText.hasPrefix("事"))
         let commit = try #require(engine.commitConverted())
-        #expect(commit.clauses == [Commit.Clause(reading: "shi4", text: "事")])
+        #expect(commit.clauses == [Commit.Clause(reading: "shi4", text: "事", chosenOver: texts.first)])
     }
 
     /// The window offers words ending at the caret, the longest first, and

@@ -145,11 +145,11 @@ extension InputSession {
     func select(_ candidate: Candidate) {
         guard let engine = active else { return }
         switch candidate.source {
-        case .engine(let index): finish(engine.select(index))
+        case .engine(let index): finish(engine.select(index, insteadOf: suggested))
         case .learned:
             // Shown in the script in use; the store finds the word in any.
             let learns = engine.traits.learnsCommits
-            commitWhole(candidate.text, word: candidate.text, learn: learns, undoable: learns)
+            commitWhole(candidate.text, word: candidate.text, insteadOf: suggested, learn: learns, undoable: learns)
         case .chineseForm:
             // A Chinese name in Japanese text does not belong in the Japanese store.
             commitWhole(candidate.text, undoable: true)
@@ -159,14 +159,14 @@ extension InputSession {
             commitWhole(candidate.text, undoable: engine.traits.learnsCommits)
         case .foreignWord(let spelling):
             let learns = engine.traits.learnsCommits
-            commitWhole(candidate.text, word: candidate.text, spelling: spelling, learn: learns, undoable: learns)
+            commitWhole(candidate.text, word: candidate.text, insteadOf: list.candidates.first?.text, spelling: spelling, learn: learns, undoable: learns)
         case .latin:
             commitWhole(candidate.text)
         case .model(let learns):
             // A model conversion the user chose is theirs to keep; a
             // translation is not a reading of what was typed.
             let teaches = learns && engine.traits.learnsCommits
-            commitWhole(candidate.text, word: candidate.text, learn: teaches, undoable: teaches)
+            commitWhole(candidate.text, word: candidate.text, insteadOf: suggested, learn: teaches, undoable: teaches)
         }
     }
 
@@ -197,12 +197,13 @@ extension InputSession {
     /// Commits `text` for the whole composition, which the engine drops:
     /// one of Sugu's own candidates, or a form of the input. `word` is what
     /// the commit teaches, as a word of the composition's reading or of the
-    /// foreign `spelling` it was typed as.
-    func commitWhole(_ text: String, word: String? = nil, spelling: String? = nil, learn: Bool = false, undoable: Bool = false) {
+    /// foreign `spelling` it was typed as, and `suggestion` what Sugu
+    /// offered first.
+    func commitWhole(_ text: String, word: String? = nil, insteadOf suggestion: String? = nil, spelling: String? = nil, learn: Bool = false, undoable: Bool = false) {
         guard let engine = active else { return }
         let reading = spelling ?? engine.state.reading
         engine.clear()
-        let record = word.map { Commit(text: $0, reading: reading, clauses: [.init(reading: reading, text: $0)]) }
+        let record = word.map { Commit(text: $0, reading: reading, clauses: [.init(reading: reading, text: $0, chosenOver: suggestion)]) }
         commitText(text, reading: reading, learn: learn, record: record, undoable: undoable)
         if spelling != nil { self.undoable?.readingIsSpelling = true }
     }

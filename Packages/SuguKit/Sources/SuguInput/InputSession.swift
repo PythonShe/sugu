@@ -94,6 +94,9 @@ public final class InputSession {
         }
     }
     var list = CandidateList()
+    /// What Sugu offers first for the composition as last read, which a
+    /// candidate picked is chosen over.
+    var suggested: String?
     /// Candidates forgotten during this composition, kept out of the list
     /// though an engine still has them until it reads its words again.
     var forgotten: Set<String> = []
