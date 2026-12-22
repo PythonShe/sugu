@@ -40,7 +40,7 @@ enum BuildTransformer {
         }
         func matrix(_ name: String, inputs: Int, outputs: Int, quantizedAs scaleName: String? = nil) throws -> TransformerFile.Matrix {
             let values = try tensor("\(name)_quantized"), scale = try tensor("\(scaleName ?? name)_scale"), zero = try tensor("\(scaleName ?? name)_zero_point")
-            guard values.dimensions == [inputs, outputs], values.type == .uint8, scale.floats.count == 1, zero.bytes.count == 1 else { throw BuildError.unexpectedShape(name) }
+            guard values.dimensions == [inputs, outputs], values.type == .uint8, values.bytes.count == inputs * outputs, scale.floats.count == 1, zero.bytes.count == 1 else { throw BuildError.unexpectedShape(name) }
             return .init(inputs: inputs, outputs: outputs, values: values.bytes, scale: scale.floats[0], zeroPoint: Int(zero.bytes[0]))
         }
 

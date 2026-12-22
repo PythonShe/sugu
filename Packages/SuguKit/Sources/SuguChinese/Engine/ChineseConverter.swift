@@ -159,10 +159,9 @@ public final class ChineseConverter {
 
     public var charactersRead: Int { tree?.nodesRun ?? 0 }
 
-    /// Beam, sentences read and word weight.
-    public func set(_ values: [Float]) {
-        decoder.settings.beam = Int(values[0])
-        decoder.settings.read = Int(values[1])
-        decoder.settings.wordWeight = values[2]
+    public func set(beam: Int, read: Int, wordWeight: Float) {
+        decoder.settings.beam = beam
+        decoder.settings.read = read
+        decoder.settings.wordWeight = wordWeight
     }
 }

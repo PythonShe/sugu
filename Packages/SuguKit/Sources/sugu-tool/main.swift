@@ -43,9 +43,15 @@ do {
         try BuildLanguageModel.run(corpus: URL(fileURLWithPath: corpus), output: URL(fileURLWithPath: out), excluding: excluded)
     case "measure-chinese":
         guard let data = option("--data"), let input = option("--input") else { fail(usage) }
-        let settings = option("--settings").map { $0.split(separator: ",").compactMap { Float($0) } }
+        let settings = option("--settings").map { text -> MeasureChinese.Settings in
+            let values = text.split(separator: ",", omittingEmptySubsequences: false)
+            guard values.count == 3, let beam = Int(values[0]), beam > 0, let read = Int(values[1]), read > 0, let weight = Float(values[2]), weight.isFinite else { fail(usage) }
+            return (beam, read, weight)
+        }
+        let shard = Int(option("--shard") ?? "0"), shards = Int(option("--shards") ?? "1")
+        guard let shard, let shards, (0..<max(shards, 0)).contains(shard) else { fail(usage) }
         try MeasureChinese.run(data: URL(fileURLWithPath: data), input: URL(fileURLWithPath: input), typing: arguments.contains("--typing"),
-                               shard: option("--shard").flatMap(Int.init) ?? 0, shards: option("--shards").flatMap(Int.init) ?? 1,
+                               shard: shard, shards: shards,
                                fuzzy: Set((option("--fuzzy") ?? "").split(separator: ",").compactMap { FuzzyPinyin(rawValue: String($0)) }), settings: settings)
     case "build-loanwords":
         guard let uniDic = option("--unidic"), let cldr = option("--cldr"), let wikidata = option("--wikidata"), let out = option("--out") else { fail(usage) }
@@ -64,14 +70,14 @@ do {
         guard let model = option("--model"), let pairs = option("--pairs") else { fail(usage) }
         try BuildLoanwords.checkGuesser(model: URL(fileURLWithPath: model), pairs: URL(fileURLWithPath: pairs), showing: option("--show").flatMap(Int.init) ?? 0, beam: option("--beam").flatMap(Int.init) ?? KatakanaGuesser.defaultBeam)
     case "convert":
-        let options = ["--data", "--scheme", "--context"], values = options.compactMap(option)
-        let readings = arguments.dropFirst().filter { !$0.hasPrefix("--") && !values.contains($0) }
+        let options = ["--data", "--scheme", "--context"]
+        let readings = arguments.indices.dropFirst().filter { !arguments[$0].hasPrefix("--") && !options.contains(arguments[$0 - 1]) }.map { arguments[$0] }
         if arguments.contains("--japanese") {
-            try Convert.japanese(readings: Array(readings))
+            try Convert.japanese(readings: readings)
         } else {
             guard let data = option("--data") else { fail(usage) }
             try Convert.chinese(data: URL(fileURLWithPath: data), scheme: option("--scheme").flatMap(PinyinScheme.init(rawValue:)) ?? .fullPinyin,
-                                context: option("--context") ?? "", readings: Array(readings))
+                                context: option("--context") ?? "", readings: readings)
         }
     default:
         fail(usage)
