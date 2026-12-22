@@ -213,8 +213,13 @@ final class ChineseHost {
 
     // MARK: Readings
 
-    /// The syllables of `text`, in Simplified, with their tones.
-    func reading(of text: String) -> [(name: String, tone: Int)]? { resources?.words.reading(of: text) }
+    /// The syllables of `text`, in Simplified, with their tones. A word can
+    /// be added from another language before Chinese has loaded: the
+    /// dictionary is then opened for this alone.
+    func reading(of text: String) -> [(name: String, tone: Int)]? {
+        let words = resources?.words ?? (try? WordLexicon(contentsOf: locations.chinese.appendingPathComponent(ChineseData.wordsFile)))
+        return words?.reading(of: text)
+    }
 }
 
 /// Turns the user's words into a lexicon off the main thread, one change

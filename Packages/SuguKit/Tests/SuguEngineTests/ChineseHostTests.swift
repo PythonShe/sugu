@@ -145,6 +145,8 @@ struct ChineseHostTests {
         #expect(hub.chineseReading(of: "銀行") == "yinhang")
         #expect(hub.pinyin(of: "绿色") == "lvse")
         #expect(hub.chineseReading(of: "abc") == nil)
+        // Also before Chinese has loaded, for a word added meanwhile.
+        #expect(EngineHub(locations: locations, preferences: Preferences(), store: nil, version: "test").pinyin(of: "綠色") == "lvse")
         #expect(await self.hub { $0.pinyinScheme = .xiaohe }.chineseReading(of: "中国") == "vsgo")
         #expect(await self.hub { $0.chineseKeyboard = .zhuyin }.chineseReading(of: "妈妈") == "ma1ma5")
     }
