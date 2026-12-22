@@ -44,8 +44,17 @@ _Avoid_: history, surrounding text
 
 **Learned Word**:
 An entry Sugu has learned from the user's commits, visible and deletable in the
-inspector.
+inspector, which at first lists only the User's Choices.
 _Avoid_: user dictionary (that is what the user adds explicitly), history
+
+**User's Choice**:
+A word the user picked over what Sugu offered first, added or pinned. The other
+Learned Words only count how often Sugu's first suggestion was accepted.
+_Avoid_: correction, favorite
+
+**Chosen Over**:
+What Sugu offered first when the user last picked a word instead.
+_Avoid_: mistake, wrong word
 
 **Learned Phrase**:
 A run of two to five characters from the user's commits, with the text Sugu

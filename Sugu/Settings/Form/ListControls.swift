@@ -166,6 +166,7 @@ func textCell(_ value: String, in table: NSTableView, secondary: Bool = false) -
         cell.identifier = identifier
         let text = NSTextField(labelWithString: "")
         text.lineBreakMode = .byTruncatingTail
+        text.allowsExpansionToolTips = true
         text.translatesAutoresizingMaskIntoConstraints = false
         if secondary { text.textColor = .secondaryLabelColor }
         cell.addSubview(text)

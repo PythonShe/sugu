@@ -7,6 +7,9 @@ final class LearningPane: SettingsPane, NSTableViewDataSource, NSTableViewDelega
     private let wordsEditor = TableEditor(height: 200)
     private let appsEditor = TableEditor(height: 96)
     private let search = NSSearchField()
+    /// Whether the list has every word stored, or only those the user had
+    /// a hand in (`LearnedWord.isUsersChoice`).
+    private var showsEverything = false
     private var words: [LearnedWord] = []
     private var noLearnApps: [String] = []
     private let dates = RelativeDateTimeFormatter()
@@ -39,20 +42,31 @@ final class LearningPane: SettingsPane, NSTableViewDataSource, NSTableViewDelega
         form.gap()
         search.placeholderString = String(localized: "Search")
         search.delegate = self
+        search.setAccessibilityLabel(String(localized: "Search"))
+        let filter = NSPopUpButton(frame: .zero, pullsDown: false)
+        filter.addItems(withTitles: [String(localized: "New Words and Choices"), String(localized: "Everything")])
+        filter.setContentHuggingPriority(.required, for: .horizontal)
+        form.bind(filter) { [weak self] control in
+            self?.showsEverything = (control as? NSPopUpButton)?.indexOfSelectedItem == 1
+            self?.reloadWords()
+        }
 
         let table = wordsEditor.table
-        wordsEditor.addColumn("text", title: String(localized: "Word"), width: 140, sortKey: "text")
-        wordsEditor.addColumn("reading", title: String(localized: "Reading"), width: 110, sortKey: "reading")
-        wordsEditor.addColumn("mode", title: String(localized: "Mode"), width: 70, sortKey: "mode")
-        wordsEditor.addColumn("count", title: String(localized: "Uses"), width: 45, sortKey: "count")
-        wordsEditor.addColumn("lastUsed", title: String(localized: "Last Used"), width: 110, sortKey: "lastUsed")
-        wordsEditor.addColumn("pinned", title: String(localized: "Pinned"), width: 45, sortKey: "pinned")
+        // Seven columns fit only with less space between them.
+        table.intercellSpacing.width = 6
+        wordsEditor.addColumn("text", title: String(localized: "Word"), width: 78, sortKey: "text")
+        wordsEditor.addColumn("chosenOver", title: String(localized: "Chosen Over"), width: 80, sortKey: "chosenOver")
+        wordsEditor.addColumn("reading", title: String(localized: "Reading"), width: 66, sortKey: "reading")
+        wordsEditor.addColumn("mode", title: String(localized: "Mode"), width: 69, sortKey: "mode")
+        wordsEditor.addColumn("count", title: String(localized: "Uses"), width: 32, sortKey: "count")
+        wordsEditor.addColumn("lastUsed", title: String(localized: "Last Used"), width: 86, sortKey: "lastUsed")
+        wordsEditor.addColumn("pinned", title: String(localized: "Pinned"), width: 39, sortKey: "pinned")
         table.sortDescriptors = [NSSortDescriptor(key: "lastUsed", ascending: false)]
         table.dataSource = self
         table.delegate = self
         wordsEditor.onAdd = { [weak self] in self?.addWord() }
         wordsEditor.onRemove = { [weak self] in self?.deleteSelectedWords() }
-        form.table(String(localized: "Words:"), wordsEditor, accessory: search)
+        form.table(String(localized: "Words:"), wordsEditor, accessory: NSStackView(views: [filter, search]))
 
         let forget = form.makeButton(String(localized: "Forget Last Hour…")) { [weak self] in
             self?.confirm(String(localized: "Forget what was learned in the last hour?"), action: String(localized: "Forget"), destructive: true) {
@@ -87,6 +101,7 @@ final class LearningPane: SettingsPane, NSTableViewDataSource, NSTableViewDelega
 
         if !model.hasStore {
             wordsEditor.setEnabled(false)
+            filter.isEnabled = false
             search.isEnabled = false
             forget.isEnabled = false
             deleteAll.isEnabled = false
@@ -107,13 +122,15 @@ final class LearningPane: SettingsPane, NSTableViewDataSource, NSTableViewDelega
 
     private func reloadWords() {
         let query = search.stringValue.trimmingCharacters(in: .whitespaces)
-        var visible = query.isEmpty ? model.words : model.words.filter {
+        let listed = showsEverything ? model.words : model.words.filter(\.isUsersChoice)
+        var visible = query.isEmpty ? listed : listed.filter {
             $0.shown.localizedCaseInsensitiveContains(query) || $0.text.localizedCaseInsensitiveContains(query) || $0.reading.localizedCaseInsensitiveContains(query) || $0.shownReading.contains(query)
         }
         if let sort = wordsEditor.table.sortDescriptors.first, let key = sort.key {
             func less(_ lhs: LearnedWord, _ rhs: LearnedWord) -> Bool {
                 switch key {
                 case "text": lhs.shown.localizedStandardCompare(rhs.shown) == .orderedAscending
+                case "chosenOver": (lhs.chosenOver ?? "").localizedStandardCompare(rhs.chosenOver ?? "") == .orderedAscending
                 case "reading": lhs.reading < rhs.reading
                 case "mode": lhs.mode.rawValue < rhs.mode.rawValue
                 case "count": lhs.count < rhs.count
@@ -179,6 +196,7 @@ final class LearningPane: SettingsPane, NSTableViewDataSource, NSTableViewDelega
         let word = words[row]
         switch tableColumn?.identifier.rawValue {
         case "text": return textCell(word.shown, in: tableView)
+        case "chosenOver": return textCell(word.chosenOver ?? "", in: tableView, secondary: true)
         case "reading": return textCell(word.shownReading, in: tableView, secondary: true)
         case "mode": return textCell(word.mode.localizedName, in: tableView, secondary: true)
         case "count": return textCell(word.count.formatted(), in: tableView, secondary: true)
