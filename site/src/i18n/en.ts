@@ -11,7 +11,7 @@ export default {
     features: [
       { title: 'One input source. Three languages.', body: 'Move between Chinese, Japanese and English with Shift, Caps Lock, or the かな and 英数 keys.' },
       { title: 'Chinese, your way', body: 'Sugu’s own engine reads the whole sentence, not just the word. Full pinyin, shuangpin, fuzzy pinyin or Zhuyin, Simplified or Traditional.' },
-      { title: 'Japanese, your way', body: 'Romaji or kana input, clause-by-clause or live conversion, with predictions that keep up and forgive typos.' },
+      { title: 'Japanese, your way', body: 'Romaji or kana input, clause-by-clause or live conversion, with predictions that keep up and forgive typos. Space converts, or takes the first candidate if you prefer.' },
       { title: 'Learns how you write', body: 'The words and phrases you use most come first. Pick out a name once, and Sugu remembers it. Search, pin or remove anything it has learned, or forget the last hour.' },
       { title: 'Private by design', body: 'No account. No analytics. What you type never leaves your Mac, and Apple’s on-device model, if you turn it on, runs there too.' },
       { title: 'Bring your own words', body: 'Import your dictionary from Google Japanese Input, Microsoft IME, ATOK, Sogou, RIME or macOS text replacements.' },
