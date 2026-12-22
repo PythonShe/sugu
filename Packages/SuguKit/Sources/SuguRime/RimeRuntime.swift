@@ -69,6 +69,15 @@ public final class RimeRuntime {
         isStale = true
     }
 
+    /// Ends librime's sessions, which lets go of its dictionaries, while
+    /// another engine is in use; the next `prepare` checks the build again.
+    public func close() {
+        isStale = true
+        guard isInitialized, deployment == nil else { return }
+        api.cleanup_all_sessions?()
+        deployments += 1
+    }
+
     /// True once a deployment succeeded and none is running.
     public var isReady: Bool { isInitialized && deployment == nil && schema != nil && !isStale }
 

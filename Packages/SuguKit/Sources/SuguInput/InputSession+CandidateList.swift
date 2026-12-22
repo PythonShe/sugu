@@ -19,12 +19,21 @@ extension InputSession {
             setHighlight(target * list.pageSize)
         } else {
             list.page = target
+            loadCandidates()
             publish()
         }
     }
 
+    /// An engine that holds candidates back adds them while a page is left.
+    private func loadCandidates() {
+        guard let engine = active, (list.page + 2) * list.pageSize > list.candidates.count,
+              engine.loadCandidates(upTo: engine.state.candidates.count) else { return }
+        list.candidates = assembled(engine.state)
+    }
+
     private func setHighlight(_ index: Int) {
         list.setHighlight(index)
+        loadCandidates()
         if let engine = active, engine.state.phase == .converting, let engineIndex = list.candidates[index].engineIndex {
             engine.highlight(engineIndex)
             // The focused clause text follows the highlight.
@@ -59,11 +68,13 @@ extension InputSession {
     }
 
     private func assembled(_ state: CompositionState) -> [Candidate] {
+        let readsContext = active?.traits.readsContext ?? false
         let candidates = assembler.assemble(.init(
             mode: mode,
             includesSuguCandidates: active?.traits.takesSuguCandidates ?? false,
             state: state,
-            context: preferences.leftContextRanking ? context : "",
+            context: preferences.leftContextRanking && !readsContext ? context : "",
+            ranksLearnedWords: readsContext,
             vocabulary: preferences.leftContextRanking && preferences.documentVocabulary ? vocabulary : "",
             pageSize: list.pageSize,
             chineseScript: chineseScript,

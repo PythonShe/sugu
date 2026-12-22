@@ -71,19 +71,35 @@ public final class PersonalNGrams {
     /// Uses of a context at which its counts take half of `maximumWeight`.
     static let halfWeightUses: Float = 1
 
-    /// The user's probability of `scalar` after `context`, from the longest
-    /// context they typed, and the weight it carries: more for a context
-    /// typed more often. Nil when the user never typed any of it.
-    func estimate(of scalar: UInt32, after context: [UInt32]) -> (probability: Float, weight: Float)? {
+    /// What the user typed after a context: the longest end of it they
+    /// typed before, and the weight that carries, more for one typed more
+    /// often.
+    public struct History {
+        fileprivate var context: ArraySlice<UInt32>
+        fileprivate var uses: Float
+        public var weight: Float
+    }
+
+    /// Nil when the user never typed any of `context`.
+    public func history(after context: [UInt32]) -> History? {
         for length in stride(from: min(context.count, order - 1), through: 1, by: -1) {
-            let history = context[(context.count - length)...]
-            guard let total = totals[CharacterLanguageModel.hash(history)] else { continue }
-            let count = counts[CharacterLanguageModel.hash(history, then: scalar)] ?? 0
+            let end = context[(context.count - length)...]
+            guard let total = totals[CharacterLanguageModel.hash(end)] else { continue }
             let uses = Float(total)
-            let weight = Self.maximumWeight * uses / (uses + Self.halfWeightUses)
-            return (Float(count) / uses, weight)
+            return History(context: end, uses: uses, weight: Self.maximumWeight * uses / (uses + Self.halfWeightUses))
         }
         return nil
+    }
+
+    /// The share of a history's uses that went on with `scalar`.
+    public func probability(of scalar: UInt32, in history: History) -> Float {
+        Float(counts[CharacterLanguageModel.hash(history.context, then: scalar)] ?? 0) / history.uses
+    }
+
+    /// The user's probability of `scalar` after `context`, and the weight
+    /// it carries. Nil when the user never typed any of the context.
+    func estimate(of scalar: UInt32, after context: [UInt32]) -> (probability: Float, weight: Float)? {
+        history(after: context).map { (probability(of: scalar, in: $0), $0.weight) }
     }
 }
 

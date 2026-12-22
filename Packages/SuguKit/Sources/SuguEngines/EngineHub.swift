@@ -1,6 +1,7 @@
 import Foundation
 import os
 import SuguAzooKey
+import SuguChinese
 import SuguCore
 import SuguInput
 import SuguLearning
@@ -16,6 +17,9 @@ public final class EngineHub: EngineSource {
     public let version: String
     private let store: LearnedStore?
     private var preferences: Preferences
+    /// Sugu's own Chinese engine. librime below is set up only while it is
+    /// the one chosen, or this one's data is missing.
+    private let own: SuguChineseHost
     private let runtime: RimeRuntime
     private var chinese: (any ChineseEngine)?
     private var japanese: AzooKeyEngine?
@@ -60,9 +64,9 @@ public final class EngineHub: EngineSource {
     /// the wait after another failure (`sessionFailed`).
     private var sessionRetry: (at: ContinuousClock.Instant, wait: Duration)?
     public var onEngineReady: ((InputMode) -> Void)?
-    /// After a crash loop (`recoverFromCrashLoop`): Chinese without the
-    /// grammar model and Japanese without Zenzai, until the run has lasted
-    /// `recoveryLength`.
+    /// After a crash loop (`recoverFromCrashLoop`): Chinese without its
+    /// language model or librime's grammar model, and Japanese without
+    /// Zenzai, until the run has lasted `recoveryLength`.
     public private(set) var isRecovering = false
     static let recoveryLength = Duration.seconds(120)
     private var chineseScript: ChineseScript
@@ -78,9 +82,18 @@ public final class EngineHub: EngineSource {
         self.chineseWordsDelay = chineseWordsDelay
         self.chineseScript = preferences.chineseScript
         self.runtime = RimeRuntime(directories: .init(shared: locations.rimeShared, user: locations.rimeUser))
+        self.own = SuguChineseHost(locations: locations, configuration: Self.ownConfiguration(preferences, isRecovering: false), script: preferences.chineseScript)
         // Chinese words and n-grams are stored in Simplified, the script
         // of librime's dictionary and the respeller (D-094).
         store?.chineseForms = self
+        own.convert = { [weak self] in self?.converter(for: $1)?.convert($0) ?? $0 }
+        own.learnedWords = { [weak self] codes in self?.learnedWords(readAs: codes) ?? [] }
+        own.personal = personalNGrams(for: .chinese)
+        own.onReady = { [weak self] in
+            guard let self, usesOwnEngine || own.error != nil else { return }
+            // Without its data Chinese goes on with librime.
+            if own.error != nil { warmUp(.chinese) } else { onEngineReady?(.chinese) }
+        }
         // Brings the file in line with the store from launch.
         updateChineseWords()
     }
@@ -89,6 +102,9 @@ public final class EngineHub: EngineSource {
 
     public func engine(for mode: InputMode) -> (any CompositionEngine)? {
         switch mode {
+        case .chinese where usesOwnEngine:
+            if own.engine == nil { own.prepare() }
+            return own.engine
         case .chinese:
             guard runtime.isReady, !deploying else { warmUp(.chinese); return nil }
             if let chinese {
@@ -99,10 +115,7 @@ public final class EngineHub: EngineSource {
             let engine: any ChineseEngine
             if runtime.schema?.keyboard == .zhuyin {
                 let zhuyin = ZhuyinEngine(runtime: runtime, script: chineseScript)
-                zhuyin.learnedWords = { [weak self] codes in
-                    guard let self, let store else { return [] }
-                    return store.lookup(codes, mode: .chinese).map { store.text(of: $0, in: self.chineseScript) }
-                }
+                zhuyin.learnedWords = { [weak self] codes in self?.learnedWords(readAs: codes) ?? [] }
                 engine = zhuyin
             } else {
                 engine = RimeEngine(runtime: runtime, script: chineseScript)
@@ -129,6 +142,15 @@ public final class EngineHub: EngineSource {
         }
     }
 
+    /// Whether Chinese is converted by Sugu's own engine.
+    private var usesOwnEngine: Bool { preferences.chineseEngine == .sugu && own.error == nil }
+
+    /// The user's words for Zhuyin codes, in the script in use.
+    private func learnedWords(readAs codes: String) -> [String] {
+        guard let store else { return [] }
+        return store.lookup(codes, mode: .chinese).map { store.text(of: $0, in: chineseScript) }
+    }
+
     /// Refreshes AzooKey's user words once per run-loop turn, however many
     /// changes arrive (a commit both notifies the store and calls this).
     public func learnedWordsDidChange() {
@@ -151,8 +173,9 @@ public final class EngineHub: EngineSource {
         guard script != chineseScript else { return }
         chineseScript = script
         chinese?.setScript(script)
+        own.setScript(script)
         // Opened at focus rather than on the first keystroke.
-        if chinese != nil { _ = converter(for: script) }
+        if chinese != nil || own.engine != nil { _ = converter(for: script) }
     }
 
     public private(set) lazy var foreignWords: ForeignWords? = ForeignWords(lexicon: locations.lexicon, download: locations.loanwordDictionary)
@@ -163,6 +186,7 @@ public final class EngineHub: EngineSource {
 
     public func pinyin(of text: String) -> String? {
         let simplified = converter(for: .simplified)?.convert(text) ?? text
+        if let reading = own.reading(of: simplified) { return reading.map(\.name).joined() }
         guard let wordList = try? Data(contentsOf: locations.lexicon.appendingPathComponent(Lexicon.pinyinWordsFile), options: .mappedIfSafe) else { return nil }
         return ChineseReadings.syllables(of: simplified, wordList: wordList)?.joined()
     }
@@ -172,11 +196,17 @@ public final class EngineHub: EngineSource {
     /// word. Reads the word list for this alone.
     public func chineseReading(of text: String) -> String? {
         let simplified = converter(for: .simplified)?.convert(text) ?? text
+        if usesOwnEngine {
+            guard let reading = own.reading(of: simplified) else { return nil }
+            if preferences.chineseKeyboard == .zhuyin { return reading.map { "\($0.name)\($0.tone)" }.joined() }
+            return WordLexicon.keys(typing: reading.map(\.name), scheme: preferences.pinyinScheme)
+        }
         guard let wordList = try? Data(contentsOf: locations.lexicon.appendingPathComponent(Lexicon.pinyinWordsFile), options: .mappedIfSafe),
               let syllables = ChineseReadings.syllables(of: simplified, wordList: wordList) else { return nil }
         // The word list has no tones; librime's characters give them.
         if preferences.chineseKeyboard == .zhuyin {
-            return (chinese as? ZhuyinEngine)?.codes(typing: text, readAs: syllables)
+            guard let zhuyin = chinese as? ZhuyinEngine, zhuyin.state.isEmpty else { return nil }
+            return (zhuyin.converter as? RimeZhuyinConverter)?.codes(typing: text, readAs: syllables)
         }
         let schema = schema
         let decoder = decoders.flatMap { $0.schema == schema ? $0.scheme : nil } ?? Self.makeDecoders(for: schema, locations: locations)?.1
@@ -185,9 +215,8 @@ public final class EngineHub: EngineSource {
 
     private func converter(for script: ChineseScript) -> ScriptConverter? {
         if let converter = scriptConverters[script] { return converter }
-        let openCC = locations.rimeShared.appendingPathComponent("opencc")
-        // Not kept when it fails: the tables appear once librime is set up.
-        let converter = ScriptConverter.toScript(script, openCC: openCC)
+        // Not kept when it fails, to be tried again.
+        let converter = ScriptConverter.toScript(script, openCC: locations.openCC)
         scriptConverters[script] = converter
         return converter
     }
@@ -199,7 +228,7 @@ public final class EngineHub: EngineSource {
     /// rather than on a keystroke.
     public func prepare(_ mode: InputMode) {
         switch mode {
-        case .chinese: warmUp(.chinese)
+        case .chinese: if usesOwnEngine { own.prepare() } else { warmUp(.chinese) }
         case .japanese: _ = engine(for: .japanese)
         case .english: break
         }
@@ -209,7 +238,7 @@ public final class EngineHub: EngineSource {
     /// ready by the first keystroke.
     private func warmUp(_ mode: InputMode) {
         let schema = schema
-        guard mode == .chinese, preparing == nil, !runtime.isReady || runtime.schema != schema else { return }
+        guard mode == .chinese, !usesOwnEngine, preparing == nil, !runtime.isReady || runtime.schema != schema else { return }
         if let retry, retry.schema == schema, ContinuousClock.now < retry.at { return }
         // A retry rebuilds from the bundled data, in case the build left
         // behind is what fails.
@@ -231,13 +260,13 @@ public final class EngineHub: EngineSource {
                     defer { deploying = false }
                     try await runtime.prepare(schema, version: version)
                 }
-                await loadChineseRespelling(for: schema)
+                if !usesOwnEngine { await loadChineseRespelling(for: schema) }
                 Log.engines.notice("Chinese ready in \(ContinuousClock.now - started, privacy: .public)\(rebuild ? " after a rebuild" : "", privacy: .public)")
                 chineseError = nil
                 retry = nil
                 // Settings that changed while deploying redeploy below; an
                 // engine on this schema would lose its session to that.
-                if runtime.schema == self.schema {
+                if runtime.schema == self.schema, !usesOwnEngine {
                     // Opening the session reads the user dictionary; done
                     // here, not on the first keystroke.
                     _ = engine(for: .chinese)
@@ -313,7 +342,7 @@ public final class EngineHub: EngineSource {
     }
 
     public func isFailing(_ mode: InputMode) -> Bool {
-        mode == .chinese && chineseError != nil
+        mode == .chinese && !usesOwnEngine && chineseError != nil
     }
 
     /// Tries a failed Chinese deployment again now, from a fresh build.
@@ -329,6 +358,7 @@ public final class EngineHub: EngineSource {
 
     /// Waits until the Chinese engine is deployed (for tools and tests).
     public func waitUntilReady() async {
+        if usesOwnEngine { await own.waitUntilReady() }
         warmUp(.chinese)
         while let task = preparing { await task.value }
     }
@@ -343,6 +373,16 @@ public final class EngineHub: EngineSource {
         guard let store else { return }
         chineseWordsUpdate?.cancel()
         let delay = delay ?? chineseWordsDelay
+        if usesOwnEngine {
+            own.setUserWords(Self.chineseUserWords(in: store), after: delay)
+            let previous = chineseWordsWrite
+            chineseWordsWrite = Task.detached(priority: .utility) { [directory = locations.rimeUser] in
+                _ = await previous?.value
+                RimeUserDictionary.remove(in: directory)
+                return ChineseWordsWrite()
+            }
+            return
+        }
         chineseWordsUpdate = Task { [weak self] in
             if delay > .zero { try? await Task.sleep(for: delay) }
             guard !Task.isCancelled, let self else { return }
@@ -373,6 +413,16 @@ public final class EngineHub: EngineSource {
         }
     }
 
+    private static func chineseUserWords(in store: LearnedStore) -> [UserWord] {
+        // Only the most used, should there be more than are worth reading
+        // again on every change.
+        let words = store.allWords(mode: .chinese), now = Date()
+        let best = words.count > mostChineseWords ? Array(words.map { ($0.score(at: now), $0) }.sorted { $0.0 > $1.0 }.prefix(mostChineseWords).map(\.1)) : words
+        return best.map { UserWord(reading: $0.reading, text: $0.text, uses: $0.count, isAdded: $0.pinned || $0.kind == .user) }
+    }
+
+    private static let mostChineseWords = 20_000
+
     private struct ChineseWordsWrite: Sendable {
         var decoders: (RimeSchema, PinyinDecoder, PinyinDecoder?)?
         var written = false
@@ -401,6 +451,7 @@ public final class EngineHub: EngineSource {
     /// Waits until both engines have the store's latest words (for tools
     /// and tests).
     public func waitForLearnedWords() async {
+        if usesOwnEngine { await own.waitUntilReady() }
         while let task = chineseWordsUpdate {
             await task.value
             if chineseWordsUpdate == task { break }
@@ -411,7 +462,7 @@ public final class EngineHub: EngineSource {
     public func apply(_ preferences: Preferences) {
         let previous = self.preferences
         self.preferences = preferences
-        redeployChinese()
+        applyToChinese(previous: previous)
         if let japanese, previous.kanaInput != preferences.kanaInput || previous.japanesePredictions != preferences.japanesePredictions
             || previous.liveConversion != preferences.liveConversion
             || previous.typoCorrection != preferences.typoCorrection || previous.phoneticRomaji != preferences.phoneticRomaji
@@ -428,7 +479,40 @@ public final class EngineHub: EngineSource {
         if previous.learnsPhrases != preferences.learnsPhrases {
             japanese?.languageModel?.personal = personalNGrams(for: .japanese)
             chineseRespelling?.respeller.model.personal = personalNGrams(for: .chinese)
+            own.personal = personalNGrams(for: .chinese)
         }
+    }
+
+    private func applyToChinese(previous: Preferences) {
+        own.apply(Self.ownConfiguration(preferences, isRecovering: isRecovering))
+        guard previous.chineseEngine != preferences.chineseEngine else { return redeployChinese() }
+        // The one no longer used gives its memory back.
+        if usesOwnEngine {
+            own.prepare()
+            closeRime()
+        } else {
+            own.unload()
+            warmUp(.chinese)
+        }
+        updateChineseWords(after: .zero)
+    }
+
+    /// Lets go of librime once nothing is being composed in it.
+    private func closeRime() {
+        let composing = chinese
+        chinese = nil
+        Task { [weak self] in
+            while let composing, !composing.state.isEmpty { try? await Task.sleep(for: .milliseconds(250)) }
+            while let task = self?.preparing { await task.value }
+            guard let self, usesOwnEngine else { return }
+            chineseRespelling = nil
+            decoders = nil
+            runtime.close()
+        }
+    }
+
+    private static func ownConfiguration(_ preferences: Preferences, isRecovering: Bool) -> SuguChineseHost.Configuration {
+        .init(keyboard: preferences.chineseKeyboard, scheme: preferences.pinyinScheme, fuzzy: preferences.fuzzyPinyin, usesModel: !isRecovering)
     }
 
     /// The user's n-grams for a mode's model, while they are used.
@@ -501,7 +585,7 @@ public final class EngineHub: EngineSource {
     /// librime's sessions, so one asked for during a composition (a
     /// download finishing) waits for it to end.
     private func redeployChinese() {
-        guard schema != runtime.schema || !runtime.isReady, runtime.schema != nil || preparing != nil else { return }
+        guard !usesOwnEngine, schema != runtime.schema || !runtime.isReady, runtime.schema != nil || preparing != nil else { return }
         if let chinese, !chinese.state.isEmpty {
             guard pendingRedeploy == nil else { return }
             pendingRedeploy = Task { [weak self] in
@@ -524,12 +608,14 @@ public final class EngineHub: EngineSource {
     public func recoverFromCrashLoop() {
         Log.engines.fault("Started several times within a minute; recovering")
         isRecovering = true
+        own.apply(Self.ownConfiguration(preferences, isRecovering: true))
         runtime.discardBuild()
         Task { [weak self] in
             try? await Task.sleep(for: Self.recoveryLength)
             guard let self else { return }
             Log.engines.notice("Recovered")
             isRecovering = false
+            own.apply(Self.ownConfiguration(preferences, isRecovering: false))
             redeployChinese()
             loadZenzai()
         }

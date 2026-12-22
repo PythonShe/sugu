@@ -74,13 +74,17 @@ final class FakeEngine: CompositionEngine {
     /// Readings whose first candidate covers only their start, as librime
     /// selects a phrase for the first syllables and keeps composing.
     var partial: [String: (consumed: Int, text: String)] = [:]
+    /// Ranks by the context itself, as Sugu's Chinese engine does.
+    var readsContext = false
+    /// Candidates shown until more are asked for.
+    var shownCandidates = Int.max
     /// Takes every printable key, as AzooKey does in kana input.
     var acceptsSymbols = false
     private var input = ""
     private var selected = ""
     private var converting = false
     private var highlighted = 0
-    var traits: EngineTraits { EngineTraits(composition: converts ? .staged : .live, learnsCommits: true, takesSuguCandidates: true) }
+    var traits: EngineTraits { EngineTraits(composition: converts ? .staged : .live, learnsCommits: true, takesSuguCandidates: true, readsContext: readsContext) }
     private(set) var state = CompositionState.empty
 
     init(table: [String: [String]], converts: Bool = false) {
@@ -113,6 +117,12 @@ final class FakeEngine: CompositionEngine {
     }
     func cancelConversion() { converting = false; refresh() }
     func highlight(_ index: Int) { highlighted = index; refresh() }
+    func loadCandidates(upTo index: Int) -> Bool {
+        guard index >= state.candidates.count, state.candidates.count < table[input]?.count ?? 0 else { return false }
+        shownCandidates *= 2
+        refresh()
+        return true
+    }
     func select(_ index: Int) -> SelectionResult {
         if index == 0, let split = partial[input] {
             selected += split.text
@@ -156,7 +166,7 @@ final class FakeEngine: CompositionEngine {
         state = CompositionState(
             segments: [CompositionSegment(shown, role: converting ? .focused : .input)],
             caret: shown.count - (converting ? 0 : caretFromEnd),
-            candidates: words.enumerated().map { Candidate(text: $1, source: .engine(index: $0), name: properNouns.contains($1) ? .place : nil) },
+            candidates: words.prefix(shownCandidates).enumerated().map { Candidate(text: $1, source: .engine(index: $0), name: properNouns.contains($1) ? .place : nil) },
             highlightedIndex: converting ? highlighted : nil,
             phase: converting ? .converting : .composing,
             reading: input

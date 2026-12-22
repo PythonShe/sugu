@@ -1,7 +1,8 @@
 #!/bin/bash
-# Compiles the bundled data into Data/: prebuilt librime tables and config
-# (Data/Rime), word lists and foreign-word data (Data/Lexicon) and character
-# language models (Data/LM). Needs build-librime.sh and fetch-data.sh to have
+# Compiles the bundled data into Data/: the Chinese engine's dictionary and
+# model (Data/Chinese), prebuilt librime tables and config (Data/Rime), word
+# lists and foreign-word data (Data/Lexicon) and character language models
+# (Data/LM). Needs build-librime.sh and fetch-data.sh to have
 # run.
 set -euo pipefail
 
@@ -13,6 +14,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 [[ -d "$ROOT/.vendor/tatoeba" ]] || { echo "Missing .vendor/tatoeba: run scripts/fetch-data.sh first." >&2; exit 1; }
 [[ -d "$ROOT/.vendor/cldr" ]] || { echo "Missing .vendor/cldr: run scripts/fetch-data.sh first." >&2; exit 1; }
 [[ -d "$ROOT/.vendor/unidic" ]] || { echo "Missing .vendor/unidic: run scripts/fetch-data.sh first." >&2; exit 1; }
+[[ -d "$ROOT/.vendor/chinese-model" ]] || { echo "Missing .vendor/chinese-model: run scripts/fetch-data.sh first." >&2; exit 1; }
 [[ -d "$ROOT/.vendor/cldr-names" ]] || { echo "Missing .vendor/cldr-names: run scripts/fetch-data.sh first." >&2; exit 1; }
 
 swift build --package-path "$ROOT/Packages/SuguKit" -c release --product sugu-tool
@@ -24,6 +26,11 @@ TOOL="$(swift build --package-path "$ROOT/Packages/SuguKit" -c release --show-bi
   --cldr "$ROOT/.vendor/cldr" \
   --out "$ROOT/Data" \
   --version "$WANXIANG_REF"
+
+"$TOOL" build-chinese \
+  --wanxiang "$ROOT/.vendor/wanxiang" \
+  --model "$ROOT/.vendor/chinese-model" \
+  --out "$ROOT/Data/Chinese"
 
 # Bench sentences are left out, so the bench measures unseen text.
 CORPUS="$(mktemp)"

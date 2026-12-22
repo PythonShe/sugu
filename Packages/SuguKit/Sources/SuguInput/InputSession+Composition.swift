@@ -247,7 +247,7 @@ extension InputSession {
     /// learned after, while those are learned.
     private func withContext(_ commit: Commit) -> Commit {
         var commit = commit
-        commit.context = preferences.learnsPhrases ? typedBefore : nil
+        commit.context = preferences.learnsPhrases ? String(typedBefore.suffix(Self.learnedContextLimit)) : nil
         return commit
     }
 

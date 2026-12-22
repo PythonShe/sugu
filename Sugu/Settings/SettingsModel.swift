@@ -135,7 +135,7 @@ final class SettingsModel {
 
     // MARK: Engines
 
-    var chineseFailed: Bool { environment.engines.chineseError != nil }
+    var chineseFailed: Bool { environment.engines.isFailing(.chinese) }
     func retryChinese() { environment.engines.retryChinese() }
 
     // MARK: Downloads

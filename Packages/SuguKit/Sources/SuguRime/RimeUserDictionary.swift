@@ -104,6 +104,12 @@ public enum RimeUserDictionary {
         return true
     }
 
+    /// Removes the file while librime is not in use, so words the user
+    /// deletes do not stay in it.
+    public static func remove(in userDirectory: URL) {
+        try? FileManager.default.removeItem(at: file(in: userDirectory))
+    }
+
     /// Creates an empty table when there is none: librime opens the user
     /// dictionary with each session, and a missing file would send it to
     /// recover a database it does not own.

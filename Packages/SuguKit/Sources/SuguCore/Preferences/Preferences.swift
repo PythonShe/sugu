@@ -17,6 +17,7 @@ public struct Preferences: Codable, Sendable, Equatable {
     public var documentVocabulary = false
 
     // MARK: Chinese
+    public var chineseEngine: ChineseEngineKind = .sugu
     public var chineseKeyboard: ChineseKeyboard = .pinyin
     public var zhuyinLayout: ZhuyinLayout = .standard
     public var pinyinScheme: PinyinScheme = .fullPinyin
@@ -104,6 +105,7 @@ public struct Preferences: Codable, Sendable, Equatable {
         load(.pauseGatedWindow, into: &pauseGatedWindow)
         load(.leftContextRanking, into: &leftContextRanking)
         load(.documentVocabulary, into: &documentVocabulary)
+        load(.chineseEngine, into: &chineseEngine)
         load(.chineseKeyboard, into: &chineseKeyboard)
         load(.zhuyinLayout, into: &zhuyinLayout)
         load(.pinyinScheme, into: &pinyinScheme)
@@ -224,7 +226,14 @@ public enum CandidateLayout: String, Codable, Sendable, CaseIterable {
     case horizontal
 }
 
-/// The Chinese dictionary: the bundled one, or rime-ice when the user has
+/// What converts Chinese: Sugu's own engine, or librime, which the grammar
+/// model and rime-ice belong to.
+public enum ChineseEngineKind: String, Codable, Sendable, CaseIterable {
+    case sugu
+    case rime
+}
+
+/// librime's dictionary: the bundled one, or rime-ice when the user has
 /// downloaded it (GPL-3.0, so never bundled).
 public enum ChineseDictionary: String, Codable, Sendable, CaseIterable {
     case wanxiang

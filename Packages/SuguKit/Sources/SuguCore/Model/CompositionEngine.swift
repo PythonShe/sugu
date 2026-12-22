@@ -68,12 +68,16 @@ public struct EngineTraits: Sendable, Equatable {
     /// The composition stands for text already in the document (a selection
     /// being translated): Esc puts it back as it was.
     public var revisesText: Bool
+    /// The engine's own order already takes in the text before the
+    /// composition and the words the user chose before.
+    public var readsContext: Bool
 
-    public init(composition: Composition, learnsCommits: Bool, takesSuguCandidates: Bool, revisesText: Bool = false) {
+    public init(composition: Composition, learnsCommits: Bool, takesSuguCandidates: Bool, revisesText: Bool = false, readsContext: Bool = false) {
         self.composition = composition
         self.learnsCommits = learnsCommits
         self.takesSuguCandidates = takesSuguCandidates
         self.revisesText = revisesText
+        self.readsContext = readsContext
     }
 }
 
@@ -98,6 +102,9 @@ public protocol CompositionEngine: AnyObject {
     /// Leaves the converting phase, back to plain input.
     func cancelConversion()
     func highlight(_ index: Int)
+    /// Adds candidates to the end of the list until it holds the one at
+    /// `index`; false when there are no more.
+    func loadCandidates(upTo index: Int) -> Bool
     func select(_ index: Int) -> SelectionResult
     /// Moves the focus to the neighboring clause (Japanese).
     func moveFocus(forward: Bool)
@@ -125,6 +132,7 @@ public protocol CompositionEngine: AnyObject {
 }
 
 extension CompositionEngine {
+    public func loadCandidates(upTo index: Int) -> Bool { false }
     public func clearPending() -> Bool { false }
     public func takeOverflow() -> Commit? { nil }
     public func insertLiteral(_ text: String) -> Bool { false }

@@ -8,6 +8,8 @@ let arguments = Array(CommandLine.arguments.dropFirst())
 let usage = """
 usage: sugu-tool build-data --wanxiang <dir> --opencc <dir> --cldr <dir> --out <dir> [--version <v>]
        sugu-tool build-lm --corpus <file> --out <file> [--opencc <dir>] [--exclude <bench.tsv>]...
+       sugu-tool build-chinese --wanxiang <dir> --model <dir> --out <dir>
+       sugu-tool convert-chinese --data <dir> --input <tsv> [--typing] [--fuzzy <pairs>] [--shard <n> --shards <n>] [--settings <beam,read,word weight>]
        sugu-tool build-loanwords --unidic <lex.csv> --cldr <dir> --wikidata <tsv> --out <dir> [--exclude-from-training <file>] [--min-trigram <n>]
        sugu-tool build-loanword-download --jmdict <xml> --wiktionary <jsonl> --unidic <lex.csv> --out <file>
        sugu-tool check-guesser --model <file> --pairs <tsv> [--show <n>]
@@ -40,6 +42,15 @@ do {
         let excluded = arguments.indices.filter { arguments[$0] == "--exclude" && $0 + 1 < arguments.count }.map { URL(fileURLWithPath: arguments[$0 + 1]) }
         try BuildLanguageModel.run(corpus: URL(fileURLWithPath: corpus), output: URL(fileURLWithPath: out), excluding: excluded,
                                    openCC: option("--opencc").map { URL(fileURLWithPath: $0) })
+    case "build-chinese":
+        guard let wanxiang = option("--wanxiang"), let model = option("--model"), let out = option("--out") else { fail(usage) }
+        try BuildChinese.run(wanxiang: URL(fileURLWithPath: wanxiang), model: URL(fileURLWithPath: model), output: URL(fileURLWithPath: out))
+    case "convert-chinese":
+        guard let data = option("--data"), let input = option("--input") else { fail(usage) }
+        let settings = option("--settings").map { $0.split(separator: ",").compactMap { Float($0) } }
+        try ConvertChinese.run(data: URL(fileURLWithPath: data), input: URL(fileURLWithPath: input), typing: arguments.contains("--typing"),
+                               shard: option("--shard").flatMap(Int.init) ?? 0, shards: option("--shards").flatMap(Int.init) ?? 1,
+                               fuzzy: Set((option("--fuzzy") ?? "").split(separator: ",").compactMap { FuzzyPinyin(rawValue: String($0)) }), settings: settings)
     case "build-loanwords":
         guard let uniDic = option("--unidic"), let cldr = option("--cldr"), let wikidata = option("--wikidata"), let out = option("--out") else { fail(usage) }
         try await BuildLoanwords.run(

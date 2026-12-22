@@ -125,8 +125,10 @@ public final class InputSession {
     /// `typedBeforeLimit` characters. Some hosts report the field late, so
     /// this is trusted over reading it; empty once the caret may have moved.
     var typedBefore = ""
-    /// As much as the language models condition on.
-    static let typedBeforeLimit = 4
+    /// As much as the Chinese engine reads of the context.
+    static let typedBeforeLimit = 48
+    /// As much of it as n-grams are learned after.
+    static let learnedContextLimit = 4
     /// The character just before the caret when Sugu knows it.
     var lastTyped: Character? { typedBefore.last }
     /// Apple's language models (ADR 0004); nil where unavailable.

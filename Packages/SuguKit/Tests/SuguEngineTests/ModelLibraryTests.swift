@@ -11,6 +11,7 @@ private final class StubHost: ModelHost {
 
     init(root: URL) {
         locations = EngineHub.Locations(
+            chinese: root.appendingPathComponent("chinese"),
             rimeShared: root.appendingPathComponent("shared"),
             rimeUser: root.appendingPathComponent("user"),
             azooKey: root.appendingPathComponent("azookey"),

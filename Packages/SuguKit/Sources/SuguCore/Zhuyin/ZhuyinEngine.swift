@@ -1,56 +1,63 @@
-import SuguCore
+/// Makes text of syllables for `ZhuyinEngine`. A syllable is given as its
+/// code, pinyin with the tone (`ni3`); text is in the script in use.
+@MainActor
+public protocol ZhuyinConverter: AnyObject {
+    var script: ChineseScript { get set }
+    /// Gets ready ahead of the first key; false when it cannot convert.
+    func open() -> Bool
+    /// Reads the user's words again.
+    func reloadUserWords() -> Bool
+    /// Whether any character is read so.
+    func reads(_ code: String) -> Bool
+    /// The syllables as a sentence that follows `context`; nil when one of
+    /// them is none.
+    func sentence(for codes: [String], after context: String) -> String?
+    /// The words that are read exactly so, best first; empty when only a
+    /// sentence is.
+    func words(for codes: [String], after context: String) -> [String]
+    /// The composition is over.
+    func finish()
+}
 
 /// Chinese typed in Zhuyin, composed as Taiwanese
 /// input methods compose (D-073): each syllable ends with its tone, the
 /// sentence stays converted as it grows, and choosing a word at the caret
-/// fixes it while librime converts the rest around it. librime reads each
-/// syllable as pinyin with its tone (`ni3`) and never sees Bopomofo.
+/// fixes it while the converter converts the rest around it.
 @MainActor
 public final class ZhuyinEngine: CompositionEngine {
     public let traits = EngineTraits(composition: .sentence, learnsCommits: true, takesSuguCandidates: false)
     public private(set) var state = CompositionState.empty
 
-    private let session: RimeSession
+    public let converter: any ZhuyinConverter
     /// The toned syllables typed, and the text shown for each: one
-    /// character as a rule, all of a word on its first syllable when
-    /// librime's text does not split one per syllable.
+    /// character as a rule, all of a word on its first syllable when the
+    /// text does not split one per syllable.
     private var syllables: [Zhuyin.Syllable] = []
     private var texts: [String] = []
     /// Text typed as is, by position, where `syllables` has an empty
     /// syllable: punctuation and Latin letters stay in the sentence and
-    /// split it into runs librime converts apart.
+    /// split it into runs converted apart.
     private var literals: [String?] = []
     /// The syllable being typed, before the caret's syllable.
     private var pending = Zhuyin.Syllable()
     /// Position among the syllables.
     private var caret = 0
-    /// Words the user chose, by the syllables they cover; librime
-    /// converts only the runs between them.
+    /// Words the user chose, by the syllables they cover; only the runs
+    /// between them are converted.
     private var fixed: [Fixed] = []
     /// The words offered at the caret while the candidate window is open,
     /// with the syllables each covers.
     private var choices: [Fixed] = []
     private var highlighted: Int?
-    /// librime's sentences by input, for the session: a choice or a new
-    /// syllable reconverts only the run it changed.
-    private var sentences = GenerationalCache<String, String>(limit: 512)
     /// The last commit's choices and literals, for a commit taken back.
     private var lastCommit: (reading: String, syllables: [Zhuyin.Syllable], literals: [String?], fixed: [Fixed])?
     /// The start of a sentence grown past `longestSentence`, let go of.
     private var overflow: Commit?
 
-    /// Tells words from librime's sentences and respells them as for
-    /// pinyin, where the characters that change are librime's under their
-    /// tones.
-    public var respelling: ChineseRespelling? {
-        didSet { respelled.removeAll() }
-    }
     /// The user's words for a reading in codes (`ni3hao3`), best first and
-    /// in the script in use: learned or added in Zhuyin, they lead
-    /// librime's words of their length at the caret.
+    /// in the script in use: learned or added in Zhuyin, they lead the
+    /// other words of their length at the caret.
     public var learnedWords: ((String) -> [String])?
-    /// Respelled sentences by input and the text before them.
-    private var respelled = GenerationalCache<String, String>(limit: 512)
     private var leftContext = ""
 
     private struct Fixed: Equatable {
@@ -61,35 +68,23 @@ public final class ZhuyinEngine: CompositionEngine {
     /// Longest word offered at the caret, in syllables.
     private static let longestChoice = 6
     /// Syllables a sentence holds before its start is committed, as in
-    /// McBopomofo; librime reconverts all of an unchosen run on each one.
+    /// McBopomofo; all of an unchosen run is converted again on each one.
     static let longestSentence = 20
-    private static let singleCharacterLimit = 120
-    private static let wordLimit = 20
 
-    public init(runtime: RimeRuntime, script: ChineseScript = .simplified) {
-        session = RimeSession(runtime: runtime, script: script)
+    public init(converter: any ZhuyinConverter) {
+        self.converter = converter
     }
 
-    /// Opens the librime session unless it is open, ahead of the first
-    /// key; false when librime cannot.
-    @discardableResult public func openSession() -> Bool {
-        session.open()
-    }
-
-    /// Reopens the session so librime reads the user dictionary again,
-    /// unless a composition is in progress; returns whether it reopened.
-    public func reloadUserDictionary() -> Bool {
-        guard state.isEmpty else { return false }
-        session.destroy()
-        sentences.removeAll()
-        return session.open()
+    /// Reads the user's words again, unless a composition is in progress;
+    /// returns whether it did.
+    public func reloadUserWords() -> Bool {
+        state.isEmpty && converter.reloadUserWords()
     }
 
     public func setScript(_ script: ChineseScript) {
-        guard script != session.script else { return }
-        session.script = script
-        sentences.removeAll()
-        // Chosen words are in the old script; librime chooses afresh.
+        guard script != converter.script else { return }
+        converter.script = script
+        // Chosen words are in the old script; the converter chooses afresh.
         fixed = []
         lastCommit = nil
         guard !syllables.isEmpty else { return }
@@ -109,7 +104,7 @@ public final class ZhuyinEngine: CompositionEngine {
     }
 
     public func insert(_ text: String) {
-        guard session.open() else { return }
+        guard converter.open() else { return }
         closeChoices()
         for character in text {
             if let symbol = Zhuyin.keyboard[character] {
@@ -121,12 +116,12 @@ public final class ZhuyinEngine: CompositionEngine {
         update()
     }
 
-    /// Ends the pending syllable with `tone` when librime knows it; one it
-    /// does not stays pending, as in the standard input methods.
+    /// Ends the pending syllable with `tone` when characters are read so;
+    /// otherwise it stays pending, as in the standard input methods.
     private func finishPending(_ tone: Zhuyin.Tone) {
         var syllable = pending
         syllable.tone = tone
-        guard let code = syllable.code, sentence(for: code) != nil else { return }
+        guard let code = syllable.code, converter.reads(code) else { return }
         pending = Zhuyin.Syllable()
         add(syllable, literal: nil)
     }
@@ -134,7 +129,7 @@ public final class ZhuyinEngine: CompositionEngine {
     /// Ends the pending syllable with the first tone, then keeps `text`;
     /// false when the pending syllable cannot end.
     public func insertLiteral(_ text: String) -> Bool {
-        guard !text.isEmpty, session.open() else { return false }
+        guard !text.isEmpty, converter.open() else { return false }
         closeChoices()
         if !pending.isEmpty { finishPending(.first) }
         guard pending.isEmpty else { return false }
@@ -155,13 +150,13 @@ public final class ZhuyinEngine: CompositionEngine {
         letGoOfStart()
     }
 
-    /// Gives the syllable at `index` another tone when librime knows it.
+    /// Gives the syllable at `index` another tone when characters are read so.
     private func retone(_ index: Int, _ tone: Zhuyin.Tone) {
         guard literals[index] == nil else { return }
         var syllable = syllables[index]
         guard syllable.tone != tone else { return }
         syllable.tone = tone
-        guard let code = syllable.code, sentence(for: code) != nil else { return }
+        guard let code = syllable.code, converter.reads(code) else { return }
         syllables[index] = syllable
         fixed.removeAll { $0.range.contains(index) }
         reconvert()
@@ -175,7 +170,7 @@ public final class ZhuyinEngine: CompositionEngine {
         if let word = fixed.first(where: { $0.range.lowerBound < cut && cut < $0.range.upperBound }) { cut = word.range.upperBound }
         guard cut <= caret else { return }
         let head = 0..<cut
-        // librime's guess, not yet the user's; only chosen words teach.
+        // A guess, not yet the user's; only chosen words teach.
         var commit = self.commit(of: head)
         commit.mayBeWord = false
         overflow = overflow.map { Commit(text: $0.text + commit.text, reading: $0.reading + commit.reading, clauses: $0.clauses + commit.clauses, mayBeWord: false) } ?? commit
@@ -326,7 +321,7 @@ public final class ZhuyinEngine: CompositionEngine {
     }
 
     public func clear() {
-        session.clearComposition()
+        converter.finish()
         overflow = nil
         syllables = []
         literals = []
@@ -343,7 +338,7 @@ public final class ZhuyinEngine: CompositionEngine {
     /// commit.
     public func restore(reading: String) {
         clear()
-        guard session.open() else { return }
+        guard converter.open() else { return }
         if let lastCommit, lastCommit.reading == reading {
             (syllables, literals, fixed) = (lastCommit.syllables, lastCommit.literals, lastCommit.fixed)
         } else {
@@ -361,97 +356,14 @@ public final class ZhuyinEngine: CompositionEngine {
         leftContext = text
     }
 
-    /// Codes that type `text`, read as toneless `syllables`, one per
-    /// character, with the tones librime has for its words: a word of two
-    /// or three characters takes the tones under which librime offers it
-    /// whole, its later characters perhaps in the neutral tone (谢谢 xie4
-    /// xie5); any other character the tone under which librime ranks it
-    /// highest. Nil when a character is under none, or while composing.
-    public func codes(typing text: String, readAs syllables: [String]) -> String? {
-        let characters = Array(text).map(String.init)
-        guard state.isEmpty, characters.count == syllables.count, session.open() else { return nil }
-        defer { session.clearComposition() }
-        /// Where librime offers `text` for `codes`, and whether it is
-        /// surely a word under those tones: librime's sentence comes
-        /// alone at its length, so two or more there are all words.
-        func rank(of text: String, typedAs codes: [String]) -> (rank: Int, sure: Bool)? {
-            session.clearComposition()
-            session.setInput(codes.joined(separator: "'"))
-            let candidates = session.candidates(limit: codes.count == 1 ? Self.singleCharacterLimit : Self.wordLimit)
-            guard let rank = candidates.firstIndex(where: { $0.text == text }) else { return nil }
-            let sure = codes.count == 1 || candidates.filter { $0.text.count == codes.count }.count > 1
-            if !sure, !isWord(text, readAs: toneless(codes)) { return nil }
-            return (rank, sure)
-        }
-        func toneless(_ codes: [String]) -> [String] {
-            codes.compactMap { Zhuyin.syllables(ofCodes: $0)?.first?.pinyin }
-        }
-        // Each character's tones, the likeliest first.
-        var tones: [[String]] = []
-        for (character, syllable) in zip(characters, syllables) {
-            let ranked = Zhuyin.Tone.allCases.compactMap { tone -> (code: String, rank: Int)? in
-                let code = syllable + String(tone.rawValue)
-                guard Zhuyin.syllables(ofCodes: code) != nil, let found = rank(of: character, typedAs: [code]) else { return nil }
-                return (code, found.rank)
-            }.sorted { ($0.rank, $0.code.hasSuffix("5") ? 1 : 0, $0.code) < ($1.rank, $1.code.hasSuffix("5") ? 1 : 0, $1.code) }
-            guard !ranked.isEmpty else { return nil }
-            tones.append(ranked.map(\.code))
-        }
-        var codes: [String] = []
-        var index = 0
-        while index < characters.count {
-            var best: (codes: [String], score: [Int])?
-            for length in [3, 2] where index + length <= characters.count {
-                let range = index..<(index + length)
-                // The two likeliest tones of each, and the neutral after the first.
-                var options: [[String]] = [[]]
-                for position in range {
-                    var choices = Array(tones[position].prefix(2))
-                    let neutral = syllables[position] + String(Zhuyin.Tone.neutral.rawValue)
-                    if position > index, !choices.contains(neutral), Zhuyin.syllables(ofCodes: neutral) != nil { choices.append(neutral) }
-                    options = options.flatMap { prefix in choices.map { prefix + [$0] } }
-                }
-                let word = characters[range].joined()
-                // A sure word first, then librime's rank, then fewer neutral tones.
-                for option in options {
-                    guard let found = rank(of: word, typedAs: option) else { continue }
-                    let score = [found.sure ? 0 : 1, found.rank, option.filter { $0.hasSuffix("5") }.count]
-                    if let best, best.score.lexicographicallyPrecedes(score) || best.score == score { continue }
-                    best = (option, score)
-                }
-                if best != nil { break }
-            }
-            if let best {
-                codes += best.codes
-                index += best.codes.count
-            } else {
-                codes.append(tones[index][0])
-                index += 1
-            }
-        }
-        return codes.joined()
-    }
-
     // MARK: Conversion
 
     private func reading(of range: some Sequence<Int>) -> String {
         range.compactMap { literals[$0] ?? syllables[$0].code }.joined()
     }
 
-    /// The codes librime reads for `range`, split where the syllables are.
-    private func input(for range: Range<Int>) -> String {
-        syllables[range].compactMap(\.code).joined(separator: "'")
-    }
-
     private func text(of range: Range<Int>) -> String {
         texts[range].joined()
-    }
-
-    private func sentence(for input: String) -> String? {
-        if let known = sentences.value(for: input) { return known }
-        guard let sentence = session.sentence(for: input) else { return nil }
-        sentences.insert(sentence, for: input)
-        return sentence
     }
 
     /// Converts every run of syllables between the chosen words and the
@@ -468,45 +380,16 @@ public final class ZhuyinEngine: CompositionEngine {
     }
 
     private func convertRun(_ range: Range<Int>) {
-        if let sentence = sentence(for: input(for: range)), sentence.count == range.count {
-            place(respell(sentence, at: range) ?? sentence, in: range)
+        func sentence(_ range: Range<Int>) -> String? {
+            converter.sentence(for: syllables[range].compactMap(\.code), after: leftContext + text(of: 0..<range.lowerBound))
+        }
+        if let sentence = sentence(range), sentence.count == range.count {
+            place(sentence, in: range)
             return
         }
         // Text that does not split one character per syllable goes
         // syllable by syllable.
-        for index in range {
-            place(syllables[index].code.flatMap { sentence(for: $0) } ?? syllables[index].text, in: index..<(index + 1))
-        }
-    }
-
-    /// librime's sentence for `range` respelled where the model reads
-    /// another spelling of its toneless syllables as clearly better and
-    /// every character it changes is librime's under its tone. A sentence
-    /// in another script is respelled in Simplified, and only the
-    /// characters that changed are converted back.
-    private func respell(_ sentence: String, at range: Range<Int>) -> String? {
-        guard let respelling, range.count > 1 else { return nil }
-        let before = leftContext + text(of: 0..<range.lowerBound)
-        let context = String(before.suffix(respelling.respeller.contextLength))
-        let key = input(for: range) + "\t" + context
-        if let known = respelled.value(for: key) { return known.isEmpty ? nil : known }
-        let result = respelling.respelled(sentence, readings: [syllables[range].compactMap(\.pinyin)], after: context, script: session.script)
-            .flatMap { candidate -> String? in
-                let new = Array(candidate), old = Array(sentence)
-                guard new.count == old.count else { return nil }
-                return new.indices.allSatisfy { new[$0] == old[$0] || types(new[$0], as: syllables[range.lowerBound + $0]) } ? candidate : nil
-            }
-        respelled.insert(result ?? "", for: key)
-        return result
-    }
-
-    /// Whether librime offers `character` for `syllable` with its tone.
-    private func types(_ character: Character, as syllable: Zhuyin.Syllable) -> Bool {
-        guard let code = syllable.code else { return false }
-        session.clearComposition()
-        session.setInput(code)
-        defer { session.clearComposition() }
-        return session.candidates(limit: Self.singleCharacterLimit).contains { $0.text == String(character) }
+        for index in range { place(sentence(index..<(index + 1)) ?? syllables[index].text, in: index..<(index + 1)) }
     }
 
     private func place(_ text: String, in range: Range<Int>) {
@@ -520,9 +403,8 @@ public final class ZhuyinEngine: CompositionEngine {
         }
     }
 
-    /// Words of librime's dictionary and the user's that end at
-    /// `position`, or start there at the start of the composition; the
-    /// longest first.
+    /// The dictionary's words and the user's that end at `position`, or
+    /// start there at the start of the composition; the longest first.
     private func words(at position: Int) -> [Fixed] {
         var result: [Fixed] = []
         // Words stop at literals.
@@ -533,27 +415,12 @@ public final class ZhuyinEngine: CompositionEngine {
         guard longest > 0 else { return [] }
         for length in stride(from: longest, through: 1, by: -1) {
             let range = position == 0 ? 0..<length : (position - length)..<position
-            session.clearComposition()
-            session.setInput(input(for: range))
-            let found = session.candidates(limit: length == 1 ? Self.singleCharacterLimit : Self.wordLimit)
-                .filter { $0.text.count == length && $0.text.allSatisfy(\.isHan) }
-            // librime makes a sentence only where no word covers all the
-            // syllables, and then offers it alone.
             let learned = (learnedWords?(reading(of: range)) ?? []).filter { $0.count == length }
-            let words = learned + found.map(\.text).filter { !learned.contains($0) }
-            if length > 1, learned.isEmpty, found.count == 1, !isWord(found[0].text, at: range) { continue }
-            result += words.map { Fixed(range: range, text: $0) }
+            let words = converter.words(for: syllables[range].compactMap(\.code), after: leftContext + text(of: 0..<range.lowerBound))
+                .filter { $0.count == length && $0.allSatisfy(\.isHan) && !learned.contains($0) }
+            result += (learned + words).map { Fixed(range: range, text: $0) }
         }
-        session.clearComposition()
         return result
-    }
-
-    private func isWord(_ text: String, at range: Range<Int>) -> Bool {
-        isWord(text, readAs: syllables[range].compactMap(\.pinyin))
-    }
-
-    private func isWord(_ text: String, readAs syllables: [String]) -> Bool {
-        respelling?.knows(text, readAs: syllables) ?? true
     }
 
     // MARK: State

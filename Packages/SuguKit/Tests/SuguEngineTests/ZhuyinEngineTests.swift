@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-import SuguCore
+@testable import SuguCore
 import SuguInput
 @testable import SuguRime
 
@@ -355,10 +355,11 @@ extension RimeEngineTests {
 extension RimeEngineTests {
     @Test func zhuyinFindsTheTonesOfText() async throws {
         try await Shared.runtime.prepare(RimeSchema(keyboard: .zhuyin), version: "test")
-        let engine = ZhuyinEngine(runtime: Shared.runtime)
-        #expect(engine.codes(typing: "你好", readAs: ["ni", "hao"]) == "ni3hao3")
-        #expect(engine.codes(typing: "妈妈", readAs: ["ma", "ma"]) == "ma1ma1")
-        let codes = try #require(engine.codes(typing: "我们去看电影", readAs: ["wo", "men", "qu", "kan", "dian", "ying"]))
+        let converter = RimeZhuyinConverter(runtime: Shared.runtime)
+        #expect(converter.codes(typing: "你好", readAs: ["ni", "hao"]) == "ni3hao3")
+        #expect(converter.codes(typing: "妈妈", readAs: ["ma", "ma"]) == "ma1ma1")
+        let codes = try #require(converter.codes(typing: "我们去看电影", readAs: ["wo", "men", "qu", "kan", "dian", "ying"]))
+        let engine = ZhuyinEngine(converter: converter)
         engine.restore(reading: codes)
         #expect(engine.state.markedText == "我们去看电影")
         engine.clear()
@@ -369,8 +370,8 @@ extension RimeEngineTests {
     /// Words keep their neutral tones.
     @Test func zhuyinFindsTheTonesOfWords() async throws {
         try await Shared.runtime.prepare(RimeSchema(keyboard: .zhuyin), version: "test")
-        let engine = ZhuyinEngine(runtime: Shared.runtime)
-        #expect(engine.codes(typing: "谢谢你", readAs: ["xie", "xie", "ni"]) == "xie4xie5ni3")
-        #expect(engine.codes(typing: "衣服", readAs: ["yi", "fu"]) == "yi1fu5")
+        let converter = RimeZhuyinConverter(runtime: Shared.runtime)
+        #expect(converter.codes(typing: "谢谢你", readAs: ["xie", "xie", "ni"]) == "xie4xie5ni3")
+        #expect(converter.codes(typing: "衣服", readAs: ["yi", "fu"]) == "yi1fu5")
     }
 }

@@ -2,9 +2,10 @@
 # Downloads the bundled data sources: rime-wanxiang dictionaries
 # (CC-BY-4.0) into .vendor/wanxiang, Tatoeba sentences (CC BY 2.0 FR)
 # into .vendor/tatoeba, CLDR's Chinese emoji annotations (Unicode-DFS-2016)
-# into .vendor/cldr, UniDic's lexicon (BSD) into .vendor/unidic, and CLDR's
-# names (Unicode-3.0) into .vendor/cldr-names. scripts/build-data.sh compiles
-# them into Data/.
+# into .vendor/cldr, UniDic's lexicon (BSD) into .vendor/unidic, CLDR's
+# names (Unicode-3.0) into .vendor/cldr-names, and the Chinese engine's
+# character model (Apache-2.0) into .vendor/chinese-model.
+# scripts/build-data.sh compiles them into Data/.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -107,8 +108,35 @@ fetch_cldr_names() {
   echo "CLDR names $CLDR_NAMES_REF -> $dest"
 }
 
+fetch_chinese_model() {
+  local dest="$ROOT/.vendor/chinese-model"
+  if [[ -f "$dest/.ref" && "$(cat "$dest/.ref")" == "$CHINESE_MODEL_REF" ]]; then
+    echo "$CHINESE_MODEL_REPO $CHINESE_MODEL_REF already present"
+    return
+  fi
+  local base="https://huggingface.co/$CHINESE_MODEL_REPO/resolve/$CHINESE_MODEL_REF"
+  mkdir -p "$TMP/chinese-model"
+  local file sum
+  while read -r file sum; do
+    curl -fsSL -o "$TMP/chinese-model/$file" "$base/$file"
+    echo "$sum  $TMP/chinese-model/$file" | shasum -a 256 -c -
+  done <<EOF
+lm_step.ort $CHINESE_MODEL_SHA256
+model.json $CHINESE_MODEL_CONFIG_SHA256
+vocab.json $CHINESE_MODEL_VOCABULARY_SHA256
+LICENSE $CHINESE_MODEL_LICENSE_SHA256
+NOTICE $CHINESE_MODEL_NOTICE_SHA256
+EOF
+  rm -rf "$dest"
+  mkdir -p "$(dirname "$dest")"
+  mv "$TMP/chinese-model" "$dest"
+  echo "$CHINESE_MODEL_REF" > "$dest/.ref"
+  echo "$CHINESE_MODEL_REPO $CHINESE_MODEL_REF -> $dest"
+}
+
 fetch_wanxiang
 fetch_tatoeba
 fetch_cldr
 fetch_unidic
 fetch_cldr_names
+fetch_chinese_model

@@ -15,8 +15,12 @@ struct CandidateAssembler {
         /// Whether the engine takes Sugu's candidates (not an expression).
         var includesSuguCandidates = true
         var state: CompositionState
-        /// Text left of the caret whose words should rank first.
+        /// Text left of the caret whose words should rank first; empty for
+        /// an engine that reads it itself.
         var context: String
+        /// The engine has the user's words and ranks them itself
+        /// (`EngineTraits.readsContext`).
+        var ranksLearnedWords = false
         /// Text elsewhere in the field whose words should also rank first.
         var vocabulary = ""
         /// Rows per page, so the Latin candidate stays on the first page.
@@ -44,8 +48,14 @@ struct CandidateAssembler {
         guard wholeReading else { return engine }
 
         // In the script in use, as librime gives its own candidates.
-        let learned = (store?.lookup(state.reading, mode: input.mode) ?? []).map { word in
-            (candidate: Candidate(text: store?.text(of: word, in: input.chineseScript) ?? word.shown, source: .learned), isEstablished: word.isEstablished)
+        var learned = (store?.lookup(state.reading, mode: input.mode) ?? []).map { word in
+            (candidate: Candidate(text: store?.text(of: word, in: input.chineseScript) ?? word.shown, source: .learned), isEstablished: word.isEstablished,
+             isAdded: word.pinned || word.kind == .user)
+        }
+        if input.ranksLearnedWords, !learned.isEmpty {
+            // Where the engine put them stands, unless the user said so.
+            let offered = Set(engine.map(\.text))
+            learned.removeAll { !$0.isAdded && offered.contains($0.candidate.text) }
         }
         var computedCandidates = computed.candidates(for: state.reading, mode: input.mode)
         if input.mode == .chinese {

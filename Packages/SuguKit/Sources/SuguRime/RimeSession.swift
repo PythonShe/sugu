@@ -156,4 +156,3 @@ public protocol ChineseEngine: CompositionEngine {
 }
 
 extension RimeEngine: ChineseEngine {}
-extension ZhuyinEngine: ChineseEngine {}

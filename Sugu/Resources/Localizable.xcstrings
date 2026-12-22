@@ -1122,6 +1122,29 @@
         }
       }
     },
+    "Engine:": {
+      "extractionState": "manual",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "変換エンジン："
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引擎："
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引擎："
+          }
+        }
+      }
+    },
     "English": {
       "extractionState": "manual",
       "localizations": {

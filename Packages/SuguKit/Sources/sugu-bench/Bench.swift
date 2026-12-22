@@ -26,6 +26,7 @@ enum Bench {
         preferences.rememberModePerApp = false
         configure(&preferences)
         let locations = EngineHub.Locations(
+            chinese: data.appendingPathComponent("Chinese"),
             rimeShared: data.appendingPathComponent("Rime"),
             rimeUser: work.appendingPathComponent("Rime"),
             azooKey: work.appendingPathComponent("AzooKey"),
@@ -69,17 +70,19 @@ enum Bench {
 
         var report = Report()
         let zhuyin = preferences.chineseKeyboard == .zhuyin
-        if zhuyin {
-            // The Chinese set typed in Zhuyin, each character with the tone
-            // librime ranks it highest under, as reconversion finds it.
-            let cases = try load(bench.appendingPathComponent("zh.tsv")).compactMap { test -> Case? in
+        // The Chinese sets as the keyboard types them. In Zhuyin, each
+        // character has the tone reconversion finds for it.
+        func chineseCases(_ name: String) throws -> [Case] {
+            let cases = try load(bench.appendingPathComponent(name))
+            guard zhuyin else { return cases }
+            return cases.compactMap { test in
                 guard let codes = engines.chineseReading(of: test.expected), let syllables = Zhuyin.syllables(ofCodes: codes) else { return nil }
-                return Case(typed: syllables.map { Zhuyin.keys(typing: $0, on: preferences.zhuyinLayout) }.joined(), expected: test.expected)
+                var test = test
+                test.typed = syllables.map { Zhuyin.keys(typing: $0, on: preferences.zhuyinLayout) }.joined()
+                return test
             }
-            report.chinese = measure(session, mode: .chinese, cases: cases, zhuyin: true)
-        } else {
-            report.chinese = measure(session, mode: .chinese, cases: try load(bench.appendingPathComponent("zh.tsv")))
         }
+        report.chinese = measure(session, mode: .chinese, cases: try chineseCases("zh.tsv"), zhuyin: zhuyin)
         report.japanese = measure(session, mode: .japanese, cases: try load(bench.appendingPathComponent("ja.tsv")))
         if preferences.phoneticRomaji {
             report.phonetic = measure(session, mode: .japanese, cases: try load(bench.appendingPathComponent("ja-phonetic.tsv")))
@@ -95,12 +98,12 @@ enum Bench {
 
         // The same readings after different text: with the field read and
         // with it hidden.
-        for (mode, name) in [(InputMode.chinese, "zh"), (.japanese, "ja")] where mode != .chinese || !zhuyin {
+        for (mode, name) in [(InputMode.chinese, "zh"), (.japanese, "ja")] {
             let set = bench.appendingPathComponent("\(name)-context.tsv")
             guard FileManager.default.fileExists(atPath: set.path) else { continue }
-            let cases = try load(set)
-            var result = ContextResult(without: measure(session, mode: mode, cases: cases.map { Case(typed: $0.typed, expected: $0.expected) }))
-            result.with = measure(session, mode: mode, cases: cases, field: field)
+            let cases = try mode == .chinese ? chineseCases(set.lastPathComponent) : load(set), typesZhuyin = zhuyin && mode == .chinese
+            var result = ContextResult(without: measure(session, mode: mode, cases: cases.map { Case(typed: $0.typed, expected: $0.expected) }, zhuyin: typesZhuyin))
+            result.with = measure(session, mode: mode, cases: cases, field: field, zhuyin: typesZhuyin)
             report.context[name] = result
         }
 

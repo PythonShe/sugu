@@ -16,7 +16,7 @@ OUT="$ROOT/Sugu/Resources/ThirdPartyNotices.txt"
 
 swift package --package-path "$KIT" resolve >/dev/null
 [[ -d "$RIME/librime" ]] || { echo "run scripts/build-librime.sh first" >&2; exit 1; }
-[[ -f "$ROOT/.vendor/wanxiang/LICENSE" && -f "$ROOT/.vendor/cldr/LICENSE" && -f "$ROOT/.vendor/unidic/BSD" && -f "$ROOT/.vendor/cldr-names/LICENSE" ]] || { echo "run scripts/fetch-data.sh first" >&2; exit 1; }
+[[ -f "$ROOT/.vendor/wanxiang/LICENSE" && -f "$ROOT/.vendor/cldr/LICENSE" && -f "$ROOT/.vendor/unidic/BSD" && -f "$ROOT/.vendor/cldr-names/LICENSE" && -f "$ROOT/.vendor/chinese-model/NOTICE" ]] || { echo "run scripts/fetch-data.sh first" >&2; exit 1; }
 
 # fetch <name> <url> <sha256>: a pinned license text, cached in .vendor as
 # $CACHE/<name>. Called as a plain statement (not in $(...)), so a failed
@@ -59,6 +59,16 @@ TATOEBA_NOTICE="$CACHE/tatoeba-notice.txt"
   textutil -convert txt -stdout "$CACHE/cc-by-2.0-fr.html" |
     sed -n "/^Creative Commons n'est pas un cabinet d'avocats/,/^Creative Commons peut être contacté/p"
 } >"$TATOEBA_NOTICE"
+
+# The model's own notice, then its license.
+CHINESE_MODEL_NOTICE="$CACHE/chinese-model-notice.txt"
+{
+  cat "$ROOT/.vendor/chinese-model/NOTICE"
+  echo
+  echo "Sugu bundles the model's weights converted to its own file format."
+  echo
+  cat "$ROOT/.vendor/chinese-model/LICENSE"
+} >"$CHINESE_MODEL_NOTICE"
 
 # The X11 key names librime compiles in carry their notice in the header.
 X11_NOTICE="$CACHE/x11-keysym-notice.txt"
@@ -113,6 +123,7 @@ entry "X11 key symbols (with librime)" "https://gitlab.freedesktop.org/xorg/prot
 entry "yaml-cpp (with librime)" "https://github.com/jbeder/yaml-cpp" "MIT" "$RIME/librime/deps/yaml-cpp/LICENSE"
 entry "Boost $BOOST_VERSION (headers, with librime)" "https://www.boost.org" "BSL-1.0" "$RIME/boost/LICENSE_1_0.txt"
 entry "rime-wanxiang $WANXIANG_REF (dictionary data, compiled)" "https://github.com/amzxyz/rime_wanxiang" "CC-BY-4.0" "$ROOT/.vendor/wanxiang/LICENSE"
+entry "$CHINESE_MODEL_REPO ${CHINESE_MODEL_REF:0:12} (the Chinese engine's language model)" "https://huggingface.co/$CHINESE_MODEL_REPO" "Apache-2.0" "$CHINESE_MODEL_NOTICE"
 entry "AzooKeyKanaKanjiConverter $AZOOKEY_BASE, with Sugu's changes ($(version azookeykanakanjiconverter))" "https://github.com/PythonShe/AzooKeyKanaKanjiConverter" "MIT" "$AZOOKEY/LICENSE"
 entry "azooKey dictionary data" "https://github.com/ensan-hcl/azooKey_dictionary_storage" "Apache-2.0" "$AZOOKEY_DATA/azooKey_dictionary_storage/LICENSE"
 entry "azooKey emoji dictionary: Mozc emoji data" "https://github.com/google/mozc" "BSD-3-Clause" "$CACHE/mozc-LICENSE"

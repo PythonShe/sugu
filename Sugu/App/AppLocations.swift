@@ -5,6 +5,7 @@ import SuguEngines
 /// writes lives under Application Support.
 struct AppLocations {
     let support: URL
+    let bundledChinese: URL
     let bundledRime: URL
     let bundledLexicon: URL
     let bundledLanguageModels: URL
@@ -20,6 +21,7 @@ struct AppLocations {
         let resources = Bundle.main.resourceURL ?? Bundle.main.bundleURL
         return AppLocations(
             support: base.appendingPathComponent("Sugu", isDirectory: true),
+            bundledChinese: resources.appendingPathComponent("Chinese", isDirectory: true),
             bundledRime: resources.appendingPathComponent("Rime", isDirectory: true),
             bundledLexicon: resources.appendingPathComponent("Lexicon", isDirectory: true),
             bundledLanguageModels: resources.appendingPathComponent("LM", isDirectory: true)
@@ -32,6 +34,7 @@ struct AppLocations {
 
     var engines: EngineHub.Locations {
         EngineHub.Locations(
+            chinese: bundledChinese,
             rimeShared: bundledRime,
             rimeUser: support.appendingPathComponent("Rime", isDirectory: true),
             azooKey: support.appendingPathComponent("AzooKey", isDirectory: true),

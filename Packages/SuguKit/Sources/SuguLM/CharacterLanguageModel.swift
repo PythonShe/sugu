@@ -61,7 +61,8 @@ public final class CharacterLanguageModel: Sendable {
         data.withUnsafeBytes { logProbability(of: scalar, after: context, in: $0) }
     }
 
-    static func scalars(_ text: String) -> [UInt32] {
+    /// Text as models and n-grams compare it.
+    public static func scalars(_ text: String) -> [UInt32] {
         text.precomposedStringWithCompatibilityMapping.unicodeScalars.map(\.value)
     }
 

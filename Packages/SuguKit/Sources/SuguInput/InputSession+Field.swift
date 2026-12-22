@@ -18,9 +18,17 @@ extension InputSession {
     static let contextLimit = 200
     static let vocabularyLimit = 1_000
 
+    /// The text before the caret. What Sugu typed there itself is known to
+    /// be there, so it stands in for a field that does not tell its text
+    /// and completes one that reports it late.
     func readContext() -> String {
         guard preferences.leftContextRanking, canReadField else { return "" }
-        return client?.textBeforeCaret(limit: Self.contextLimit) ?? ""
+        let read = client?.textBeforeCaret(limit: Self.contextLimit) ?? ""
+        if read.hasSuffix(typedBefore) { return read }
+        for count in stride(from: typedBefore.count - 1, to: 0, by: -1) where read.hasSuffix(typedBefore.prefix(count)) {
+            return read + typedBefore.dropFirst(count)
+        }
+        return typedBefore
     }
 
     /// Text on both sides of the caret, read once per focus as the first

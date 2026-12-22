@@ -16,6 +16,16 @@ WANXIANG_SHA256=d4353e223debc973a2424163771a90edd2d7cdc150e259b50dcbec8735ccbe81
 # word list.
 WANXIANG_DICTS="zi jichu cuoyin duoyin diming mingren yiren en"
 
+# The character model Sugu's Chinese engine reads sentences with (Apache-2.0),
+# at a commit of its Hugging Face repository.
+CHINESE_MODEL_REPO=msime/pinyin-ime-keystroke-reranker-25M
+CHINESE_MODEL_REF=9ce963999bd40ebede9f73f7e39a200e8d50f25e
+CHINESE_MODEL_SHA256=827d9ecae4fdfb8ac06d15fbcef827705a55f72ea5e39c96f805f2f1350ee58f
+CHINESE_MODEL_CONFIG_SHA256=fdeb4f150fd6a9f937b130ccef4f3248436a9b783202e125fd0a2d1fe3661283
+CHINESE_MODEL_VOCABULARY_SHA256=d7fb2e70de9f0c2c65b822a8fbf604655bfef6d0dcd8f1975d73f1cd5ea7f038
+CHINESE_MODEL_LICENSE_SHA256=cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+CHINESE_MODEL_NOTICE_SHA256=e120d424d4d7d8cc006c7adcd02a748e83a07cdae8f35f31fefd431e56168d1e
+
 # The AzooKeyKanaKanjiConverter release Sugu's fork is based on; the fork's
 # commit is pinned in Packages/SuguKit/Package.swift.
 AZOOKEY_BASE=0.11.2

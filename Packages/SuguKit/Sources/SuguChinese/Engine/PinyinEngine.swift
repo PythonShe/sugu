@@ -1,0 +1,322 @@
+import Foundation
+import SuguCore
+
+/// Chinese typed in pinyin, on Sugu's own decoder. The keys stay as typed
+/// while the candidates follow every one of them; a word chosen for the
+/// first keys stands, and the rest converts after it.
+@MainActor
+public final class PinyinEngine: CompositionEngine {
+    public let traits = EngineTraits(composition: .live, learnsCommits: true, takesSuguCandidates: true, readsContext: true)
+    public private(set) var state = CompositionState.empty
+
+    /// Converts candidates from Simplified to the script in use; nil leaves
+    /// them.
+    public var toScript: ((String) -> String)? {
+        didSet { shown = [:]; refresh() }
+    }
+    /// Converts the text before the composition to Simplified, which the
+    /// model reads best.
+    public var toSimplified: ((String) -> String)?
+    public var emoji: EmojiTable?
+
+    private let converter: ChineseConverter
+    private var decoder: SentenceDecoder { converter.decoder }
+    /// Whether ; finishes a syllable in this layout.
+    private let finals: Set<UInt8>
+
+    private var keys: [UInt8] = []
+    /// Keys before the caret. Those after it wait: candidates are for the
+    /// keys up to the caret.
+    private var caret = 0
+    private var chosen: [Chosen] = []
+    /// ⌫ right after a choice takes the choice back, not a key.
+    private var justChose = false
+    private var choices: [Choice] = []
+    /// Where the words chosen end among the keys, which `choices` begin at.
+    private var start: Int { chosen.last?.end ?? 0 }
+    /// How many candidates are shown; more as the list is paged through.
+    private var limit = PinyinEngine.initialLimit
+    private var hasMore = false
+    private var highlighted = 0
+    /// Texts converted to the script in use, for the composition.
+    private var shown: [String: String] = [:]
+
+    private static let initialLimit = 60
+    /// Sentences of several words offered after the first, and how much
+    /// less likely than it they may be.
+    private static let alternatives = 4
+    private static let alternativeGap: Float = 6
+    /// Longer words offered for keys that are only their beginning.
+    private static let completions = 2
+    private static let completionGap: Float = 3
+
+    /// A word chosen for some of the keys.
+    private struct Chosen {
+        /// As the dictionary writes it: what the rest follows.
+        var text: String
+        var shown: String
+        /// The keys it was typed by.
+        var keys: Range<Int>
+        var end: Int
+    }
+
+    private struct Choice {
+        var text: String
+        /// An emoji offered for `text`.
+        var emoji: String?
+        /// The keys it stands for, from `start`.
+        var length: Int
+    }
+
+    public init(converter: ChineseConverter, scheme: PinyinScheme = .fullPinyin) {
+        self.converter = converter
+        finals = scheme.typesWithSemicolon ? [UInt8(ascii: ";")] : []
+    }
+
+    // MARK: CompositionEngine
+
+    public func accepts(_ character: Character) -> Bool {
+        if character.isASCIILowercaseLetter { return true }
+        if character == "'" { return !state.isEmpty }
+        // ; is punctuation unless a syllable waits for its final.
+        guard let key = character.asciiValue, finals.contains(key), caret > start else { return false }
+        return decoder.graph.isFinal(key, after: Array(keys[start..<caret]))
+    }
+
+    public func insert(_ text: String) {
+        let typed = text.utf8.filter { $0 < 0x80 && $0 > 0x20 }
+        keys.insert(contentsOf: typed, at: caret)
+        caret += typed.count
+        edited()
+    }
+
+    public func deleteBackward() {
+        if chosen.isEmpty ? caret == 0 : justChose || caret == start {
+            reopen()
+        } else {
+            keys.remove(at: caret - 1)
+            caret -= 1
+            edited()
+            // With nothing left to convert, the last choice is what stands
+            // to be changed.
+            if !chosen.isEmpty, start == keys.count { reopen() }
+        }
+    }
+
+    public func deleteForward() {
+        guard caret < keys.count else { return }
+        keys.remove(at: caret)
+        edited()
+        if !chosen.isEmpty, start == keys.count { reopen() }
+    }
+
+    public func moveCaret(_ motion: CaretMotion) {
+        switch motion {
+        case .left where caret == start: reopen()
+        case .left: caret -= 1
+        case .right: caret = min(keys.count, caret + 1)
+        case .start where caret == start:
+            chosen = []
+            caret = 0
+        case .start: caret = start
+        case .end: caret = keys.count
+        }
+        edited()
+    }
+
+    /// Candidates are live while typing; there is no separate conversion
+    /// step.
+    public func convert() -> Bool { !state.isEmpty }
+    public func cancelConversion() {}
+    public func moveFocus(forward: Bool) {}
+    public func resizeFocus(by delta: Int) {}
+
+    public func highlight(_ index: Int) {
+        guard choices.indices.contains(index) else { return }
+        highlighted = index
+        state.highlightedIndex = index
+    }
+
+    public func loadCandidates(upTo index: Int) -> Bool {
+        guard hasMore, index >= state.candidates.count else { return false }
+        limit *= 2
+        let highlighted = highlighted
+        refresh()
+        highlight(highlighted)
+        return true
+    }
+
+    public func select(_ index: Int) -> SelectionResult {
+        guard choices.indices.contains(index) else { return .continued }
+        let choice = choices[index]
+        let typed = start..<(start + choice.length)
+        var end = typed.upperBound
+        while end < keys.count, keys[end] == SyllableGraph.separator { end += 1 }
+        chosen.append(Chosen(text: choice.text, shown: choice.emoji ?? shown(choice.text), keys: typed, end: end))
+        if end == keys.count { return .committed(finish()) }
+        // Keys after the caret waited for these.
+        if end >= caret { caret = keys.count }
+        justChose = true
+        limit = Self.initialLimit
+        refresh()
+        return .continued
+    }
+
+    public func commitConverted() -> Commit? {
+        guard !keys.isEmpty else { return nil }
+        while true {
+            if choices.isEmpty {
+                guard caret < keys.count else { return finish() }
+                caret = keys.count
+                refresh()
+                if choices.isEmpty { return finish() }
+            }
+            if case .committed(let commit) = select(min(highlighted, choices.count - 1)) { return commit }
+        }
+    }
+
+    public func commitRaw() -> Commit? {
+        guard !keys.isEmpty else { return nil }
+        let typed = String(decoding: keys, as: UTF8.self)
+        clear()
+        return Commit(text: typed, reading: typed)
+    }
+
+    public func clear() {
+        keys = []
+        caret = 0
+        chosen = []
+        choices = []
+        justChose = false
+        limit = Self.initialLimit
+        highlighted = 0
+        shown = [:]
+        state = .empty
+    }
+
+    public func restore(reading: String) {
+        clear()
+        insert(reading)
+    }
+
+    public func setLeftContext(_ text: String) {
+        converter.setContext(toSimplified?(text) ?? text)
+    }
+
+    // MARK: Composing
+
+    /// The words chosen, and whatever keys are left as typed, as the commit
+    /// that ends the composition.
+    private func finish() -> Commit {
+        let reading = String(decoding: keys, as: UTF8.self), rest = String(decoding: keys[start...], as: UTF8.self)
+        let text = chosen.map(\.shown).joined() + rest
+        var commit = Commit(text: text, reading: reading)
+        // Words chosen one at a time are each a word; what they make up
+        // together is not.
+        if chosen.count > 1 || !rest.isEmpty {
+            commit.mayBeWord = false
+            commit.clauses = chosen.map { Commit.Clause(reading: String(decoding: keys[$0.keys], as: UTF8.self), text: $0.shown) }
+        }
+        clear()
+        return commit
+    }
+
+    /// Takes back the last word chosen, whose keys convert again.
+    private func reopen() {
+        guard let last = chosen.popLast() else { return }
+        // The keys after it wait again only if they did before.
+        caret = max(caret, last.end)
+        edited()
+    }
+
+    private func edited() {
+        justChose = false
+        limit = Self.initialLimit
+        refresh()
+    }
+
+    private func shown(_ text: String) -> String {
+        guard let toScript else { return text }
+        if let known = shown[text] { return known }
+        let converted = toScript(text)
+        shown[text] = converted
+        return converted
+    }
+
+    private func refresh() {
+        guard !keys.isEmpty else {
+            clear()
+            return
+        }
+        converter.setChosen(chosen.map(\.text).joined())
+        // Keys no syllable begins with are left as typed, after what could
+        // be read before them.
+        var typed = Array(keys[start..<caret])
+        converter.update(typed)
+        while !decoder.graph.cost.isFinite, !typed.isEmpty {
+            typed.removeLast()
+            decoder.update(typed)
+        }
+        let conversions = decoder.sentences()
+        // Two of the dictionary's words can be one in another script.
+        var seen = Set<String>()
+        choices = choices(from: conversions).filter { seen.insert($0.emoji ?? shown($0.text)).inserted }
+        highlighted = 0
+        let candidates = choices.enumerated().map { Candidate(text: $1.emoji ?? shown($1.text), source: .engine(index: $0)) }
+        var segments: [CompositionSegment] = []
+        let before = chosen.map(\.shown).joined(), active = conversions.first.map(spaced) ?? String(decoding: typed, as: UTF8.self)
+        let unread = String(decoding: keys[(start + typed.count)..<caret], as: UTF8.self), after = String(decoding: keys[caret...], as: UTF8.self)
+        if !before.isEmpty { segments.append(CompositionSegment(before, role: .converted)) }
+        if !(active + unread).isEmpty { segments.append(CompositionSegment(active + unread, role: .input)) }
+        if !after.isEmpty { segments.append(CompositionSegment(after, role: .input)) }
+        state = CompositionState(segments: segments, caret: before.count + active.count + unread.count, candidates: candidates,
+                                 highlightedIndex: candidates.isEmpty ? nil : 0, phase: .composing, reading: String(decoding: keys, as: UTF8.self))
+    }
+
+    /// What to offer for the keys, in order: conversions of all of them,
+    /// then words that begin them, the longest first; each emoji after the
+    /// word that names it.
+    private func choices(from conversions: [SentenceDecoder.Sentence]) -> [Choice] {
+        hasMore = false
+        guard let best = conversions.first else { return [] }
+        let end = decoder.graph.end
+        var texts: [Choice] = []
+        var sentences = 0
+        for conversion in conversions {
+            if conversion.start > 0 {
+                // Sentences are many and mostly much alike.
+                guard sentences == 0 || (sentences <= Self.alternatives && conversion.score > best.score - Self.alternativeGap) else { continue }
+            }
+            sentences += 1
+            texts.append(Choice(text: converter.text(of: conversion, endingAt: end), length: end))
+        }
+        let longer = decoder.completions(limit: Self.completions).filter { $0.score > best.score - Self.completionGap }
+        texts.insert(contentsOf: longer.map { Choice(text: decoder.text(of: $0.word), length: end) }, at: 1)
+        if texts.count < limit {
+            texts += decoder.beginnings(limit: limit - texts.count).map { Choice(text: decoder.text(of: $0.word.word), length: $0.end) }
+        }
+        hasMore = texts.count >= limit
+        var choices: [Choice] = [], seen = Set<String>()
+        for choice in texts.prefix(limit) where seen.insert(choice.text).inserted {
+            choices.append(choice)
+            for emoji in emoji?.emoji(for: choice.text) ?? [] { choices.append(Choice(text: choice.text, emoji: emoji, length: choice.length)) }
+        }
+        return choices
+    }
+
+    /// The keys a conversion reads, with a space between syllables that no
+    /// separator divides.
+    private func spaced(_ conversion: SentenceDecoder.Sentence) -> String {
+        let keys = decoder.graph.keys
+        var breaks = Set<Int>()
+        for piece in decoder.pieces(of: conversion, endingAt: decoder.graph.end) {
+            breaks.formUnion(decoder.graph.ends(of: decoder.syllables(of: piece.word), from: piece.start, to: piece.end) ?? [piece.end])
+        }
+        var text = ""
+        for (index, key) in keys.enumerated() {
+            if breaks.contains(index), key != SyllableGraph.separator { text.append(" ") }
+            text.unicodeScalars.append(Unicode.Scalar(key))
+        }
+        return text
+    }
+}

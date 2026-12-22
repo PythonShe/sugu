@@ -46,6 +46,14 @@ let package = Package(
         ),
         .target(name: "SuguCore", swiftSettings: swiftSettings),
         .target(
+            name: "CSuguTransformer",
+            // The kernels are far too slow unoptimized to test with; Xcode and
+            // SwiftPM allow the flag in a package used by path.
+            cxxSettings: [.unsafeFlags(["-O3"])],
+            linkerSettings: [.linkedLibrary("c++")]
+        ),
+        .target(name: "SuguChinese", dependencies: ["SuguCore", "SuguLM", "CSuguTransformer"], swiftSettings: swiftSettings),
+        .target(
             name: "SuguRime",
             dependencies: ["SuguCore", "SuguLM", "CRimeShim", "librime"],
             swiftSettings: swiftSettings
@@ -87,12 +95,12 @@ let package = Package(
         ),
         .target(
             name: "SuguEngines",
-            dependencies: ["SuguInput", "SuguCore", "SuguRime", "SuguAzooKey", "SuguLearning", "SuguDownloads", "SuguLM"],
+            dependencies: ["SuguInput", "SuguCore", "SuguChinese", "SuguRime", "SuguAzooKey", "SuguLearning", "SuguDownloads", "SuguLM"],
             swiftSettings: cxxSwiftSettings
         ),
         .executableTarget(
             name: "sugu-tool",
-            dependencies: ["SuguRime", "SuguAzooKey", "SuguCore", "SuguLM"],
+            dependencies: ["SuguChinese", "SuguRime", "SuguAzooKey", "SuguCore", "SuguLM"],
             swiftSettings: cxxSwiftSettings
         ),
         .executableTarget(
@@ -117,11 +125,13 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
         .testTarget(name: "SuguDownloadsTests", dependencies: ["SuguDownloads"], swiftSettings: swiftSettings),
+        .testTarget(name: "SuguChineseTests", dependencies: ["SuguChinese", "SuguCore", "SuguLM"], swiftSettings: swiftSettings),
         .testTarget(name: "SuguLMTests", dependencies: ["SuguLM"], swiftSettings: swiftSettings),
         .testTarget(
             name: "SuguEngineTests",
-            dependencies: ["SuguEngines", "SuguDownloads", "SuguRime", "SuguAzooKey", "SuguCore", "SuguLM", "SuguLearning"],
+            dependencies: ["SuguEngines", "SuguDownloads", "SuguInput", "SuguChinese", "SuguRime", "SuguAzooKey", "SuguCore", "SuguLM", "SuguLearning"],
             swiftSettings: cxxSwiftSettings
         ),
-    ]
+    ],
+    cxxLanguageStandard: .cxx20
 )

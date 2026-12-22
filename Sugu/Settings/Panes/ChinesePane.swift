@@ -40,6 +40,8 @@ final class ChinesePane: SettingsPane {
         }
 
         form.gap()
+        form.popUp(String(localized: "Engine:"), options: ChineseEngineKind.allCases.map { ($0.title, $0) },
+                   get: { model.preferences.chineseEngine }, set: { model.preferences.chineseEngine = $0 })
         let dictionary = form.popUp(String(localized: "Dictionary:"), options: [
             (String(localized: "Wanxiang"), ChineseDictionary.wanxiang),
             (String(localized: "rime-ice"), ChineseDictionary.rimeIce),
@@ -49,9 +51,8 @@ final class ChinesePane: SettingsPane {
         let iceLabel = String(localized: "rime-ice:")
         let ice = DownloadControl(item: .rimeIce, name: SettingsForm.name(iceLabel), model: model)
         downloads.append(ice)
-        form.row(iceLabel, ice)
+        let iceRow = form.row(iceLabel, ice)
 
-        form.gap()
         let grammarLabel = String(localized: "Grammar model:")
         let grammar = form.checkbox(String(localized: "Use the grammar model"), label: grammarLabel,
                                     get: { model.preferences.useGrammarModel && model.isInstalled(.grammarModel) },
@@ -59,7 +60,10 @@ final class ChinesePane: SettingsPane {
         form.onRefresh { grammar.isEnabled = model.isInstalled(.grammarModel) }
         let grammarDownload = DownloadControl(item: .grammarModel, name: SettingsForm.name(grammarLabel), model: model)
         downloads.append(grammarDownload)
-        form.row(nil, grammarDownload)
+        let grammarRow = form.row(nil, grammarDownload)
+        // These are Rime's alone; nothing below them moves.
+        let rimeRows = [form.row(of: dictionary), iceRow, form.row(of: grammar), grammarRow]
+        form.onRefresh { rimeRows.forEach { $0?.isHidden = model.preferences.chineseEngine != .rime } }
     }
 
     override func modelDidChange(_ change: SettingsModel.Change) {
@@ -90,6 +94,16 @@ final class ChinesePane: SettingsPane {
         grid.rowSpacing = 6
         grid.columnSpacing = 16
         return grid
+    }
+}
+
+extension ChineseEngineKind {
+    /// Names, the same in every language.
+    var title: String {
+        switch self {
+        case .sugu: "Sugu"
+        case .rime: "Rime"
+        }
     }
 }
 

@@ -61,6 +61,9 @@ final class SettingsForm {
         return row
     }
 
+    /// The row a control was added in.
+    func row(of control: NSView) -> NSGridRow? { grid.cell(for: control)?.row }
+
     /// A row label without its colon, as VoiceOver reads it.
     static func name(_ label: String) -> String {
         label.trimmingCharacters(in: CharacterSet(charactersIn: ":："))
@@ -212,8 +215,11 @@ class SettingsPane: NSViewController {
         ])
         view = container
         model.observe { [weak self] change in
-            self?.form.refresh()
-            self?.modelDidChange(change)
+            guard let self else { return }
+            form.refresh()
+            modelDidChange(change)
+            // Rows may have come or gone.
+            if view.window != nil { preferredContentSize = view.fittingSize }
         }
     }
 

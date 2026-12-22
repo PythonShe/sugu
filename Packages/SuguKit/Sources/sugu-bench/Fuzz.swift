@@ -26,7 +26,8 @@ enum Fuzz {
     /// standard error. With `soak`, the memory in use is printed every
     /// `soak` sessions, and between sessions the main queue and run loop
     /// run and autoreleased objects go, as between events in the app. With
-    /// `failedDeploy`, librime has no data, so every deployment fails; with
+    /// `failedDeploy`, the Chinese engines have no data, so none is ever
+    /// ready; with
     /// `zenzaiModel`, Japanese converts with Zenzai.
     /// Sessions that change settings or pause depend on how long engines
     /// take to set up, so they may not replay exactly.
@@ -42,6 +43,7 @@ enum Fuzz {
         let syllables = Lexicon.load(Lexicon.syllablesFile, in: lexicon)
         let store = try LearnedStore(url: work.appendingPathComponent("learned.sqlite"), syllabary: PinyinSyllabary(syllables))
         let locations = EngineHub.Locations(
+            chinese: failedDeploy ? rime : data.appendingPathComponent("Chinese"),
             rimeShared: rime,
             rimeUser: work.appendingPathComponent("Rime"),
             azooKey: work.appendingPathComponent("AzooKey"),
@@ -275,7 +277,7 @@ enum Fuzz {
             let cases = Array(T.allCases)
             return cases[random.next(below: cases.count)]
         }
-        switch random.next(below: 12) {
+        switch random.next(below: 13) {
         case 0:
             let script = pick(ChineseScript.self)
             return ("script \(script)", { $0.chineseScript = script })
@@ -299,6 +301,9 @@ enum Fuzz {
         case 10:
             let width = pick(PunctuationWidth.self)
             return ("punctuation \(width)", { $0.punctuationWidth = width })
+        case 11:
+            let engine = pick(ChineseEngineKind.self)
+            return ("engine \(engine)", { $0.chineseEngine = engine })
         default:
             let modes: [[InputMode]] = [[.chinese, .japanese, .english], [.japanese, .chinese, .english], [.chinese, .english], [.japanese, .english]]
             let enabled = modes[random.next(below: modes.count)]

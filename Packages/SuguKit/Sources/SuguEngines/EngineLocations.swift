@@ -9,6 +9,8 @@ extension EngineHub {
         public var rimeShared: URL
         /// Per-user librime data: generated schema, grammar model, staging.
         public var rimeUser: URL
+        /// Bundled data of Sugu's Chinese engine (`ChineseData`).
+        public var chinese: URL
         /// AzooKey's working directory.
         public var azooKey: URL
         /// Downloaded Zenzai models; the grammar model goes with librime's
@@ -19,7 +21,8 @@ extension EngineHub {
         /// Bundled character language models (`LM`, ADR 0005).
         public var languageModels: URL?
 
-        public init(rimeShared: URL, rimeUser: URL, azooKey: URL, models: URL, lexicon: URL, languageModels: URL? = nil) {
+        public init(chinese: URL, rimeShared: URL, rimeUser: URL, azooKey: URL, models: URL, lexicon: URL, languageModels: URL? = nil) {
+            self.chinese = chinese
             self.rimeShared = rimeShared
             self.rimeUser = rimeUser
             self.azooKey = azooKey
@@ -27,6 +30,11 @@ extension EngineHub {
             self.lexicon = lexicon
             self.languageModels = languageModels
         }
+
+        /// OpenCC's tables, which both Chinese engines convert scripts with.
+        var openCC: URL { rimeShared.appendingPathComponent("opencc") }
+        /// The words that offer an emoji.
+        var emoji: URL { openCC.appendingPathComponent(EmojiNames.table) }
 
         public func languageModel(_ mode: InputMode) -> URL? {
             languageModels?.appendingPathComponent("\(mode == .japanese ? "ja" : "zh").lm")

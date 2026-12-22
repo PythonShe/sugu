@@ -30,6 +30,9 @@ targets:
       - path: Sugu
       - path: Assets/AppIcon.icon
         buildPhase: resources
+      - path: Data/Chinese
+        type: folder
+        buildPhase: resources
       - path: Data/Rime
         type: folder
         buildPhase: resources
