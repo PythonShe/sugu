@@ -110,7 +110,7 @@ enum Fuzz {
                         // In Zhuyin, Return in the candidate window takes the
                         // highlighted word; the next commits.
                         let wasComposing = !session.display.segments.isEmpty && !(zhuyin && session.display.candidates != nil)
-                        let committed = field.committed
+                        let committed = field.committed, chosen = spaceTakes(session)
                         let key: KeyInput
                         switch action {
                         case .key(let pressed): key = pressed
@@ -161,6 +161,10 @@ enum Fuzz {
                         }
                         if !session.handle(key) { field.typeUnhandled(key) }
                         try check(session, field, fail)
+                        if key.keyCode == VirtualKey.space, key.modifiers.isEmpty, let chosen {
+                            let shown = field.committed.dropFirst(committed.count) + field.marked.map(\.text).joined()
+                            guard shown.contains(chosen) else { throw fail("Space did not take \"\(chosen)\"") }
+                        }
                         if key.keyCode == VirtualKey.returnKey, key.modifiers.isEmpty, wasComposing {
                             guard session.display.segments.isEmpty else { throw fail("Return left a composition") }
                             guard field.committed.count > committed.count else { throw fail("Return committed nothing") }
@@ -195,6 +199,12 @@ enum Fuzz {
         return failures
     }
 
+    /// The candidate Space is to take in Japanese, where it chooses.
+    private static func spaceTakes(_ session: InputSession) -> String? {
+        guard session.mode == .japanese, session.preferences.japaneseSpaceChooses, let page = session.display.candidates, let row = page.highlightedIndex else { return nil }
+        return page.candidates[row].text
+    }
+
     /// What holds after any key.
     private static func check(_ session: InputSession, _ field: FuzzField, _ fail: (String) -> Failure) throws {
         let display = session.display
@@ -208,6 +218,7 @@ enum Fuzz {
             if page.candidates.isEmpty { throw fail("an empty candidate page") }
             if let row = page.highlightedIndex, !page.candidates.indices.contains(row) { throw fail("highlight \(row) outside \(page.candidates.count) rows") }
             if page.candidates.contains(where: \.text.isEmpty) { throw fail("an empty candidate") }
+            if session.mode == .japanese, session.preferences.japaneseSpaceChooses, page.highlightedIndex == nil { throw fail("no row for Space to take") }
         }
     }
 
@@ -284,7 +295,7 @@ enum Fuzz {
             let cases = Array(T.allCases)
             return cases[random.next(below: cases.count)]
         }
-        switch random.next(below: 12) {
+        switch random.next(below: 13) {
         case 0:
             let script = pick(ChineseScript.self)
             return ("script \(script)", { $0.chineseScript = script })
@@ -308,6 +319,7 @@ enum Fuzz {
         case 10:
             let width = pick(PunctuationWidth.self)
             return ("punctuation \(width)", { $0.punctuationWidth = width })
+        case 11: return ("Space chooses", { $0.japaneseSpaceChooses.toggle() })
         default:
             let modes: [[InputMode]] = [[.chinese, .japanese, .english], [.japanese, .chinese, .english], [.chinese, .english], [.japanese, .english]]
             let enabled = modes[random.next(below: modes.count)]

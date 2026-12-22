@@ -210,6 +210,9 @@ enum Bench {
             switch mode {
             case .chinese where zhuyin:
                 output = session.display.segments.map(\.text).joined()
+            case .japanese where session.preferences.japaneseSpaceChooses:
+                // Space commits what the list shows first.
+                output = session.display.candidates?.candidates.first?.text ?? ""
             case .japanese:
                 let started = DispatchTime.now().uptimeNanoseconds
                 _ = session.handle(KeyInput(keyCode: VirtualKey.space, characters: " "))

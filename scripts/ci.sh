@@ -53,7 +53,7 @@ BENCH="$(swift build --package-path Packages/SuguKit -c "$CONFIGURATION" --show-
 
 # Random typing, side by side: nothing here is timed. The last has Chinese
 # that never loads: letters wait, then commit as typed.
-RUNS=("200" "200 --zhuyin" "50 --zhuyin --zhuyin-layout eten" "50 --zhuyin --zhuyin-layout ibm" "100 --failed-deploy")
+RUNS=("200" "200 --zhuyin" "50 --zhuyin --zhuyin-layout eten" "50 --zhuyin --zhuyin-layout ibm" "100 --failed-deploy" "100 --space-chooses")
 LOGS="$(mktemp -d)"
 PIDS=()
 for run in "${!RUNS[@]}"; do
