@@ -150,7 +150,7 @@ pre.notices {
 .card h2 { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 500; margin: 0 0 10px; }
 :lang(ja) .card h2, :lang(zh-Hans) .card h2, :lang(zh-Hant) .card h2 { letter-spacing: 0.01em; line-height: 1.3; }
 .card p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--secondary); max-width: 30em; }
-.glyph { margin-bottom: auto; font-size: 104px; line-height: 1; font-weight: 200; }
+.glyph { margin-bottom: auto; padding-bottom: 20px; font-size: 104px; line-height: 1; font-weight: 200; }
 
 .keys { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: auto; }
 kbd {
