@@ -417,7 +417,10 @@ public final class LearnedStore {
     /// learned emoji would take that word's place.
     private static func lessons(of commit: Commit) -> [Commit.Clause] {
         var lessons = commit.clauses.filter { $0.text != $0.reading }
-        if commit.mayBeWord, commit.text.count <= maximumWordLength, commit.text != commit.reading, !lessons.contains(where: { $0.text == commit.text }) {
+        if let word = commit.spelledOut {
+            // The word is what was chosen, not the characters it took.
+            lessons = lessons.map { .init(reading: $0.reading, text: $0.text) } + [word]
+        } else if commit.mayBeWord, commit.text.count <= maximumWordLength, commit.text != commit.reading, !lessons.contains(where: { $0.text == commit.text }) {
             lessons.append(.init(reading: commit.reading, text: commit.text))
         }
         return lessons.filter { !containsEmoji($0.text) }

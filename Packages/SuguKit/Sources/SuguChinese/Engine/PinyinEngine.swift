@@ -293,7 +293,8 @@ public final class PinyinEngine: CompositionEngine {
     private func finish() -> Commit {
         let reading = String(decoding: keys, as: UTF8.self), rest = String(decoding: keys[start...], as: UTF8.self)
         // Words chosen one at a time are each a word; what they make up
-        // together is not, nor is a character taken from one.
+        // together is not (but see `Commit.spelledOut`), nor is a character
+        // taken from one.
         let isWord = chosen.count == 1 && rest.isEmpty && chosen[0].takesLast == nil
         var commit = Commit(text: shownBefore + rest, reading: reading, clauses: clauses, mayBeWord: isWord)
         if let first = chosen.first?.offeredRest, first.end == keys.count { commit.offered = first.text }

@@ -57,6 +57,22 @@ struct LearnedStoreTests {
         #expect(store.allWords().filter(\.isUsersChoice).count == 3)
     }
 
+    /// A name picked a character at a time is one word, and its characters
+    /// are learned as before but not as choices.
+    @Test func aNameSpelledOutIsOneWord() throws {
+        let store = try makeStore()
+        var commit = Commit(text: "林知夏", reading: "linzhixia", clauses: [
+            .init(reading: "lin", text: "林", chosenOver: "临"), .init(reading: "zhi", text: "知", chosenOver: "之"), .init(reading: "xia", text: "夏", chosenOver: "下"),
+        ], mayBeWord: false)
+        commit.offered = "临芝下"
+        store.learn(commit, mode: .chinese)
+        #expect(Set(store.allWords().map(\.text)) == ["林知夏", "林", "知", "夏"])
+        #expect(store.allWords().filter(\.isUsersChoice).map(\.text) == ["林知夏"])
+        #expect(store.lookup("linzhixia", mode: .chinese).first?.chosenOver == "临芝下")
+        store.unlearn(commit, mode: .chinese)
+        #expect(store.count == 0)
+    }
+
     /// A copy from another Mac brings what it was chosen over, the later
     /// one winning; one without it takes nothing away.
     @Test func mergingKeepsWhatWordsWereChosenOver() throws {

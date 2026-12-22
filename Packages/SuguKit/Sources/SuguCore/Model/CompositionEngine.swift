@@ -47,6 +47,19 @@ public struct Commit: Sendable, Equatable {
         self.mayBeWord = mayBeWord
     }
 
+    /// Longest word taken for one spelled out in single characters.
+    static let longestSpelledOut = 6
+
+    /// The whole as one word, when each character was chosen by itself and
+    /// Sugu had offered another for one of them: how a name no dictionary
+    /// has is typed.
+    public var spelledOut: Clause? {
+        guard (2...Self.longestSpelledOut).contains(clauses.count),
+              clauses.allSatisfy({ $0.text.count == 1 && $0.text.allSatisfy(\.isHan) }), clauses.contains(where: { $0.chosenOver != nil }),
+              clauses.map(\.text).joined() == text else { return nil }
+        return Clause(reading: reading, text: text, chosenOver: offered ?? clauses.map { $0.chosenOver ?? $0.text }.joined())
+    }
+
     /// This commit with the start of its composition, which was let go of
     /// (`CompositionEngine.takeOverflow`).
     public func following(_ head: Commit?) -> Commit {

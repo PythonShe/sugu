@@ -30,7 +30,7 @@ final class ChineseSessionTests {
         @MainActor var page: [String] { session.display.candidates?.candidates.map(\.text) ?? [] }
 
         @MainActor func choose(_ text: String) throws {
-            for _ in 0..<5 where !page.contains(text) { press(VirtualKey.pageDown) }
+            for _ in 0..<60 where !page.contains(text) { press(VirtualKey.pageDown) }
             session.selectCandidate(onPage: try #require(page.firstIndex(of: text), "\(page)"))
         }
     }
@@ -69,6 +69,23 @@ final class ChineseSessionTests {
             setup.press(VirtualKey.escape)
         }
         #expect(script == .japanese || Set(setup.store.allWords().map(\.text)) == ["研究", "概念", "欠款"])
+    }
+
+    /// A name picked a character at a time comes back whole, and the list
+    /// of the user's choices has it and nothing else.
+    @Test func aNameSpelledOutComesBackWhole() async throws {
+        let setup = try await setUp()
+        setup.type("jintiantianqihenhao ")
+        setup.type("linzhixia")
+        let first = try #require(setup.page.first)
+        #expect(!setup.page.contains("林知夏"))
+        for character in ["林", "知", "夏"] { try setup.choose(character) }
+        #expect(setup.field.document == "今天天气很好林知夏")
+        let choices = setup.store.allWords().filter(\.isUsersChoice)
+        #expect(choices.map(\.text) == ["林知夏"] && choices.map(\.chosenOver) == [first])
+        await setup.hub.waitForLearnedWords()
+        setup.type("linzhixia")
+        #expect(setup.page.contains("林知夏"))
     }
 
     /// Selected text is converted after the text it follows, not after what
