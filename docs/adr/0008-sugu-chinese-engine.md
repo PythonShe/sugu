@@ -60,8 +60,11 @@ decisions 6 and 8 of ADR 0005.
    longest match in it. On 2.1 million texts it writes what OpenCC writes in
    every script but Japanese, where 52 differ, for the better (方便麺).
 
-10. **Budgets hold.** Decoding is synchronous. A key takes about 2.5 ms p99
-    on Apple silicon, and the process has a footprint of about 80 MB.
+10. **Budgets hold on the Mac it was built on.** Decoding is synchronous. A
+    key takes about 2.5 ms p99 on an Apple M5 Pro, and the process has a
+    footprint of about 80 MB. GitHub's hosted Mac, a small virtual machine,
+    takes 9.6 ms p99 where librime took 3.6 ms, over the 5 ms budget. Slower
+    Macs, Intel ones among them, are still to be timed.
 
 11. **A composition does not grow without end.** Past 80 keys, some 25
     syllables, pinyin commits its start, as Zhuyin does past 20 syllables,
