@@ -53,8 +53,9 @@ public final class AzooKeyEngine: CompositionEngine {
     /// lattice in a way that can trap when the lattice grew from other
     /// input (D-051, D-060), so the same input never reaches it twice in a
     /// row: every request asks for predictions alike, and an unchanged
-    /// input takes the last result.
-    private var lastRequest: (input: ComposingText, result: ConversionResult)?
+    /// input takes the last result. A result out of date is nil, and the
+    /// converter then starts the input afresh.
+    private var lastRequest: (input: ComposingText, result: ConversionResult?)?
     /// The dictionary the converter and the refiner read: from its files
     /// at each lookup until `adopt(_:)` hands over one held in memory.
     private var dictionary = DicdataStore.withDefaultDictionary()
@@ -114,7 +115,7 @@ public final class AzooKeyEngine: CompositionEngine {
     public func update(_ configuration: Configuration) {
         let previous = self.configuration
         self.configuration = configuration
-        lastRequest = nil
+        lastRequest?.result = nil
         releaseZenzaiIfUnused()
         if previous.phoneticRomaji != configuration.phoneticRomaji || previous.contextualN != configuration.contextualN
             || previous.kanaInput != configuration.kanaInput {
@@ -151,7 +152,7 @@ public final class AzooKeyEngine: CompositionEngine {
             )
         }
         prepareConverter()
-        lastRequest = nil
+        lastRequest?.result = nil
         loadedRefiner?.userWords = Set(words.map(\.text))
     }
 
@@ -318,7 +319,10 @@ public final class AzooKeyEngine: CompositionEngine {
     /// The converter's results for `input`, with predictions when they
     /// are on.
     private func request(_ input: ComposingText) -> ConversionResult {
-        if let lastRequest, lastRequest.input == input { return lastRequest.result }
+        if let lastRequest, lastRequest.input == input {
+            if let result = lastRequest.result { return result }
+            converter.stopComposition()
+        }
         let result = converter.requestCandidates(input, options: options(predictions: configuration.predictions))
         lastRequest = (input, result)
         return result
@@ -573,7 +577,7 @@ public final class AzooKeyEngine: CompositionEngine {
     }
 
     public func setLeftContext(_ text: String) {
-        if text != leftContext { lastRequest = nil }
+        if text != leftContext { lastRequest?.result = nil }
         leftContext = text
     }
 
