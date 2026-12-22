@@ -8,12 +8,6 @@ allowBuilds:
 engineStrict: true
 
 overrides:
-  # @napi-rs/wasm-runtime accepts emnapi 2.0 betas as a peer, and the
-  # language server behind `astro check` then gets runtime 2.0.0-beta.2 with
-  # core 1.11.3, which fails at load (this.bridge.setLastError is not a
-  # function). Hold both to 1.x until the 2.0 line is released.
-  '@emnapi/core': ^1.11.3
-  '@emnapi/runtime': ^1.11.3
   # svgo 4.1.0, the latest, asks for css-what 7, which has three advisories
   # fixed only in 8.1. svgo's own fix (svg/svgo#2357) is these two versions;
   # drop both once it is released.
