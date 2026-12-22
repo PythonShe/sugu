@@ -202,7 +202,7 @@ public final class ModelLibrary {
 /// The compiled download `ModelLibrary` offers; scripts/build-loanword-download.sh
 /// prints these values.
 enum LoanwordDownload {
-    static let version = "2026-11-28"
-    static let sha256 = "ce71b809682373623b787490d75c78980fd3baff736e475e675fa8e6ef23c5fc"
-    static let size: Int64 = 1_552_194
+    static let version = "2026-12-22"
+    static let sha256 = "1d449c074cf742de5102891f2e1d9c8b1b07c5361c57f25063ba353392f35c63"
+    static let size: Int64 = 1_552_505
 }
