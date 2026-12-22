@@ -43,9 +43,15 @@ public enum Lexicon {
     }
 
     /// The most frequent lowercase English words from a Rime English
-    /// dictionary (word, code, weight).
-    public static func englishWords(fromRimeDictionary text: String, limit: Int) -> [String] {
-        var weighted: [(String, Int)] = []
+    /// dictionary (word, code, weight). `abbreviations` is a table of words
+    /// typed by a short form (translation, t9n). They are missing from the
+    /// dictionary and have no weights, so all of them are kept.
+    public static func englishWords(fromRimeDictionary text: String, abbreviations: String, limit: Int) -> [String] {
+        var weighted: [(String, Int)] = abbreviations.split(whereSeparator: \.isNewline).compactMap { line in
+            let columns = line.split(separator: "\t")
+            guard columns.count >= 2, columns[0].allSatisfy(\.isASCIILowercaseLetter) else { return nil }
+            return (String(columns[0]), Int.max)
+        }
         for line in text.split(whereSeparator: \.isNewline) {
             let columns = line.split(separator: "\t")
             guard columns.count >= 3, let weight = Int(columns[2]) else { continue }

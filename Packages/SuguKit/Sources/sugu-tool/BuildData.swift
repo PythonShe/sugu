@@ -27,7 +27,7 @@ enum BuildData {
 
         let syllables = Lexicon.syllables(fromRimeDictionary: try table("zi")).sorted()
         try write(syllables.joined(separator: "\n") + "\n", to: lists.appendingPathComponent(Lexicon.syllablesFile))
-        let english = Lexicon.englishWords(fromRimeDictionary: try table("en"), limit: 30_000)
+        let english = Lexicon.englishWords(fromRimeDictionary: try table("en"), abbreviations: try table("mixed"), limit: 30_000)
         try write(english.joined(separator: "\n") + "\n", to: lists.appendingPathComponent(Lexicon.englishWordsFile))
         print("word lists: \(syllables.count) syllables, \(english.count) English words")
     }

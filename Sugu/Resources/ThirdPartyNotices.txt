@@ -14,7 +14,7 @@ license.
 
 ================================================================================
 
-rime-wanxiang v18.2.1 (dictionary data, compiled)
+rime-wanxiang v18.4.1 (dictionary data, compiled)
 https://github.com/amzxyz/rime_wanxiang
 License: CC-BY-4.0
 

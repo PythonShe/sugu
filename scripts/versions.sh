@@ -1,10 +1,11 @@
 # Pinned versions of everything Sugu builds or bundles from outside the repo.
 # Sourced by the scripts in this directory.
 
-WANXIANG_REF=v18.2.1
-WANXIANG_SHA256=d4353e223debc973a2424163771a90edd2d7cdc150e259b50dcbec8735ccbe81
-# The tables BuildData reads: Chinese words, plus en for the English word list.
-WANXIANG_DICTS="zi jichu cuoyin duoyin diming mingren yiren en"
+WANXIANG_REF=v18.4.1
+WANXIANG_SHA256=3b4f08e93bd1b50fcc4c816df28710a1178ddd6a971b85d4e1ccf72f2e987633
+# The tables BuildData reads: Chinese words, plus en and mixed for the English
+# word list.
+WANXIANG_DICTS="zi jichu cuoyin duoyin diming mingren yiren en mixed"
 
 # OpenCC's dictionaries (Apache-2.0), for Traditional and Japanese forms.
 OPENCC_REF=ver.1.4.2

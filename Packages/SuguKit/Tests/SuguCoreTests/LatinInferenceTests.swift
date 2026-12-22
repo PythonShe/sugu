@@ -32,4 +32,11 @@ struct LatinInferenceTests {
         let dictionary = "绿\tlǜ\t1\n略\tlüè\t1\n女\tnǚ\t1\n好\thǎo\t1\n"
         #expect(Lexicon.syllables(fromRimeDictionary: dictionary) == ["lv", "lve", "nv", "hao"])
     }
+
+    /// Words typed by a short form are in a table of their own, unweighted.
+    @Test func englishWordsIncludeThoseWithAnAbbreviation() {
+        let english = "the\tthe\t900\nZig\tZig\t800\nword\tword\t20\nrare\trare\t1\nnoweight\tnoweight\n"
+        let mixed = "name: mixed\n2B\t2B\nA\u{73ed}\tA'b\u{0101}n\ntranslation\tt9n\n"
+        #expect(Lexicon.englishWords(fromRimeDictionary: english, abbreviations: mixed, limit: 3) == ["translation", "the", "word"])
+    }
 }
