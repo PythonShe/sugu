@@ -26,9 +26,8 @@ enum Fuzz {
     /// standard error. With `soak`, the memory in use is printed every
     /// `soak` sessions, and between sessions the main queue and run loop
     /// run and autoreleased objects go, as between events in the app. With
-    /// `failedDeploy`, the Chinese engines have no data, so none is ever
-    /// ready; with
-    /// `zenzaiModel`, Japanese converts with Zenzai.
+    /// `failedDeploy`, the Chinese engine has no data, so it is never ready;
+    /// with `zenzaiModel`, Japanese converts with Zenzai.
     /// Sessions that change settings or pause depend on how long engines
     /// take to set up, so they may not replay exactly.
     static func run(data: URL, sessions: Range<Int>, seed: UInt64, trace: Bool, soak: Int? = nil, failedDeploy: Bool = false, zenzaiModel: URL? = nil, configure: (inout Preferences) -> Void) async throws -> [Failure] {
@@ -38,14 +37,11 @@ enum Fuzz {
         preferences.rememberModePerApp = false
         configure(&preferences)
         let lexicon = data.appendingPathComponent("Lexicon")
-        let rime = failedDeploy ? work.appendingPathComponent("NoRime") : data.appendingPathComponent("Rime")
-        try FileManager.default.createDirectory(at: rime, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
         let syllables = Lexicon.load(Lexicon.syllablesFile, in: lexicon)
         let store = try LearnedStore(url: work.appendingPathComponent("learned.sqlite"), syllabary: PinyinSyllabary(syllables))
         let locations = EngineHub.Locations(
-            chinese: failedDeploy ? rime : data.appendingPathComponent("Chinese"),
-            rimeShared: rime,
-            rimeUser: work.appendingPathComponent("Rime"),
+            chinese: failedDeploy ? work.appendingPathComponent("Nothing") : data.appendingPathComponent("Chinese"),
             azooKey: work.appendingPathComponent("AzooKey"),
             models: work.appendingPathComponent("Models"),
             lexicon: lexicon,
@@ -239,7 +235,7 @@ enum Fuzz {
         case select(Int)
         /// Secure input turned on or off.
         case secureInput
-        /// Chinese setup tried again, as from Settings.
+        /// Chinese loaded again after it failed, as from Settings.
         case retryChinese
     }
 
@@ -277,7 +273,7 @@ enum Fuzz {
             let cases = Array(T.allCases)
             return cases[random.next(below: cases.count)]
         }
-        switch random.next(below: 13) {
+        switch random.next(below: 12) {
         case 0:
             let script = pick(ChineseScript.self)
             return ("script \(script)", { $0.chineseScript = script })
@@ -301,9 +297,6 @@ enum Fuzz {
         case 10:
             let width = pick(PunctuationWidth.self)
             return ("punctuation \(width)", { $0.punctuationWidth = width })
-        case 11:
-            let engine = pick(ChineseEngineKind.self)
-            return ("engine \(engine)", { $0.chineseEngine = engine })
         default:
             let modes: [[InputMode]] = [[.chinese, .japanese, .english], [.japanese, .chinese, .english], [.chinese, .english], [.japanese, .english]]
             let enabled = modes[random.next(below: modes.count)]

@@ -63,16 +63,16 @@ final class FakeAssistant: LanguageAssistant {
     func perform(_ task: TextTask, on text: String) async -> [String] { results }
 }
 
-/// An engine with a fixed table of readings, standing in for librime or
-/// AzooKey so session behavior can be tested exactly.
+/// An engine with a fixed table of readings, standing in for the real
+/// ones so session behavior can be tested exactly.
 @MainActor
 final class FakeEngine: CompositionEngine {
     var table: [String: [String]]
     var converts: Bool
     /// Candidates the engine tags as names.
     var properNouns: Set<String> = []
-    /// Readings whose first candidate covers only their start, as librime
-    /// selects a phrase for the first syllables and keeps composing.
+    /// Readings whose first candidate covers only their start, as when a
+    /// word for the first syllables is chosen and the rest goes on.
     var partial: [String: (consumed: Int, text: String)] = [:]
     /// Ranks by the context itself, as Sugu's Chinese engine does.
     var readsContext = false
@@ -143,8 +143,7 @@ final class FakeEngine: CompositionEngine {
     func commitConverted() -> Commit? {
         guard !input.isEmpty else { return nil }
         if converting, case .committed(let commit) = select(highlighted) { return commit }
-        // Like librime, an engine without a conversion step commits its
-        // first candidate.
+        // An engine without a conversion step commits its first candidate.
         if !converts, table[input]?.isEmpty == false, case .committed(let commit) = select(0) { return commit }
         return commitRaw()
     }

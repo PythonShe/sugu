@@ -4,11 +4,11 @@ import SuguChinese
 import SuguCore
 import SuguLM
 
-/// Loads Sugu's own Chinese engine and keeps it in step with the settings
-/// and the user's words. What it reads is mapped into memory once; an
+/// Loads the Chinese engine and keeps it in step with the settings and the
+/// user's words. What it reads is mapped into memory once; an
 /// engine is made anew when the way Chinese is typed changes.
 @MainActor
-final class SuguChineseHost {
+final class ChineseHost {
     /// How Chinese is typed, which an engine is made for.
     struct Configuration: Equatable {
         var keyboard: ChineseKeyboard
@@ -25,15 +25,18 @@ final class SuguChineseHost {
     private var resources: ChineseResources?
     private var emoji: EmojiTable?
     private(set) var loading: Task<Void, Never>?
-    /// The files are missing or damaged; Chinese is librime's then.
+    /// The files are missing or damaged: Chinese does not convert.
     private(set) var error: (any Error)?
+    /// When to try them again after that.
+    private var retryAt = ContinuousClock.now
+    private static let retryDelay = Duration.seconds(30)
 
     /// Converts text from Simplified to a script, and any text to
     /// Simplified.
     var convert: (String, ChineseScript) -> String = { text, _ in text }
     /// The user's words for a reading, for Zhuyin's candidate window.
     var learnedWords: ((String) -> [String])?
-    /// Called when an engine has become ready.
+    /// Called when an engine has become ready, or could not.
     var onReady: (() -> Void)?
 
     private var script: ChineseScript
@@ -53,9 +56,10 @@ final class SuguChineseHost {
 
     // MARK: Engine
 
-    /// Makes the engine in the background unless it is there or on its way.
+    /// Makes the engine in the background unless it is there or on its way,
+    /// or failed a moment ago.
     func prepare() {
-        guard engine == nil, loading == nil, error == nil else { return }
+        guard engine == nil, loading == nil, error == nil || ContinuousClock.now >= retryAt else { return }
         loading = Task {
             let started = ContinuousClock.now
             do {
@@ -65,20 +69,20 @@ final class SuguChineseHost {
                 } else {
                     let locations = locations
                     let (loaded, emoji) = try await Task.detached(priority: .userInitiated) {
-                        (try ChineseResources(directory: locations.chinese), try? EmojiTable(contentsOf: locations.emoji))
+                        (try ChineseResources(directory: locations.chinese), try? EmojiTable(contentsOf: locations.chinese.appendingPathComponent(ChineseData.emojiFile)))
                     }.value
-                    guard !Task.isCancelled else { return }
                     if loaded.model == nil { Log.engines.error("The Chinese language model did not load") }
                     resources = loaded
                     self.resources = loaded
                     self.emoji = emoji
                 }
                 makeEngine(with: resources)
+                error = nil
                 Log.engines.notice("Chinese ready in \(ContinuousClock.now - started, privacy: .public)")
             } catch {
-                guard !Task.isCancelled else { return }
                 Log.engines.error("Chinese data did not load: \(String(describing: error), privacy: .public)")
                 self.error = error
+                retryAt = ContinuousClock.now + Self.retryDelay
             }
             loading = nil
             onReady?()
@@ -129,22 +133,14 @@ final class SuguChineseHost {
         (engine as? PinyinEngine)?.toScript = script == .simplified ? nil : { [weak self] in self?.convert($0, script) ?? $0 }
     }
 
-    /// Lets go of the engine and its files, for another engine in use.
-    func unload() {
-        loading?.cancel()
-        loading = nil
-        wordsUpdate?.cancel()
-        wordsUpdate = nil
-        wordBuilder = UserWordBuilder()
-        engine = nil
-        converter = nil
-        resources = nil
-        emoji = nil
-        error = nil
+    /// Tries files that failed to load again now.
+    func retry() {
+        retryAt = ContinuousClock.now
+        prepare()
     }
 
     /// Runs `body` as soon as nothing is being composed.
-    private func whenIdle(_ body: @escaping (SuguChineseHost) -> Void) {
+    private func whenIdle(_ body: @escaping (ChineseHost) -> Void) {
         if engine?.state.isEmpty ?? true { return body(self) }
         Task { [weak self] in
             while let engine = self?.engine, !engine.state.isEmpty { try? await Task.sleep(for: .milliseconds(250)) }

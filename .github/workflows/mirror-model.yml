@@ -10,17 +10,14 @@ on:
   workflow_dispatch:
     inputs:
       key:
-        description: Key in the bucket, under models/
+        description: Key in the bucket, as models/<name>-<start of the SHA-256>.<extension>
         required: true
-        default: models/wanxiang-lts-zh-hans-9eedac1d.gram
       source:
         description: URL to download the file from
         required: true
-        default: https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram
       sha256:
         description: The file's pinned SHA-256
         required: true
-        default: 9eedac1d836f3fdafb61b162035c8937253aedc106be40b2b957d9ab64e9ed89
 
 permissions:
   contents: read

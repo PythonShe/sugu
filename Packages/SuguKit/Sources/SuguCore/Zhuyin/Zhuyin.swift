@@ -1,7 +1,7 @@
 import Foundation
 
 /// Zhuyin (Bopomofo): its symbols, the standard keyboard (大千), and the
-/// pinyin of a syllable, with which librime's pinyin dictionary is read.
+/// pinyin of a syllable, with which the pinyin dictionary is read.
 /// Written by Sugu from the standard tables.
 public enum Zhuyin {
     public enum Tone: Int, Sendable, CaseIterable {
@@ -176,7 +176,7 @@ public enum Zhuyin {
             Zhuyin.pinyin(initial: initial, medial: medial, final: final)
         }
 
-        /// What librime reads for the syllable: pinyin then the tone's
+        /// What the engine reads for the syllable: pinyin then the tone's
         /// digit (`ni3`, `de5`).
         public var code: String? {
             guard let pinyin, let tone else { return nil }
@@ -282,73 +282,4 @@ public enum Zhuyin {
         }
         return letters.isEmpty && !result.isEmpty ? result : nil
     }
-
-    /// A code written as the dictionary writes the syllable, with its
-    /// tone marked (`ni3` → `nǐ`, `lve4` → `lüè`, `de5` → `de`): on a or
-    /// e, on the o of ou, else on the last vowel.
-    public static func tonedPinyin(ofCode code: String) -> String? {
-        guard let digit = code.last?.wholeNumberValue, let tone = Tone(rawValue: digit) else { return nil }
-        var letters = Array(code.dropLast())
-        guard !letters.isEmpty, letters.allSatisfy(\.isASCIILowercaseLetter) else { return nil }
-        if tone != .neutral {
-            let vowels: [Character] = ["a", "e", "o", "i", "u", "v"]
-            let target = letters.firstIndex(of: "a") ?? letters.firstIndex(of: "e")
-                ?? letters.indices.first { letters[$0] == "o" && letters.indices.contains($0 + 1) && letters[$0 + 1] == "u" }
-                ?? letters.lastIndex { vowels.contains($0) }
-            guard let target, let marked = marks[letters[target]]?[tone.rawValue - 1] else { return nil }
-            letters[target] = marked
-        }
-        return String(letters).replacingOccurrences(of: "v", with: "ü")
-    }
-
-    private static let marks: [Character: [Character]] = [
-        "a": Array("āáǎà"), "o": Array("ōóǒò"), "e": Array("ēéěè"), "i": Array("īíǐì"), "u": Array("ūúǔù"), "v": Array("ǖǘǚǜ"),
-    ]
-
-    /// The code librime reads for a tone-marked pinyin syllable of the
-    /// dictionary (`nǐ` → `ni3`, `de` → `de5`), as the schema's `tones`
-    /// rules write it.
-    public static func code(ofTonedPinyin syllable: String) -> String {
-        var letters = ""
-        var tone = Tone.neutral
-        for character in syllable {
-            if let (base, marked) = toneMarks[character] {
-                letters.append(base)
-                tone = marked
-            } else {
-                letters.append(character == "ü" ? "v" : character)
-            }
-        }
-        return letters + String(tone.rawValue)
-    }
-
-    private static let toneMarks: [Character: (Character, Tone)] = {
-        var marks: [Character: (Character, Tone)] = [:]
-        let rows: [(Character, String)] = [("a", "āáǎà"), ("o", "ōóǒò"), ("e", "ēéěè"), ("i", "īíǐì"), ("u", "ūúǔù"), ("v", "ǖǘǚǜ")]
-        for (base, marked) in rows {
-            for (index, character) in marked.enumerated() { marks[character] = (base, Tone(rawValue: index + 1)!) }
-        }
-        marks["ń"] = ("n", .second)
-        marks["ň"] = ("n", .third)
-        marks["ǹ"] = ("n", .fourth)
-        marks["ḿ"] = ("m", .second)
-        marks["m\u{300}"] = ("m", .fourth)
-        return marks
-    }()
-
-    /// librime spelling rules that rewrite the dictionary's tone-marked
-    /// syllables as `code(ofTonedPinyin:)` does: each marked vowel becomes
-    /// its letter and the tone's digit, the digit moves to the end, and a
-    /// syllable without a mark takes the neutral tone.
-    public static let toneRules: [String] = {
-        var rules: [String] = []
-        for (character, (base, tone)) in toneMarks.sorted(by: { $0.key < $1.key }) {
-            rules.append("xform/\(character)/\(base)\(tone.rawValue)/")
-        }
-        rules.append("xlit/ü/v/")
-        rules.append("xform/^([a-z]*)([1-4])([a-z]*)$/$1$3$2/")
-        rules.append("xform/^([a-z]+)$/$1_/")
-        rules.append("xform/_$/5/")
-        return rules
-    }()
 }

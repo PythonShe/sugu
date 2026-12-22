@@ -46,10 +46,6 @@ CHECK=--check
 # shellcheck disable=SC2086 # CHECK is one flag or none.
 swift run --package-path Packages/SuguKit -c release sugu-bench \
   --data Data --bench Bench --json "${SUGU_BENCH_JSON:-/dev/null}" $CHECK
-# The other Chinese engine Settings offers.
-# shellcheck disable=SC2086
-swift run --package-path Packages/SuguKit -c release sugu-bench \
-  --data Data --bench Bench --engine rime $CHECK
 # Fuzz progress goes to stderr; it is shown only when a run fails.
 fuzz() {
   local log
@@ -64,9 +60,8 @@ fuzz() {
 }
 fuzz 200
 fuzz 200 --zhuyin
-fuzz 100 --engine rime
 for layout in eten ibm; do
   fuzz 50 --zhuyin --zhuyin-layout "$layout"
 done
-# Chinese that never sets up: letters wait, then commit as typed.
+# Chinese that never loads: letters wait, then commit as typed.
 fuzz 100 --failed-deploy

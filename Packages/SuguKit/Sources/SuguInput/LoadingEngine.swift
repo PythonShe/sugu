@@ -1,9 +1,9 @@
 import SuguCore
 
-/// Holds the letters of a Chinese composition typed while librime is still
-/// being set up, so they are not typed into the document; the session hands
-/// them to librime once it is ready. Should setup fail, the letters can
-/// still be committed as typed.
+/// Holds the letters of a Chinese composition typed while the engine is still
+/// loading, so they are not typed into the document; the session hands them
+/// over once it is ready. Should loading fail, the letters can still be
+/// committed as typed.
 @MainActor
 final class LoadingEngine: CompositionEngine {
     private var text = ""

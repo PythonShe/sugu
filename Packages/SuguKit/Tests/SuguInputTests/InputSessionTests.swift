@@ -53,7 +53,7 @@ struct InputSessionTests {
         #expect(session.display.candidates?.candidates.first?.text == "拟好")
     }
 
-    /// Letters typed while librime is set up stay in the composition and
+    /// Letters typed while Chinese loads stay in the composition and
     /// move to it once it is ready.
     @Test func lettersWaitForTheChineseEngine() {
         source.engines[.chinese] = nil

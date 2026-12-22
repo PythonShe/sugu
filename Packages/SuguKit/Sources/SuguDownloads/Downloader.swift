@@ -23,15 +23,14 @@ public enum Downloader {
         try? fm.removeItem(at: staging)
         defer { try? fm.removeItem(at: staging) }
 
-        do {
-            try await fetch(download.url, as: download, to: staging, session: session, progress: progress)
-        } catch {
-            // A server without the file, with another one under its name,
-            // or out of reach; a cancel stays a cancel.
-            guard let fallback = download.fallback, !(error is CancellationError), (error as? URLError)?.code != .cancelled else { throw error }
-            try? fm.removeItem(at: staging)
-            try await fetch(fallback, as: download, to: staging, session: session, progress: progress)
+        let delegate = ProgressDelegate(expected: download.size, progress: progress)
+        let (location, response) = try await session.download(from: download.url, delegate: delegate)
+        try fm.moveItem(at: location, to: staging)
+        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+            throw DownloadError.server(status: http.statusCode)
         }
+        let digest = try await Task.detached(priority: .utility) { try sha256(of: staging) }.value
+        guard digest == download.sha256 else { throw DownloadError.checksumMismatch }
         // The checksum runs detached; a cancel during it must not install.
         try Task.checkCancellation()
         if fm.fileExists(atPath: destination.path) {
@@ -39,21 +38,6 @@ public enum Downloader {
         } else {
             try fm.moveItem(at: staging, to: destination)
         }
-    }
-
-    /// Downloads `url` to `staging` and checks it is the file `download` names.
-    private static func fetch(
-        _ url: URL, as download: Download, to staging: URL, session: URLSession,
-        progress: @escaping @MainActor @Sendable (Double) -> Void
-    ) async throws {
-        let delegate = ProgressDelegate(expected: download.size, progress: progress)
-        let (location, response) = try await session.download(from: url, delegate: delegate)
-        try FileManager.default.moveItem(at: location, to: staging)
-        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-            throw DownloadError.server(status: http.statusCode)
-        }
-        let digest = try await Task.detached(priority: .utility) { try sha256(of: staging) }.value
-        guard digest == download.sha256 else { throw DownloadError.checksumMismatch }
     }
 
     /// Lowercase hex SHA-256 of a file, read in chunks.

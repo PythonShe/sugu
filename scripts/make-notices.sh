@@ -1,7 +1,7 @@
 #!/bin/bash
 # Writes Sugu/Resources/ThirdPartyNotices.txt from the license files of
-# everything the app bundles: SwiftPM checkouts, the librime build sources
-# in .vendor/, and pinned license texts for code that ships without one.
+# everything the app bundles: SwiftPM checkouts, the data sources in
+# .vendor/, and pinned license texts for code that ships without one.
 # Run after changing a dependency; the output is committed.
 set -euo pipefail
 
@@ -10,13 +10,11 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 KIT="$ROOT/Packages/SuguKit"
 CHECKOUTS="$KIT/.build/checkouts"
-RIME="$ROOT/.vendor/librime/src"
 CACHE="$ROOT/.vendor/notices"
 OUT="$ROOT/Sugu/Resources/ThirdPartyNotices.txt"
 
 swift package --package-path "$KIT" resolve >/dev/null
-[[ -d "$RIME/librime" ]] || { echo "run scripts/build-librime.sh first" >&2; exit 1; }
-[[ -f "$ROOT/.vendor/wanxiang/LICENSE" && -f "$ROOT/.vendor/cldr/LICENSE" && -f "$ROOT/.vendor/unidic/BSD" && -f "$ROOT/.vendor/cldr-names/LICENSE" && -f "$ROOT/.vendor/chinese-model/NOTICE" ]] || { echo "run scripts/fetch-data.sh first" >&2; exit 1; }
+[[ -f "$ROOT/.vendor/wanxiang/LICENSE" && -f "$ROOT/.vendor/opencc/LICENSE" && -f "$ROOT/.vendor/cldr/LICENSE" && -f "$ROOT/.vendor/unidic/BSD" && -f "$ROOT/.vendor/cldr-names/LICENSE" && -f "$ROOT/.vendor/chinese-model/NOTICE" ]] || { echo "run scripts/fetch-data.sh first" >&2; exit 1; }
 
 # fetch <name> <url> <sha256>: a pinned license text, cached in .vendor as
 # $CACHE/<name>. Called as a plain statement (not in $(...)), so a failed
@@ -36,8 +34,8 @@ fetch() {
 
 fetch mozc-LICENSE "https://raw.githubusercontent.com/google/mozc/$MOZC_REF/LICENSE" "$MOZC_LICENSE_SHA256"
 fetch cldr-LICENSE "https://raw.githubusercontent.com/unicode-org/cldr/$CLDR_REF/LICENSE" "$CLDR_LICENSE_SHA256"
+fetch marisa-trie-LICENSE "https://raw.githubusercontent.com/s-yata/marisa-trie/$MARISA_REF/COPYING.md" "$MARISA_LICENSE_SHA256"
 fetch llama.cpp-LICENSE "https://raw.githubusercontent.com/azooKey/llama.cpp/$LLAMA_CPP_REF/LICENSE" "$LLAMA_CPP_LICENSE_SHA256"
-fetch rapidjson-LICENSE "https://raw.githubusercontent.com/Tencent/rapidjson/$RAPIDJSON_REF/license.txt" "$RAPIDJSON_LICENSE_SHA256"
 fetch sparkle-LICENSE "https://raw.githubusercontent.com/sparkle-project/Sparkle/$SPARKLE_VERSION/LICENSE" "$SPARKLE_LICENSE_SHA256"
 fetch cc-by-2.0-fr.html \
   "https://raw.githubusercontent.com/creativecommons/cc-legal-tools-data/$CC_LEGAL_TOOLS_REF/docs/licenses/by/2.0/fr/legalcode.fr.html" \
@@ -49,8 +47,8 @@ WIKIDATA_NOTICE="$CACHE/wikidata-notice.txt"
 } >"$WIKIDATA_NOTICE"
 TATOEBA_NOTICE="$CACHE/tatoeba-notice.txt"
 {
-  echo "Sugu bundles character n-gram statistics computed from Japanese and"
-  echo "Mandarin sentences by the contributors of Tatoeba (https://tatoeba.org),"
+  echo "Sugu bundles character n-gram statistics computed from Japanese"
+  echo "sentences by the contributors of Tatoeba (https://tatoeba.org),"
   echo "taken from the OPUS Tatoeba $TATOEBA_OPUS_VERSION snapshot"
   echo "(https://opus.nlpl.eu/Tatoeba). The sentences themselves are not included."
   echo "Licensed under Creative Commons Paternité 2.0 France:"
@@ -69,10 +67,6 @@ CHINESE_MODEL_NOTICE="$CACHE/chinese-model-notice.txt"
   echo
   cat "$ROOT/.vendor/chinese-model/LICENSE"
 } >"$CHINESE_MODEL_NOTICE"
-
-# The X11 key names librime compiles in carry their notice in the header.
-X11_NOTICE="$CACHE/x11-keysym-notice.txt"
-sed -n '2,/^\*\*\*\*/p' "$RIME/librime/include/X11/keysymdef.h" | sed '$d' >"$X11_NOTICE"
 
 version() {
   python3 -I -c 'import json, sys
@@ -111,18 +105,8 @@ entry() {
   echo "license."
 } >"$TMP"
 
-entry "librime $LIBRIME_REF" "https://github.com/rime/librime" "BSD-3-Clause" "$RIME/librime/LICENSE"
-entry "librime-octagram" "https://github.com/lotem/librime-octagram" "BSD-3-Clause" "$RIME/librime-octagram/LICENSE"
-entry "LevelDB (with librime)" "https://github.com/google/leveldb" "BSD-3-Clause" "$RIME/librime/deps/leveldb/LICENSE"
-entry "marisa-trie (with librime and SwiftyMarisa)" "https://github.com/s-yata/marisa-trie" \
-  "BSD-2-Clause (chosen from BSD-2-Clause OR LGPL-2.1-or-later)" "$RIME/librime/deps/marisa-trie/COPYING.md"
-entry "OpenCC (with librime, including its conversion tables)" "https://github.com/BYVoid/OpenCC" "Apache-2.0" "$RIME/librime/deps/opencc/LICENSE"
-entry "darts-clone (with librime and OpenCC)" "https://github.com/s-yata/darts-clone" "BSD-2-Clause" "$RIME/librime/include/COPYING.darts-clone"
-entry "RapidJSON 1.1.0 (with OpenCC)" "https://github.com/Tencent/rapidjson" "MIT" "$CACHE/rapidjson-LICENSE"
-entry "X11 key symbols (with librime)" "https://gitlab.freedesktop.org/xorg/proto/xorgproto" "MIT-open-group" "$X11_NOTICE"
-entry "yaml-cpp (with librime)" "https://github.com/jbeder/yaml-cpp" "MIT" "$RIME/librime/deps/yaml-cpp/LICENSE"
-entry "Boost $BOOST_VERSION (headers, with librime)" "https://www.boost.org" "BSL-1.0" "$RIME/boost/LICENSE_1_0.txt"
 entry "rime-wanxiang $WANXIANG_REF (dictionary data, compiled)" "https://github.com/amzxyz/rime_wanxiang" "CC-BY-4.0" "$ROOT/.vendor/wanxiang/LICENSE"
+entry "OpenCC ${OPENCC_REF#ver.} (conversion tables, compiled)" "https://github.com/BYVoid/OpenCC" "Apache-2.0" "$ROOT/.vendor/opencc/LICENSE"
 entry "$CHINESE_MODEL_REPO ${CHINESE_MODEL_REF:0:12} (the Chinese engine's language model)" "https://huggingface.co/$CHINESE_MODEL_REPO" "Apache-2.0" "$CHINESE_MODEL_NOTICE"
 entry "AzooKeyKanaKanjiConverter $AZOOKEY_BASE, with Sugu's changes ($(version azookeykanakanjiconverter))" "https://github.com/PythonShe/AzooKeyKanaKanjiConverter" "MIT" "$AZOOKEY/LICENSE"
 entry "azooKey dictionary data" "https://github.com/ensan-hcl/azooKey_dictionary_storage" "Apache-2.0" "$AZOOKEY_DATA/azooKey_dictionary_storage/LICENSE"
@@ -132,9 +116,11 @@ entry "CLDR $CLDR_ANNOTATIONS_REF Chinese emoji annotations (as emoji after Chin
 entry "UniDic $UNIDIC_VERSION (foreign spellings and katakana, compiled, and the guesser trained on them)" "https://clrd.ninjal.ac.jp/unidic/" "BSD-3-Clause (chosen from GPL-2.0, LGPL-2.1 or BSD-3-Clause)" "$ROOT/.vendor/unidic/BSD"
 entry "CLDR $CLDR_NAMES_REF names of languages, territories and cities (foreign words)" "https://cldr.unicode.org" "Unicode-3.0" "$ROOT/.vendor/cldr-names/LICENSE"
 entry "Wikidata labels (foreign words, and the guesser trained on them)" "https://www.wikidata.org" "CC0-1.0" "$WIKIDATA_NOTICE"
-entry "Tatoeba sentences $TATOEBA_OPUS_VERSION (as the Japanese and Chinese language models)" "https://tatoeba.org" "CC-BY-2.0-FR" "$TATOEBA_NOTICE"
+entry "Tatoeba sentences $TATOEBA_OPUS_VERSION (as the Japanese language model)" "https://tatoeba.org" "CC-BY-2.0-FR" "$TATOEBA_NOTICE"
 entry "llama.cpp $LLAMA_CPP_REF (azooKey build, for Zenzai)" "https://github.com/azooKey/llama.cpp" "MIT" "$CACHE/llama.cpp-LICENSE"
 entry "Sparkle $SPARKLE_VERSION" "https://sparkle-project.org" "MIT (bsdiff and other parts: BSD-style, below)" "$CACHE/sparkle-LICENSE"
+entry "marisa-trie (with SwiftyMarisa)" "https://github.com/s-yata/marisa-trie" \
+  "BSD-2-Clause (chosen from BSD-2-Clause OR LGPL)" "$CACHE/marisa-trie-LICENSE"
 entry "SwiftyMarisa $(version swiftymarisa)" "https://github.com/ensan-hcl/SwiftyMarisa" \
   "BSD-2-Clause (chosen from BSD-2-Clause OR LGPL)" "$CHECKOUTS/SwiftyMarisa/LICENSE.md"
 entry "swift-tokenizers $(version swift-tokenizers)" "https://github.com/ensan-hcl/swift-tokenizers" "Apache-2.0" "$CHECKOUTS/swift-tokenizers/LICENSE"

@@ -18,11 +18,6 @@ public final class ChineseZhuyinConverter: ZhuyinConverter {
         self.convert = convert
     }
 
-    public func open() -> Bool { true }
-    /// They are given to the converter as they change.
-    public func reloadUserWords() -> Bool { true }
-    public func finish() {}
-
     public func reads(_ code: String) -> Bool {
         syllables(of: [code]).map { words.reads($0[0]) } ?? false
     }

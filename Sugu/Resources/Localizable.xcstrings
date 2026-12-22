@@ -1030,29 +1030,6 @@
         }
       }
     },
-    "Dictionary:": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "辞書："
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "词库："
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "詞庫："
-          }
-        }
-      }
-    },
     "Download": {
       "extractionState": "manual",
       "localizations": {
@@ -1118,29 +1095,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "編輯"
-          }
-        }
-      }
-    },
-    "Engine:": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "変換エンジン："
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "引擎："
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "引擎："
           }
         }
       }
@@ -1599,29 +1553,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Google 日文輸入法或 Microsoft IME"
-          }
-        }
-      }
-    },
-    "Grammar model:": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文法モデル："
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语法模型："
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文法模型："
           }
         }
       }
@@ -3978,29 +3909,6 @@
         }
       }
     },
-    "The archive could not be opened.": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アーカイブを開けませんでした。"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法打开压缩包。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "無法開啟壓縮檔。"
-          }
-        }
-      }
-    },
     "The dictionary could not be read.": {
       "extractionState": "manual",
       "localizations": {
@@ -4532,29 +4440,6 @@
         }
       }
     },
-    "Use the grammar model": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文法モデルを使用"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用语法模型"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用文法模型"
-          }
-        }
-      }
-    },
     "Uses": {
       "extractionState": "manual",
       "localizations": {
@@ -4620,29 +4505,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "直排"
-          }
-        }
-      }
-    },
-    "Wanxiang": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "万象"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "万象拼音"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "萬象拼音"
           }
         }
       }
@@ -4919,52 +4781,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "自然碼雙拼"
-          }
-        }
-      }
-    },
-    "rime-ice": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "rime-ice"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "雾凇拼音"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "霧凇拼音"
-          }
-        }
-      }
-    },
-    "rime-ice:": {
-      "extractionState": "manual",
-      "localizations": {
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "rime-ice："
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "雾凇拼音："
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "霧凇拼音："
           }
         }
       }

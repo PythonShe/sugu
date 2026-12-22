@@ -38,8 +38,8 @@ public struct SessionDisplay: Sendable, Equatable {
     }
 
     /// Where in the composition, in characters, the candidates belong: the
-    /// focused clause, or else the text after the fixed clauses or
-    /// librime's confirmed words; the candidate window opens under it.
+    /// focused clause, or else the text after the fixed clauses or the words
+    /// chosen so far; the candidate window opens under it.
     public var candidateAnchor: Int {
         let target = segments.firstIndex { $0.role == .focused } ?? segments.firstIndex { $0.role != .converted }
         guard let target else { return 0 }

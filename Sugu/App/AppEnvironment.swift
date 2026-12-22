@@ -90,6 +90,8 @@ final class AppEnvironment {
         // Load the engine the session starts in, so the first key is fast.
         engines.prepare(session.mode)
         sync?.pullIfDue()
+        let support = locations.support
+        Task.detached(priority: .background) { RimeLeftovers.remove(in: support) }
     }
 
     func showSettings(_ pane: SettingsWindowController.Pane? = nil) {

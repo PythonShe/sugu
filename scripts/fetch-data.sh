@@ -1,10 +1,11 @@
 #!/bin/bash
 # Downloads the bundled data sources: rime-wanxiang dictionaries
-# (CC-BY-4.0) into .vendor/wanxiang, Tatoeba sentences (CC BY 2.0 FR)
-# into .vendor/tatoeba, CLDR's Chinese emoji annotations (Unicode-DFS-2016)
-# into .vendor/cldr, UniDic's lexicon (BSD) into .vendor/unidic, CLDR's
-# names (Unicode-3.0) into .vendor/cldr-names, and the Chinese engine's
-# character model (Apache-2.0) into .vendor/chinese-model.
+# (CC-BY-4.0) into .vendor/wanxiang, OpenCC's dictionaries (Apache-2.0) into
+# .vendor/opencc, Tatoeba's Japanese sentences (CC BY 2.0 FR) into
+# .vendor/tatoeba, CLDR's Chinese emoji annotations (Unicode-DFS-2016) into
+# .vendor/cldr, UniDic's lexicon (BSD) into .vendor/unidic, CLDR's names
+# (Unicode-3.0) into .vendor/cldr-names, and the Chinese engine's character
+# model (Apache-2.0) into .vendor/chinese-model.
 # scripts/build-data.sh compiles them into Data/.
 set -euo pipefail
 
@@ -30,23 +31,36 @@ fetch_wanxiang() {
   for dict in $WANXIANG_DICTS; do
     cp "$src/dicts/$dict.dict.yaml" "$dest/dicts/"
   done
-  cp "$src/wanxiang_algebra.yaml" "$src/LICENSE" "$dest/"
+  cp "$src/LICENSE" "$dest/"
   echo "$WANXIANG_REF" > "$dest/.ref"
   echo "wanxiang $WANXIANG_REF -> $dest"
 }
 
+fetch_opencc() {
+  local dest="$ROOT/.vendor/opencc"
+  if [[ -f "$dest/.ref" && "$(cat "$dest/.ref")" == "$OPENCC_REF" ]]; then
+    echo "OpenCC $OPENCC_REF already present"
+    return
+  fi
+  curl -fsSL -o "$TMP/opencc.tar.gz" "https://codeload.github.com/BYVoid/OpenCC/tar.gz/refs/tags/$OPENCC_REF"
+  echo "$OPENCC_SHA256  $TMP/opencc.tar.gz" | shasum -a 256 -c -
+  tar -xzf "$TMP/opencc.tar.gz" -C "$TMP" "OpenCC-$OPENCC_REF/LICENSE" "OpenCC-$OPENCC_REF/data/dictionary"
+  rm -rf "$dest" && mkdir -p "$dest"
+  cp "$TMP/OpenCC-$OPENCC_REF/LICENSE" "$TMP/OpenCC-$OPENCC_REF"/data/dictionary/*.txt "$dest/"
+  echo "$OPENCC_REF" > "$dest/.ref"
+  echo "OpenCC $OPENCC_REF -> $dest"
+}
+
 fetch_tatoeba() {
   local dest="$ROOT/.vendor/tatoeba"
-  if [[ -f "$dest/.ref" && "$(cat "$dest/.ref")" == "$TATOEBA_OPUS_VERSION" && -f "$dest/ja.txt.gz" && -f "$dest/cmn.txt.gz" ]]; then
+  if [[ -f "$dest/.ref" && "$(cat "$dest/.ref")" == "$TATOEBA_OPUS_VERSION" && -f "$dest/ja.txt.gz" ]]; then
     echo "Tatoeba $TATOEBA_OPUS_VERSION already present"
     return
   fi
   curl -fsSL -o "$TMP/ja.txt.gz" "https://object.pouta.csc.fi/OPUS-Tatoeba/$TATOEBA_OPUS_VERSION/mono/ja.txt.gz"
   echo "$TATOEBA_JA_SHA256  $TMP/ja.txt.gz" | shasum -a 256 -c -
-  curl -fsSL -o "$TMP/cmn.txt.gz" "https://object.pouta.csc.fi/OPUS-Tatoeba/$TATOEBA_OPUS_VERSION/mono/cmn.txt.gz"
-  echo "$TATOEBA_CMN_SHA256  $TMP/cmn.txt.gz" | shasum -a 256 -c -
   rm -rf "$dest" && mkdir -p "$dest"
-  mv "$TMP/ja.txt.gz" "$TMP/cmn.txt.gz" "$dest/"
+  mv "$TMP/ja.txt.gz" "$dest/"
   echo "$TATOEBA_OPUS_VERSION" > "$dest/.ref"
   echo "Tatoeba $TATOEBA_OPUS_VERSION -> $dest"
 }
@@ -135,6 +149,7 @@ EOF
 }
 
 fetch_wanxiang
+fetch_opencc
 fetch_tatoeba
 fetch_cldr
 fetch_unidic

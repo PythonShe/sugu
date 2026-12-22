@@ -47,7 +47,7 @@ struct CandidateAssembler {
         let wholeReading = !state.segments.contains { $0.role == .converted } && !state.reading.isEmpty
         guard wholeReading else { return engine }
 
-        // In the script in use, as librime gives its own candidates.
+        // In the script in use, as the engine gives its own candidates.
         var learned = (store?.lookup(state.reading, mode: input.mode) ?? []).map { word in
             (candidate: Candidate(text: store?.text(of: word, in: input.chineseScript) ?? word.shown, source: .learned), isEstablished: word.isEstablished,
              isAdded: word.pinned || word.kind == .user)

@@ -175,7 +175,7 @@ extension InputSession {
         return preferences.japanesePunctuation.romajiInput(for: character)
     }
 
-    // MARK: Live candidates (librime, expressions)
+    // MARK: Live candidates (pinyin, expressions)
 
     /// Candidates follow every key and the first is chosen by default:
     /// Space commits it, digits pick another.
@@ -271,7 +271,7 @@ extension InputSession {
     // MARK: Sentence (Zhuyin)
 
     /// How the composition in `engine` takes keys; letters typed while
-    /// librime is set up wait as Zhuyin keys when Zhuyin is in use.
+    /// Chinese loads wait as Zhuyin keys when Zhuyin is in use.
     func composition(of engine: any CompositionEngine) -> EngineTraits.Composition {
         engine === loading && typesZhuyin ? .sentence : engine.traits.composition
     }

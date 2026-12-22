@@ -63,11 +63,6 @@ struct ZhuyinTests {
         syllable.deleteLast()
         #expect(syllable.symbols == "ㄌ")
     }
-
-    @Test func dictionaryPinyinBecomesCodes() {
-        let cases = ["nǐ": "ni3", "hǎo": "hao3", "de": "de5", "lǜ": "lv4", "nüè": "nve4", "ā": "a1", "ń": "n2", "zhōng": "zhong1"]
-        for (pinyin, code) in cases { #expect(Zhuyin.code(ofTonedPinyin: pinyin) == code, "\(pinyin)") }
-    }
 }
 
 extension ZhuyinTests {

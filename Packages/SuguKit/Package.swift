@@ -38,12 +38,6 @@ let package = Package(
         .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.1"),
     ],
     targets: [
-        .binaryTarget(name: "librime", path: "../../Frameworks/librime.xcframework"),
-        .target(
-            name: "CRimeShim",
-            dependencies: ["librime"],
-            linkerSettings: [.linkedLibrary("c++")]
-        ),
         .target(name: "SuguCore", swiftSettings: swiftSettings),
         .target(
             name: "CSuguTransformer",
@@ -53,11 +47,6 @@ let package = Package(
             linkerSettings: [.linkedLibrary("c++")]
         ),
         .target(name: "SuguChinese", dependencies: ["SuguCore", "SuguLM", "CSuguTransformer"], swiftSettings: swiftSettings),
-        .target(
-            name: "SuguRime",
-            dependencies: ["SuguCore", "SuguLM", "CRimeShim", "librime"],
-            swiftSettings: swiftSettings
-        ),
         .target(
             name: "SuguAzooKey",
             dependencies: [
@@ -95,17 +84,17 @@ let package = Package(
         ),
         .target(
             name: "SuguEngines",
-            dependencies: ["SuguInput", "SuguCore", "SuguChinese", "SuguRime", "SuguAzooKey", "SuguLearning", "SuguDownloads", "SuguLM"],
+            dependencies: ["SuguInput", "SuguCore", "SuguChinese", "SuguAzooKey", "SuguLearning", "SuguDownloads", "SuguLM"],
             swiftSettings: cxxSwiftSettings
         ),
         .executableTarget(
             name: "sugu-tool",
-            dependencies: ["SuguChinese", "SuguRime", "SuguAzooKey", "SuguCore", "SuguLM"],
+            dependencies: ["SuguChinese", "SuguAzooKey", "SuguCore", "SuguLM"],
             swiftSettings: cxxSwiftSettings
         ),
         .executableTarget(
             name: "sugu-bench",
-            dependencies: ["SuguEngines", "SuguInput", "SuguCore", "SuguLearning", "SuguRime"],
+            dependencies: ["SuguEngines", "SuguInput", "SuguCore", "SuguLearning"],
             swiftSettings: cxxSwiftSettings
         ),
         .testTarget(name: "SuguCoreTests", dependencies: ["SuguCore"], swiftSettings: swiftSettings),
@@ -125,11 +114,11 @@ let package = Package(
             swiftSettings: swiftSettings
         ),
         .testTarget(name: "SuguDownloadsTests", dependencies: ["SuguDownloads"], swiftSettings: swiftSettings),
-        .testTarget(name: "SuguChineseTests", dependencies: ["SuguChinese", "SuguCore", "SuguLM"], swiftSettings: swiftSettings),
+        .testTarget(name: "SuguChineseTests", dependencies: ["SuguChinese", "SuguCore", "SuguLM"], resources: [.copy("Fixtures")], swiftSettings: swiftSettings),
         .testTarget(name: "SuguLMTests", dependencies: ["SuguLM"], swiftSettings: swiftSettings),
         .testTarget(
             name: "SuguEngineTests",
-            dependencies: ["SuguEngines", "SuguDownloads", "SuguInput", "SuguChinese", "SuguRime", "SuguAzooKey", "SuguCore", "SuguLM", "SuguLearning"],
+            dependencies: ["SuguEngines", "SuguDownloads", "SuguInput", "SuguChinese", "SuguAzooKey", "SuguCore", "SuguLM", "SuguLearning"],
             swiftSettings: cxxSwiftSettings
         ),
     ],

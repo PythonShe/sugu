@@ -95,3 +95,10 @@ does it.
 - **A larger web corpus (FineWeb-2, ODC-By):** more coverage, but gigabytes
   to fetch at build time and crawl terms to review; Tatoeba is enough for
   the gain measured and can be joined later.
+
+## Amendments
+
+### 2026-12-22 · Decisions 6 and 8: Japanese only
+Sugu's own Chinese engine reads sentences with a model of its own (ADR 0008),
+so the Chinese character model and the respelling of Chinese sentences are
+gone.

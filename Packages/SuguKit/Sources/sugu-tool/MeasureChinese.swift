@@ -4,7 +4,7 @@ import SuguCore
 
 /// Converts lines of `id TAB context TAB keys`, for measuring accuracy.
 @MainActor
-enum ConvertChinese {
+enum MeasureChinese {
     static func run(data: URL, input: URL, typing: Bool, shard: Int, shards: Int, fuzzy: Set<FuzzyPinyin>, settings: [Float]?) throws {
         let resources = try ChineseResources(directory: data)
         let converter = ChineseConverter(resources: resources, fuzzy: fuzzy)

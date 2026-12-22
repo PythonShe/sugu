@@ -59,7 +59,6 @@ final class DownloadControl: NSStackView {
         progress.isHidden = true
         detail.textColor = .secondaryLabelColor
         detail.stringValue = summary
-        button.isEnabled = true
         removeButton.isHidden = true
         switch state {
         case .notInstalled:
@@ -67,16 +66,8 @@ final class DownloadControl: NSStackView {
         case .downloading(let fraction):
             button.title = String(localized: "Cancel")
             progress.isHidden = false
-            progress.isIndeterminate = false
             progress.doubleValue = fraction
             detail.stringValue = fraction.formatted(.percent.precision(.fractionLength(0)))
-        case .installing:
-            button.title = String(localized: "Cancel")
-            button.isEnabled = false
-            progress.isHidden = false
-            progress.isIndeterminate = true
-            progress.startAnimation(nil)
-            detail.stringValue = ""
         case .installed:
             let hasUpdate = model.updateSize(of: item) != nil
             button.title = hasUpdate ? String(localized: "Update") : String(localized: "Remove")
@@ -87,13 +78,12 @@ final class DownloadControl: NSStackView {
             detail.stringValue = failure.message
             detail.textColor = .systemRed
         }
-        if case .installing = state {} else { progress.stopAnimation(nil) }
     }
 
     @objc private func buttonPressed() {
         switch model.state(of: item) {
         case .notInstalled, .failed: model.install(item)
-        case .downloading, .installing: model.cancel(item)
+        case .downloading: model.cancel(item)
         case .installed:
             if model.updateSize(of: item) != nil { model.install(item) } else { removePressed() }
         }
@@ -112,7 +102,6 @@ extension ModelLibrary.Failure {
         switch self {
         case .checksumMismatch: String(localized: "The download did not match the expected file.")
         case .server(let status): HTTPURLResponse.localizedString(forStatusCode: status).capitalized
-        case .extraction: String(localized: "The archive could not be opened.")
         case .notEnoughSpace: String(localized: "There is not enough space on the disk.")
         case .other(let description): description
         }

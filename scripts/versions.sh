@@ -1,20 +1,14 @@
 # Pinned versions of everything Sugu builds or bundles from outside the repo.
 # Sourced by the scripts in this directory.
 
-SUGU_MACOS_DEPLOYMENT_TARGET=14.0
-
-LIBRIME_REF=1.18.0
-# The tag's commit: a tag can move.
-LIBRIME_COMMIT=1c0a468e7fff2b2763400abe1e892ed66d08b00e
-OCTAGRAM_REF=57d18b9f58e5284bd891d559f6bdd16cf60341e9
-BOOST_VERSION=1.92.0
-BOOST_SHA256=c4a3b310ddd2472416e091067166b0713be97c63f38c212c484ada022fd296ce
-
 WANXIANG_REF=v18.2.1
 WANXIANG_SHA256=d4353e223debc973a2424163771a90edd2d7cdc150e259b50dcbec8735ccbe81
-# RimeSharedData.importedTables in wanxiang's order, plus en for the English
-# word list.
+# The tables BuildData reads: Chinese words, plus en for the English word list.
 WANXIANG_DICTS="zi jichu cuoyin duoyin diming mingren yiren en"
+
+# OpenCC's dictionaries (Apache-2.0), for Traditional and Japanese forms.
+OPENCC_REF=ver.1.4.2
+OPENCC_SHA256=8e5f5cf7fe195bd9b9be851adc9738c1ef7dc5c24441dd5878a56db4087a9a70
 
 # The character model Sugu's Chinese engine reads sentences with (Apache-2.0),
 # at a commit of its Hugging Face repository.
@@ -30,11 +24,10 @@ CHINESE_MODEL_NOTICE_SHA256=e120d424d4d7d8cc006c7adcd02a748e83a07cdae8f35f31fefd
 # commit is pinned in Packages/SuguKit/Package.swift.
 AZOOKEY_BASE=0.11.2
 
-# Tatoeba sentences (CC BY 2.0 FR) at an OPUS snapshot, for the character
-# language models (ADR 0005).
+# Tatoeba's Japanese sentences (CC BY 2.0 FR) at an OPUS snapshot, for the
+# character language model (ADR 0005).
 TATOEBA_OPUS_VERSION=v2026-07-08
 TATOEBA_JA_SHA256=d5b2eb0eb1084b20c8b86aff29aedb51dfac96eb53c8ba65fe6aa4dfaf00de60
-TATOEBA_CMN_SHA256=1d582fbbf05e5af2ca718e3a6565597337eef2dfb562c9c73c4d2c4b86e56b76
 
 # CLDR's Chinese emoji annotations (Unicode-DFS-2016), for emoji after
 # Chinese words. CLDR 43 covers Emoji 15.0, which every supported macOS
@@ -65,15 +58,15 @@ CLDR_NAMES_SHA256_pt=f5511280d86e4382116882525ae0c88c906dd6fe0cbc892122f768f2faf
 
 # License texts for bundled code that ships without one in its sources
 # (scripts/make-notices.sh).
+# The trie in SwiftyMarisa's sources is of 2016, as this license is.
+MARISA_REF=v0.2.5
+MARISA_LICENSE_SHA256=c9c3dcb60aa3f1f893719f6522a84bd3ac162472278c633333c41b85b822f779
 LLAMA_CPP_REF=b4846
 LLAMA_CPP_LICENSE_SHA256=e562a2ddfaf8280537795ac5ecd34e3012b6582a147ef69ba6a6a5c08c84757d
 MOZC_REF=0136c35782536cb43d710575c311cd4185982738
 MOZC_LICENSE_SHA256=44cdd923b91ea9199293abecc2762c70c87dbf1e581c027a94c416368d1a648c
 CLDR_REF=release-46
 CLDR_LICENSE_SHA256=743308f92225393665b0722b73418b4d4061fd2163e8e9c38b3368904acf19d6
-# RapidJSON, inside OpenCC's sources without its license file.
-RAPIDJSON_REF=v1.1.0
-RAPIDJSON_LICENSE_SHA256=a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32
 
 # Sparkle, the updater (Packages/SuguKit/Package.swift pins the same version).
 SPARKLE_VERSION=2.10.1

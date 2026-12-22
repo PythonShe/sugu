@@ -119,3 +119,8 @@ Sugu is now proprietary and free of charge (ADR 0006). Decision 8's
 reasoning still holds: a GPL fork could not ship under `LICENSE` either.
 Since 2026-10-25 Sugu is GPL-3.0-or-later, so a GPL
 dependency is no longer ruled out by the license.
+
+### 2026-12-22 · Decisions 3, 4, 5 and 11: no librime
+Sugu has its own Chinese engine (ADR 0008). It is built from rime-wanxiang's
+dictionary; librime, its CMake build, the grammar model and the rime-ice
+download are gone.

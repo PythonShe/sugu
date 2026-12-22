@@ -4,7 +4,6 @@ import SuguCore
 import SuguEngines
 import SuguInput
 import SuguLearning
-import SuguRime
 
 /// Drives `InputSession` with real engines the way the shell does: one key
 /// event at a time into a field, timing each keystroke from event to
@@ -18,7 +17,7 @@ enum Bench {
         var context = ""
     }
 
-    static func run(data: URL, bench: URL, zenzaiModel: URL? = nil, grammarModel: URL? = nil, languageModels: Bool = true, configure: (inout Preferences) -> Void = { _ in }) async throws -> Report {
+    static func run(data: URL, bench: URL, zenzaiModel: URL? = nil, languageModels: Bool = true, configure: (inout Preferences) -> Void = { _ in }) async throws -> Report {
         let work = FileManager.default.temporaryDirectory.appendingPathComponent("sugu-bench-\(getpid())", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: work) }
         var preferences = Preferences()
@@ -27,8 +26,6 @@ enum Bench {
         configure(&preferences)
         let locations = EngineHub.Locations(
             chinese: data.appendingPathComponent("Chinese"),
-            rimeShared: data.appendingPathComponent("Rime"),
-            rimeUser: work.appendingPathComponent("Rime"),
             azooKey: work.appendingPathComponent("AzooKey"),
             models: work.appendingPathComponent("Models"),
             lexicon: data.appendingPathComponent("Lexicon"),
@@ -38,11 +35,6 @@ enum Bench {
             try FileManager.default.createDirectory(at: locations.models, withIntermediateDirectories: true)
             try FileManager.default.createSymbolicLink(at: locations.zenzaiModel, withDestinationURL: zenzaiModel)
             preferences.zenzaiEnabled = true
-        }
-        if let grammarModel {
-            try FileManager.default.createDirectory(at: locations.rimeUser, withIntermediateDirectories: true)
-            try FileManager.default.createSymbolicLink(at: locations.grammarModel(named: RimeSchema.grammarLanguage), withDestinationURL: grammarModel)
-            preferences.useGrammarModel = true
         }
         // Learning off for the accuracy sets; the learned-words set teaches
         // words through the store directly.

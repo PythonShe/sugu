@@ -1,9 +1,9 @@
 import Foundation
 import Testing
 import SuguAzooKey
+import SuguChinese
 import SuguCore
 import SuguLM
-import SuguRime
 
 /// End-to-end checks against the real engines and the data built by
 /// `scripts/build-data.sh`. Skipped when `Data/` has not been built.
@@ -11,7 +11,7 @@ let engineDataDirectory = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     .deletingLastPathComponent().deletingLastPathComponent()
     .appendingPathComponent("Data")
-let hasEngineData = FileManager.default.fileExists(atPath: engineDataDirectory.appendingPathComponent("Rime/build/sugu.table.bin").path)
+let hasEngineData = FileManager.default.fileExists(atPath: engineDataDirectory.appendingPathComponent("\(ChineseData.folder)/\(ChineseData.scriptsFile)").path)
 
 /// A model built from `sentences` alone.
 @MainActor
@@ -29,11 +29,4 @@ func testLanguageModel(_ sentences: [String], personal: PersonalNGrams? = nil) t
 @MainActor
 func bundledLanguageModel(_ name: String) throws -> BlendedLanguageModel {
     BlendedLanguageModel(base: try CharacterLanguageModel(contentsOf: engineDataDirectory.appendingPathComponent("LM/\(name).lm")))
-}
-
-/// librime keeps process-wide state, so every test shares one runtime.
-@MainActor
-enum Shared {
-    static let user = FileManager.default.temporaryDirectory.appendingPathComponent("sugu-engine-tests-\(getpid())")
-    static let runtime = RimeRuntime(directories: .init(shared: engineDataDirectory.appendingPathComponent("Rime"), user: user))
 }

@@ -3,8 +3,6 @@ import SuguCore
 import SuguInput
 
 final class ChinesePane: SettingsPane {
-    private var downloads: [DownloadControl] = []
-
     override func build() {
         let model = model
         let failed = NSTextField(labelWithString: String(localized: "Failed"))
@@ -38,36 +36,6 @@ final class ChinesePane: SettingsPane {
             scheme.isEnabled = model.preferences.chineseKeyboard == .pinyin
             layout.isEnabled = model.preferences.chineseKeyboard == .zhuyin
         }
-
-        form.gap()
-        form.popUp(String(localized: "Engine:"), options: ChineseEngineKind.allCases.map { ($0.title, $0) },
-                   get: { model.preferences.chineseEngine }, set: { model.preferences.chineseEngine = $0 })
-        let dictionary = form.popUp(String(localized: "Dictionary:"), options: [
-            (String(localized: "Wanxiang"), ChineseDictionary.wanxiang),
-            (String(localized: "rime-ice"), ChineseDictionary.rimeIce),
-        ], get: { model.preferences.chineseDictionary }, set: { model.preferences.chineseDictionary = $0 })
-        dictionary.autoenablesItems = false
-        form.onRefresh { dictionary.item(at: 1)?.isEnabled = model.isInstalled(.rimeIce) }
-        let iceLabel = String(localized: "rime-ice:")
-        let ice = DownloadControl(item: .rimeIce, name: SettingsForm.name(iceLabel), model: model)
-        downloads.append(ice)
-        let iceRow = form.row(iceLabel, ice)
-
-        let grammarLabel = String(localized: "Grammar model:")
-        let grammar = form.checkbox(String(localized: "Use the grammar model"), label: grammarLabel,
-                                    get: { model.preferences.useGrammarModel && model.isInstalled(.grammarModel) },
-                                    set: { model.preferences.useGrammarModel = $0 })
-        form.onRefresh { grammar.isEnabled = model.isInstalled(.grammarModel) }
-        let grammarDownload = DownloadControl(item: .grammarModel, name: SettingsForm.name(grammarLabel), model: model)
-        downloads.append(grammarDownload)
-        let grammarRow = form.row(nil, grammarDownload)
-        // These are Rime's alone; nothing below them moves.
-        let rimeRows = [form.row(of: dictionary), iceRow, form.row(of: grammar), grammarRow]
-        form.onRefresh { rimeRows.forEach { $0?.isHidden = model.preferences.chineseEngine != .rime } }
-    }
-
-    override func modelDidChange(_ change: SettingsModel.Change) {
-        if change == .downloads { downloads.forEach { $0.update() } }
     }
 
     private func fuzzyGrid() -> NSView {
@@ -94,16 +62,6 @@ final class ChinesePane: SettingsPane {
         grid.rowSpacing = 6
         grid.columnSpacing = 16
         return grid
-    }
-}
-
-extension ChineseEngineKind {
-    /// Names, the same in every language.
-    var title: String {
-        switch self {
-        case .sugu: "Sugu"
-        case .rime: "Rime"
-        }
     }
 }
 

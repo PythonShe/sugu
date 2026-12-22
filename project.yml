@@ -33,9 +33,6 @@ targets:
       - path: Data/Chinese
         type: folder
         buildPhase: resources
-      - path: Data/Rime
-        type: folder
-        buildPhase: resources
       - path: Data/Lexicon
         type: folder
         buildPhase: resources

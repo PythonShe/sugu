@@ -163,7 +163,7 @@ import Testing
 
     @Test func emojiFollowTheirWords() throws {
         let engine = engine()
-        engine.emoji = EmojiTable(table: "中国\t中国 🇨🇳\n好\t好 👌 👍\nbroken")
+        engine.emoji = EmojiTable(table: "中国\t🇨🇳\n好\t👌 👍\nbroken")
         engine.insert("zhongguo")
         #expect(texts(engine).prefix(2) == ["中国", "🇨🇳"])
         #expect(engine.select(1) == .committed(Commit(text: "🇨🇳", reading: "zhongguo")))

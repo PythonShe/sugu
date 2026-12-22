@@ -3,10 +3,6 @@
 @MainActor
 public protocol ZhuyinConverter: AnyObject {
     var script: ChineseScript { get set }
-    /// Gets ready ahead of the first key; false when it cannot convert.
-    func open() -> Bool
-    /// Reads the user's words again.
-    func reloadUserWords() -> Bool
     /// Whether any character is read so.
     func reads(_ code: String) -> Bool
     /// The syllables as a sentence that follows `context`; nil when one of
@@ -15,14 +11,12 @@ public protocol ZhuyinConverter: AnyObject {
     /// The words that are read exactly so, best first; empty when only a
     /// sentence is.
     func words(for codes: [String], after context: String) -> [String]
-    /// The composition is over.
-    func finish()
 }
 
-/// Chinese typed in Zhuyin, composed as Taiwanese
-/// input methods compose (D-073): each syllable ends with its tone, the
-/// sentence stays converted as it grows, and choosing a word at the caret
-/// fixes it while the converter converts the rest around it.
+/// Chinese typed in Zhuyin, composed as Taiwanese input methods compose
+/// (D-073): each syllable ends with its tone, the sentence stays converted
+/// as it grows, and choosing a word at the caret fixes it while the
+/// converter converts the rest around it.
 @MainActor
 public final class ZhuyinEngine: CompositionEngine {
     public let traits = EngineTraits(composition: .sentence, learnsCommits: true, takesSuguCandidates: false)
@@ -75,12 +69,6 @@ public final class ZhuyinEngine: CompositionEngine {
         self.converter = converter
     }
 
-    /// Reads the user's words again, unless a composition is in progress;
-    /// returns whether it did.
-    public func reloadUserWords() -> Bool {
-        state.isEmpty && converter.reloadUserWords()
-    }
-
     public func setScript(_ script: ChineseScript) {
         guard script != converter.script else { return }
         converter.script = script
@@ -104,7 +92,6 @@ public final class ZhuyinEngine: CompositionEngine {
     }
 
     public func insert(_ text: String) {
-        guard converter.open() else { return }
         closeChoices()
         for character in text {
             if let symbol = Zhuyin.keyboard[character] {
@@ -129,7 +116,7 @@ public final class ZhuyinEngine: CompositionEngine {
     /// Ends the pending syllable with the first tone, then keeps `text`;
     /// false when the pending syllable cannot end.
     public func insertLiteral(_ text: String) -> Bool {
-        guard !text.isEmpty, converter.open() else { return false }
+        guard !text.isEmpty else { return false }
         closeChoices()
         if !pending.isEmpty { finishPending(.first) }
         guard pending.isEmpty else { return false }
@@ -321,7 +308,6 @@ public final class ZhuyinEngine: CompositionEngine {
     }
 
     public func clear() {
-        converter.finish()
         overflow = nil
         syllables = []
         literals = []
@@ -338,7 +324,6 @@ public final class ZhuyinEngine: CompositionEngine {
     /// commit.
     public func restore(reading: String) {
         clear()
-        guard converter.open() else { return }
         if let lastCommit, lastCommit.reading == reading {
             (syllables, literals, fixed) = (lastCommit.syllables, lastCommit.literals, lastCommit.fixed)
         } else {

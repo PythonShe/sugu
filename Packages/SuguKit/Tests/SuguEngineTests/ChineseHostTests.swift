@@ -4,20 +4,18 @@ import SuguCore
 @testable import SuguEngines
 import SuguInput
 import SuguLearning
-@testable import SuguRime
 import Testing
 
-/// Sugu's own Chinese engine as the hub sets it up, on the bundled data.
-/// librime is never started: it keeps process-wide state, which
-/// `RimeEngineTests` has.
+/// The Chinese engine as the hub sets it up, on the bundled data.
 @MainActor
-@Suite(.enabled(if: hasEngineData && FileManager.default.fileExists(atPath: engineDataDirectory.appendingPathComponent("Chinese/model.bin").path)))
+@Suite(.enabled(if: hasEngineData))
 struct ChineseHostTests {
     private let root = FileManager.default.temporaryDirectory.appendingPathComponent("sugu-host-tests-\(UUID().uuidString)")
 
-    private var locations: EngineHub.Locations {
-        .init(chinese: engineDataDirectory.appendingPathComponent("Chinese"), rimeShared: engineDataDirectory.appendingPathComponent("Rime"), rimeUser: root.appendingPathComponent("Rime"),
-              azooKey: root.appendingPathComponent("AzooKey"), models: root.appendingPathComponent("Models"), lexicon: engineDataDirectory.appendingPathComponent("Lexicon"))
+    private var locations: EngineHub.Locations { locations(chinese: engineDataDirectory.appendingPathComponent(ChineseData.folder)) }
+
+    private func locations(chinese: URL) -> EngineHub.Locations {
+        .init(chinese: chinese, azooKey: root.appendingPathComponent("AzooKey"), models: root.appendingPathComponent("Models"), lexicon: engineDataDirectory.appendingPathComponent("Lexicon"))
     }
 
     private func makeStore() throws -> LearnedStore { try LearnedStore(url: root.appendingPathComponent("learned.sqlite")) }
@@ -38,13 +36,12 @@ struct ChineseHostTests {
         return engine.traits.composition == .sentence ? engine.state.markedText : engine.state.candidates.first?.text
     }
 
-    @Test func itIsReadyWithoutLibrime() async throws {
+    @Test func itTellsWhenItIsReady() async throws {
         defer { try? FileManager.default.removeItem(at: root) }
         let hub = await hub()
         #expect(hub.engine(for: .chinese) is PinyinEngine)
         #expect(try first("nihao", in: hub) == "你好")
         #expect(!hub.isFailing(.chinese))
-        #expect(!FileManager.default.fileExists(atPath: root.appendingPathComponent("Rime").path))
         // Engines are asked for before one is there: the caller is told.
         var ready: [InputMode] = []
         let late = EngineHub(locations: locations, preferences: Preferences(), store: nil, version: "test")
@@ -119,15 +116,26 @@ struct ChineseHostTests {
         #expect(try first("wogfsuguytuo", in: hub) != "我跟苏谷粤说")
     }
 
-    /// Deleted words do not stay behind in the file librime read them from.
-    @Test func librimesWordsAreRemoved() async throws {
+    /// Files that do not load are tried again, and the mode is known to
+    /// fail meanwhile.
+    @Test func missingDataIsTriedAgain() async throws {
         defer { try? FileManager.default.removeItem(at: root) }
-        try RimeUserDictionary.write("苏谷粤\tsu gu yue\t1\n", in: locations.rimeUser)
-        let hub = await hub(store: try makeStore())
-        let file = RimeUserDictionary.file(in: locations.rimeUser)
-        for _ in 0..<100 where FileManager.default.fileExists(atPath: file.path) { try await Task.sleep(for: .milliseconds(20)) }
-        #expect(!FileManager.default.fileExists(atPath: file.path))
-        withExtendedLifetime(hub) {}
+        let folder = root.appendingPathComponent("Chinese")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let hub = EngineHub(locations: locations(chinese: folder), preferences: Preferences(), store: nil, version: "test")
+        #expect(!hub.isFailing(.chinese))
+        await hub.waitUntilReady()
+        #expect(hub.engine(for: .chinese) == nil && hub.isFailing(.chinese))
+        // A key a moment later does not read them again.
+        hub.prepare(.chinese)
+        for name in [ChineseData.wordsFile, ChineseData.modelFile] {
+            try FileManager.default.createSymbolicLink(at: folder.appendingPathComponent(name), withDestinationURL: locations.chinese.appendingPathComponent(name))
+        }
+        #expect(hub.isFailing(.chinese))
+        hub.retryChinese()
+        await hub.waitUntilReady()
+        #expect(!hub.isFailing(.chinese))
+        #expect(try first("nihao", in: hub) == "你好")
     }
 
     @Test func textIsReadBackAsKeys() async throws {
@@ -173,22 +181,5 @@ struct ChineseHostTests {
         engine.setLeftContext("这是历史上的重大")
         engine.insert("g4ru04")
         #expect(engine.state.markedText == "事件")
-    }
-}
-
-/// The double-pinyin layouts are what librime's schemes type, rule by rule.
-@Suite(.enabled(if: hasEngineData))
-struct DoublePinyinTests {
-    @Test(arguments: PinyinScheme.allCases.filter { $0 != .fullPinyin })
-    func layoutsMatchTheSchemes(scheme: PinyinScheme) throws {
-        let syllables = Lexicon.load(Lexicon.syllablesFile, in: engineDataDirectory.appendingPathComponent("Lexicon"))
-        let rules = try RimeSchema(scheme: scheme).algebraPatches.flatMap { try #require(SpellingAlgebra.rules(patch: $0, in: engineDataDirectory.appendingPathComponent("Rime"))) }
-        let algebra = SpellingAlgebra(rules: rules), layout = try #require(DoublePinyin.layout(of: scheme))
-        for syllable in syllables.sorted() where syllable.contains(where: "aeiouv".contains) {
-            let expected = Set(algebra.spellings(of: syllable).map(\.text)).filter { $0.count == 2 }
-            // v for ü also where a scheme has it on u alone (jv).
-            let keys = Set(layout.keys(for: syllable)).filter { expected.contains($0) || !("jqxy".contains($0.prefix(1)) && $0.hasSuffix("v")) }
-            #expect(keys == expected, "\(scheme) \(syllable)")
-        }
     }
 }

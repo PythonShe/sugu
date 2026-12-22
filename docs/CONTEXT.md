@@ -24,7 +24,7 @@ Sugu (dates, numerals, arithmetic).
 _Avoid_: suggestion, completion, proposal
 
 **Engine**:
-A local component that produces candidates for one language (librime for
+A local component that produces candidates for one language (Sugu's own for
 Chinese, AzooKeyKanaKanjiConverter for Japanese).
 _Avoid_: backend, provider
 
@@ -97,8 +97,8 @@ Turning committed text (the selection) back into a composition of its reading.
 _Avoid_: re-edit, undo
 
 **Respelling**:
-Sugu's language model replacing characters of librime's sentence where it
-reads another spelling of the same syllables as clearly better.
+Sugu's language model replacing words of a Japanese sentence where it reads
+another spelling of the same reading as better.
 _Avoid_: correction, autocorrect
 
 **Document Vocabulary**:

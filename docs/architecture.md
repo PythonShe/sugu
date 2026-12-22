@@ -19,13 +19,14 @@ reasons behind each choice are in `docs/adr/`; the words are defined in
 |---|---|---|
 | `SuguCore` | Modes, the key model, candidates, composition state, the `CompositionEngine` protocol and `EngineTraits`, punctuation, width and kana conversion, the kana keyboard layout, computed candidates, Latin inference, foreign words (`ForeignWords`: the compiled dictionaries and `KatakanaGuesser`), the pinyin syllabary, preferences, `Log` (unified-log channels) | — |
 | `SuguLearning` | `LearnedStore`: learned and user words in SQLite with an in-memory index, deletions, expiry, pins; the user's character n-grams | Core, LM |
-| `SuguInput` | `InputSession`, the input state machine, with `CandidateAssembler`, `CandidateList`, the `v` expression engine, the `LoadingEngine` that holds letters until librime is ready, `InputClient` and `EngineSource` protocols, `ShiftTapDetector` | Core, Learning |
-| `SuguLM` | `CharacterLanguageModel`: the bundled character n-gram models that rerank Japanese sentences and respell Chinese ones (ADR 0005); `PersonalNGrams` and `BlendedLanguageModel`, the user's n-grams interpolated into them (D-083) | — |
-| `SuguRime` | librime through the `CRimeShim` C target: schema generation, runtime, `RimeEngine` (pinyin) and `ZhuyinEngine`, OpenCC `ScriptConverter`, `ChineseRespelling` with the `SentenceRespeller`, the learned-word user dictionary and the pinyin decoder | Core, LM |
+| `SuguInput` | `InputSession`, the input state machine, with `CandidateAssembler`, `CandidateList`, the `v` expression engine, the `LoadingEngine` that holds letters until an engine is ready, `InputClient` and `EngineSource` protocols, `ShiftTapDetector` | Core, Learning |
+| `SuguLM` | `CharacterLanguageModel`: the bundled character n-gram model that reranks Japanese sentences (ADR 0005); `PersonalNGrams` and `BlendedLanguageModel`, the user's n-grams interpolated into it (D-083) | — |
+| `SuguChinese` | Sugu's Chinese engine (ADR 0008): spellings and double-pinyin layouts, `SyllableGraph`, the memory-mapped `WordLexicon`, `SentenceDecoder` (the beam search), `CharacterModel` and `TextTree`, `PinyinEngine` and the converter behind Core's `ZhuyinEngine`, `UserWordReader`, `ScriptConverter`, emoji; and the builders of its data files | Core, LM, `CSuguTransformer` |
+| `CSuguTransformer` | C++ runtime for the Chinese character model: 8-bit kernels for Apple silicon and Intel, and the tree of characters read | - |
 | `SuguAzooKey` | `AzooKeyEngine`: predictions, clause and live conversion over AzooKeyKanaKanjiConverter; Zenzai loaded on a background converter and adopted between compositions | Core, LM |
-| `SuguEngines` | `EngineHub` (the real `EngineSource`: engines prepared at mode change and focus, deployment retries, preferences, script) and `ModelLibrary` (optional downloads) | Input, Rime, AzooKey, Learning, Downloads, LM |
+| `SuguEngines` | `EngineHub` (the real `EngineSource`: engines prepared at mode change and focus, retries, preferences, script), `ChineseHost` (loads the Chinese engine and gives it the user's words) and `ModelLibrary` (optional downloads) | Input, Chinese, AzooKey, Learning, Downloads, LM |
 | `SuguDictionaries` | Importers and exporters, Sugu's own dictionary format, folder sync (`SyncFolder`, `DictionarySync`) | Core, Learning |
-| `SuguDownloads` | Pinned, checksum-verified downloads and zip extraction | — |
+| `SuguDownloads` | Pinned, checksum-verified downloads | — |
 | `SuguUpdates` | Sparkle, with system profiling off | Sparkle |
 
 `SuguInput` links no engine: it sees engines only through
@@ -46,10 +47,10 @@ checks accuracy and latency budgets.
 2. `InputSession.handle(_:)` applies global keys (mode keys, shortcuts, vim
    Esc, F6–F10, and the Emacs and Kotoeri control keys inside a
    composition). With no composition, `start(_:)` picks the engine for the
-   mode; while librime is still deploying, the `LoadingEngine` holds the
-   letters and hands them over when `EngineSource.onEngineReady` fires.
+   mode; while it is still loading, the `LoadingEngine` holds the letters
+   and hands them over when `EngineSource.onEngineReady` fires.
    During a composition the active engine's traits choose the bindings:
-   - **live candidates** (`handleLive`: librime, expressions): candidates
+   - **live candidates** (`handleLive`: pinyin, expressions): candidates
      follow every key, the first is chosen by default, Space commits it;
    - **staged conversion** (`handleStaged`: AzooKey): typing shows
      predictions, Space converts, arrows move and resize clauses. AzooKey's
@@ -71,9 +72,9 @@ checks accuracy and latency budgets.
    not excluded, teaches `LearnedStore` its words and its character
    n-grams after the text Sugu typed just before (`typedBefore`, never
    read from the field), which `BlendedLanguageModel` mixes into the
-   bundled models at once; `⌃⌫` can take the last commit back,
-   and 英数 pressed twice retypes a Japanese one as its romaji. Neither
-   edits committed text in terminals (`canEditCommitted`).
+   models at once; `⌃⌫` can take the last commit back, and 英数 pressed
+   twice retypes a Japanese one as its romaji. Neither edits committed text
+   in terminals (`canEditCommitted`).
 
 ## Data and privacy
 
@@ -86,12 +87,11 @@ checks accuracy and latency budgets.
 - A damaged learned store is renamed `learned.sqlite.damaged-<date>` and a
   fresh one opened.
 - Learned words and phrases stay in the store's directory, excluded from
-  backups; phrases are not synced. The
-  Chinese ones are also written, read-only for librime, into its user
-  directory (`sugu_learned.txt`, likewise excluded) so they take part in
-  sentences; it is regenerated from the store on every change. Sync
-  writes one file per Mac to a folder the user picks, carrying deletions so a
-  word deleted on one Mac stays deleted everywhere.
+  backups; phrases are not synced. The Chinese words are also a second
+  dictionary for the engine, made in memory after every change, so they take
+  part in sentences. Sync writes one file per Mac to a folder the user
+  picks, carrying deletions so a word deleted on one Mac stays deleted
+  everywhere.
 - Foreign words come from UniDic, CLDR and a tracked Wikidata extract
   (`scripts/data`, regenerated by `scripts/refresh-wikidata-loanwords.py`),
   compiled with `KatakanaGuesser`'s model into `Data/Lexicon` by
@@ -99,10 +99,10 @@ checks accuracy and latency budgets.
   Wiktionary is share-alike, so it is a user download
   (`scripts/build-loanword-download.sh`). A chosen word is learned under its
   spelling rather than its kana.
-- The bundled Chinese data, the pinyin word list, and the Japanese and
-  Chinese character language models (ADR 0005) are compiled by
-  `scripts/build-data.sh` into `Data/`; GPL data (rime-ice) and the Zenzai
-  model are user downloads only.
+- The Chinese engine's dictionary, model, script tables and emoji
+  (`Data/Chinese`), the word lists, and the Japanese character language
+  model (ADR 0005) are compiled by `scripts/build-data.sh` into `Data/`;
+  share-alike data and the Zenzai model are user downloads only.
 
 ## Checks
 
@@ -112,6 +112,7 @@ checks accuracy and latency budgets.
   InputMethodKit, such as `TextInputClient`'s UTF-16 offsets, against a fake
   field; a logic-test bundle with no host app.
 - `sugu-bench`: accuracy and keystroke latency over `Bench/`, memory, and
-  learned words in sentences (`--grammar`, `--zenzai` for the models).
+  learned words in sentences (`--zenzai` for that model); `--fuzz` types
+  at random through the whole pipeline.
 - `Sugu --measure-draw`: candidate-window layout and drawing time, offscreen.
 - `scripts/ci.sh` runs all of these after a Release build.

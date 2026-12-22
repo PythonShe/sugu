@@ -32,7 +32,7 @@ pnpm --dir site check && pnpm --dir site build
   app's UI code; packages return semantic kinds.
 - Bundled third-party code and data are permissive or attribution-only
   (verify from the license file in a clone); GPL, LGPL and share-alike
-  components such as rime-ice and the Zenzai model stay user downloads.
+  components such as the Zenzai model stay user downloads.
 - Pins: `scripts/versions.sh` and `Packages/SuguKit/Package.resolved`
   (tracked); the AzooKey fork is pinned by commit in `Package.swift`. After a
   pin change, regenerate `Sugu/Resources/ThirdPartyNotices.txt` with
@@ -48,6 +48,6 @@ pnpm --dir site check && pnpm --dir site build
 
 ## Commit scopes
 
-`shell` (app), `engines` (`engines/rime`, `engines/azookey`), `learning`,
+`shell` (app), `engines` (`engines/chinese`, `engines/azookey`), `learning`,
 `docs`, `workspace` (root files, scripts, CI), `site`; combine as
 `shell,engines`.

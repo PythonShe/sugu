@@ -3,7 +3,6 @@ import Testing
 import SuguAzooKey
 import SuguCore
 import SuguLM
-import SuguRime
 
 @MainActor
 @Suite struct AzooKeyEngineTests {

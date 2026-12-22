@@ -22,7 +22,7 @@ public protocol EngineSource: AnyObject {
     /// app's.
     func setChineseScript(_ script: ChineseScript)
     /// Chinese text in the script in use, for candidates that do not come
-    /// from librime; nil when it cannot be converted.
+    /// from the engine; nil when it cannot be converted.
     func chineseText(_ text: String) -> String?
     /// Keys that type Chinese text, for reconverting text Sugu did not
     /// type; nil when there is no reading.

@@ -1,22 +1,26 @@
 import Foundation
-import Testing
+import SuguChinese
 @testable import SuguCore
 import SuguInput
-@testable import SuguRime
+import Testing
 
-/// Zhuyin shares the suite's librime runtime, so its tests run in turn
-/// with the other librime tests.
-extension RimeEngineTests {
-    private func zhuyin() async throws -> ZhuyinEngine {
-        try await Shared.runtime.prepare(RimeSchema(keyboard: .zhuyin), version: "test")
-        return ZhuyinEngine(runtime: Shared.runtime)
+/// Zhuyin's composition, on the bundled dictionary and model.
+@MainActor
+@Suite(.enabled(if: hasEngineData))
+struct ZhuyinEngineTests {
+    private static let resources = Result { try ChineseResources(directory: engineDataDirectory.appendingPathComponent(ChineseData.folder)) }
+
+    private func zhuyin(userWords: [UserWord] = []) throws -> ZhuyinEngine {
+        let resources = try Self.resources.get()
+        let words = userWords.isEmpty ? nil : UserWordReader(resources: resources, scheme: .fullPinyin).lexicon(of: userWords)
+        return ZhuyinEngine(converter: ChineseZhuyinConverter(converter: ChineseConverter(resources: resources, userWords: words), resources: resources) { text, _ in text })
     }
 
     /// ㄋㄧˇ ㄏㄠˇ on the standard layout.
     private static let nihao = "su3cl3"
 
-    @Test func zhuyinConvertsAsSyllablesEnd() async throws {
-        let engine = try await zhuyin()
+    @Test func convertsAsSyllablesEnd() throws {
+        let engine = try zhuyin()
         engine.insert("su")
         #expect(engine.state.segments == [CompositionSegment("ㄋㄧ", role: .input)])
         engine.insert("3")
@@ -32,8 +36,8 @@ extension RimeEngineTests {
         #expect(engine.state.isEmpty)
     }
 
-    @Test func zhuyinBackspaceTakesSymbolsThenSyllables() async throws {
-        let engine = try await zhuyin()
+    @Test func backspaceTakesSymbolsThenSyllables() throws {
+        let engine = try zhuyin()
         engine.insert(Self.nihao + "a8")
         #expect(engine.state.markedText == "你好ㄇㄚ")
         engine.deleteBackward()
@@ -45,8 +49,8 @@ extension RimeEngineTests {
     }
 
     /// A word chosen at the caret stays while syllables are typed around it.
-    @Test func zhuyinChoiceStays() async throws {
-        let engine = try await zhuyin()
+    @Test func choiceStays() throws {
+        let engine = try zhuyin()
         engine.insert("g4")
         #expect(engine.convert())
         #expect(engine.state.phase == .converting)
@@ -64,8 +68,8 @@ extension RimeEngineTests {
 
     /// The window offers words ending at the caret, the longest first, and
     /// choosing one replaces those syllables.
-    @Test func zhuyinWordsEndAtTheCaret() async throws {
-        let engine = try await zhuyin()
+    @Test func wordsEndAtTheCaret() throws {
+        let engine = try zhuyin()
         engine.insert(Self.nihao)
         #expect(engine.convert())
         let candidates = engine.state.candidates.map(\.text)
@@ -77,10 +81,10 @@ extension RimeEngineTests {
         engine.clear()
     }
 
-    /// The user's words for the exact codes lead librime's at the caret,
-    /// a single character as well as a word longer than librime keeps.
-    @Test func zhuyinOffersTheUsersWordsForTheirCodes() async throws {
-        let engine = try await zhuyin()
+    /// The user's words for the exact codes lead the dictionary's at the
+    /// caret.
+    @Test func offersTheUsersWordsForTheirCodes() throws {
+        let engine = try zhuyin()
         engine.learnedWords = { ["ni3hao3": ["妳好"], "ni3": ["妳"]][$0] ?? [] }
         engine.insert(Self.nihao)
         #expect(engine.convert())
@@ -95,8 +99,8 @@ extension RimeEngineTests {
     }
 
     /// With no syllable pending, a tone changes the one before the caret.
-    @Test func zhuyinToneRetonesTheLastSyllable() async throws {
-        let engine = try await zhuyin()
+    @Test func toneRetonesTheLastSyllable() throws {
+        let engine = try zhuyin()
         engine.insert("a8 ")
         #expect(engine.state.reading == "ma1")
         #expect(engine.accepts("3"))
@@ -108,8 +112,8 @@ extension RimeEngineTests {
     }
 
     /// A sentence past its length commits its start and composes on.
-    @Test func zhuyinLetsGoOfALongSentencesStart() async throws {
-        let engine = try await zhuyin()
+    @Test func letsGoOfALongSentencesStart() throws {
+        let engine = try zhuyin()
         engine.insert(String(repeating: "a8 ", count: ZhuyinEngine.longestSentence))
         #expect(engine.takeOverflow() == nil)
         engine.insert(Self.nihao)
@@ -124,8 +128,8 @@ extension RimeEngineTests {
     }
 
     /// Punctuation stays in the sentence and splits it; words stop at it.
-    @Test func zhuyinKeepsLiteralsInTheSentence() async throws {
-        let engine = try await zhuyin()
+    @Test func keepsLiteralsInTheSentence() throws {
+        let engine = try zhuyin()
         engine.insert(Self.nihao)
         #expect(engine.insertLiteral("，"))
         #expect(!engine.convert())
@@ -145,8 +149,8 @@ extension RimeEngineTests {
     }
 
     /// A literal ends the half-typed syllable with the first tone.
-    @Test func zhuyinLiteralEndsThePendingSyllable() async throws {
-        let engine = try await zhuyin()
+    @Test func literalEndsThePendingSyllable() throws {
+        let engine = try zhuyin()
         engine.insert("a8")
         #expect(engine.insertLiteral("A"))
         #expect(engine.state.markedText == "妈A")
@@ -156,8 +160,8 @@ extension RimeEngineTests {
     }
 
     /// The start let go of as the last syllable ends goes with the commit.
-    @Test func zhuyinCommitKeepsTheStartLetGoOfLast() async throws {
-        let engine = try await zhuyin()
+    @Test func commitKeepsTheStartLetGoOfLast() throws {
+        let engine = try zhuyin()
         engine.insert(String(repeating: "a8 ", count: ZhuyinEngine.longestSentence) + "a8")
         let commit = try #require(engine.commitConverted())
         #expect(commit.text.count == ZhuyinEngine.longestSentence + 1)
@@ -165,8 +169,8 @@ extension RimeEngineTests {
         #expect(engine.takeOverflow() == nil)
     }
 
-    @Test func zhuyinRestoresItsReading() async throws {
-        let engine = try await zhuyin()
+    @Test func restoresItsReading() throws {
+        let engine = try zhuyin()
         engine.restore(reading: "ni3hao3")
         #expect(engine.state.markedText == "你好")
         engine.clear()
@@ -174,10 +178,33 @@ extension RimeEngineTests {
         #expect(engine.state.isEmpty)
     }
 
+    /// Symbols that end no syllable are committed as written.
+    @Test func keepsAnUnfinishedSyllable() throws {
+        let engine = try zhuyin()
+        engine.insert("su3c")
+        let commit = try #require(engine.commitConverted())
+        #expect(commit.text == "你ㄏ")
+        #expect(commit.reading == commit.text)
+    }
+
+    /// Words learned in Zhuyin or pinyin take part in its sentences.
+    @Test func learnedWordsJoinSentences() throws {
+        // ㄙㄨ ㄍㄨˇ ㄩㄝˋ
+        let keys = "nj ej3m,4"
+        let engine = try zhuyin()
+        engine.insert(keys)
+        #expect(engine.state.markedText != "苏古悦")
+        for reading in ["su1gu3yue4", "suguyue"] {
+            let engine = try zhuyin(userWords: [UserWord(reading: reading, text: "苏古悦", uses: 1, isAdded: true)])
+            engine.insert(keys)
+            #expect(engine.state.markedText == "苏古悦", "\(reading)")
+        }
+    }
+
     // MARK: Through the input session
 
-    private func session() async throws -> (InputSession, ZhuyinClient) {
-        let source = ZhuyinSource(engine: try await zhuyin())
+    private func session() throws -> (InputSession, ZhuyinClient) {
+        let source = ZhuyinSource(engine: try zhuyin())
         var preferences = Preferences()
         preferences.chineseKeyboard = .zhuyin
         let session = InputSession(preferences: preferences, engines: source, store: nil)
@@ -194,8 +221,8 @@ extension RimeEngineTests {
         }
     }
 
-    @Test func zhuyinSessionSpaceIsTheFirstTone() async throws {
-        let (session, client) = try await session()
+    @Test func sessionSpaceIsTheFirstTone() throws {
+        let (session, client) = try session()
         // ㄇㄚ then Space: 妈, the first tone.
         type("a8 ", into: session)
         #expect(client.marked == "妈")
@@ -211,8 +238,8 @@ extension RimeEngineTests {
         #expect(client.document == "妈")
     }
 
-    @Test func zhuyinSessionDigitsAreSymbols() async throws {
-        let (session, client) = try await session()
+    @Test func sessionDigitsAreSymbols() throws {
+        let (session, client) = try session()
         // ㄅ is 1 and ㄚ is 8; 3 is the third tone.
         type("183", into: session)
         #expect(client.marked == "把")
@@ -221,8 +248,8 @@ extension RimeEngineTests {
         #expect(client.marked == "把，")
     }
 
-    @Test func zhuyinSessionStartsOnlyOnZhuyinKeys() async throws {
-        let (session, client) = try await session()
+    @Test func sessionStartsOnlyOnZhuyinKeys() throws {
+        let (session, client) = try session()
         #expect(!session.handle(KeyInput(keyCode: 0, characters: "3")))
         #expect(!session.handle(KeyInput(keyCode: VirtualKey.space, characters: " ")))
         #expect(session.handle(KeyInput(keyCode: 0, characters: "1")))
@@ -233,8 +260,8 @@ extension RimeEngineTests {
     }
 
     /// Esc takes the half-typed syllable, then the sentence.
-    @Test func zhuyinSessionEscapeTakesThePendingSyllableFirst() async throws {
-        let (session, client) = try await session()
+    @Test func sessionEscapeTakesThePendingSyllableFirst() throws {
+        let (session, client) = try session()
         type(Self.nihao + "a8", into: session)
         #expect(client.marked == "你好ㄇㄚ")
         _ = session.handle(KeyInput(keyCode: VirtualKey.escape, characters: "\u{1B}"))
@@ -244,8 +271,8 @@ extension RimeEngineTests {
         #expect(client.document.isEmpty)
     }
 
-    @Test func zhuyinSessionKeepsPunctuationAndLettersInTheSentence() async throws {
-        let (session, client) = try await session()
+    @Test func sessionKeepsPunctuationAndLettersInTheSentence() throws {
+        let (session, client) = try session()
         type(Self.nihao, into: session)
         _ = session.handle(KeyInput(keyCode: 0, characters: "<", modifiers: [.shift]))
         _ = session.handle(KeyInput(keyCode: 0, characters: "A", modifiers: [.shift]))
@@ -256,8 +283,8 @@ extension RimeEngineTests {
     }
 
     /// Other layouts' keys type the same syllables.
-    @Test func zhuyinSessionTypesOnTheEtenLayout() async throws {
-        let (session, client) = try await session()
+    @Test func sessionTypesOnTheEtenLayout() throws {
+        let (session, client) = try session()
         var preferences = session.preferences
         preferences.zhuyinLayout = .eten
         session.preferences = preferences
@@ -269,8 +296,8 @@ extension RimeEngineTests {
         #expect(client.document == "你好")
     }
 
-    @Test func zhuyinSessionCommitsTheStartOfALongSentence() async throws {
-        let (session, client) = try await session()
+    @Test func sessionCommitsTheStartOfALongSentence() throws {
+        let (session, client) = try session()
         type(String(repeating: "a8 ", count: ZhuyinEngine.longestSentence + 1), into: session)
         #expect(client.document.count == 1)
         #expect(client.marked.count == ZhuyinEngine.longestSentence)
@@ -312,66 +339,4 @@ private final class ZhuyinClient: InputClient {
     func textAfterCaret(limit: Int) -> String? { "" }
     func deleteBeforeCaret(count: Int) -> Bool { false }
     func selectedText() -> String? { nil }
-}
-
-extension RimeEngineTests {
-    /// Symbols that end no syllable are committed as written.
-    @Test func zhuyinKeepsAnUnfinishedSyllable() async throws {
-        try await Shared.runtime.prepare(RimeSchema(keyboard: .zhuyin), version: "test")
-        let engine = ZhuyinEngine(runtime: Shared.runtime)
-        engine.insert("su3c")
-        let commit = try #require(engine.commitConverted())
-        #expect(commit.text == "你ㄏ")
-        #expect(commit.reading == commit.text)
-    }
-}
-
-extension RimeEngineTests {
-    /// Words learned in Zhuyin take part in its sentences; pinyin's, which
-    /// have no tones, are left out.
-    @Test func zhuyinLearnedWordsJoinSentences() async throws {
-        try await Shared.runtime.prepare(RimeSchema(keyboard: .zhuyin), version: "test")
-        let decoder = PinyinDecoder(syllables: [], rules: [])
-        let words = [RimeUserDictionary.Word(reading: "su1gu3yue4", text: "苏古悦", count: 1), RimeUserDictionary.Word(reading: "nihao", text: "拟好", count: 9)]
-        let table = RimeUserDictionary.table(for: words, decoder: decoder, fullPinyin: nil, keyboard: .zhuyin)
-        #expect(table.contains("苏古悦\tsū gǔ yuè"))
-        #expect(!table.contains("拟好"))
-        let engine = ZhuyinEngine(runtime: Shared.runtime)
-        try RimeUserDictionary.write("", in: Shared.user)
-        #expect(engine.reloadUserDictionary())
-        engine.insert("nj ej3m,4")
-        #expect(engine.state.markedText != "苏古悦")
-        engine.clear()
-        try RimeUserDictionary.write(table, in: Shared.user)
-        defer { _ = try? RimeUserDictionary.write("", in: Shared.user) }
-        #expect(engine.reloadUserDictionary())
-        // ㄙㄨ ㄍㄨˇ ㄩㄝˋ
-        engine.insert("nj ej3m,4")
-        #expect(engine.state.markedText == "苏古悦")
-        engine.clear()
-    }
-}
-
-extension RimeEngineTests {
-    @Test func zhuyinFindsTheTonesOfText() async throws {
-        try await Shared.runtime.prepare(RimeSchema(keyboard: .zhuyin), version: "test")
-        let converter = RimeZhuyinConverter(runtime: Shared.runtime)
-        #expect(converter.codes(typing: "你好", readAs: ["ni", "hao"]) == "ni3hao3")
-        #expect(converter.codes(typing: "妈妈", readAs: ["ma", "ma"]) == "ma1ma1")
-        let codes = try #require(converter.codes(typing: "我们去看电影", readAs: ["wo", "men", "qu", "kan", "dian", "ying"]))
-        let engine = ZhuyinEngine(converter: converter)
-        engine.restore(reading: codes)
-        #expect(engine.state.markedText == "我们去看电影")
-        engine.clear()
-    }
-}
-
-extension RimeEngineTests {
-    /// Words keep their neutral tones.
-    @Test func zhuyinFindsTheTonesOfWords() async throws {
-        try await Shared.runtime.prepare(RimeSchema(keyboard: .zhuyin), version: "test")
-        let converter = RimeZhuyinConverter(runtime: Shared.runtime)
-        #expect(converter.codes(typing: "谢谢你", readAs: ["xie", "xie", "ni"]) == "xie4xie5ni3")
-        #expect(converter.codes(typing: "衣服", readAs: ["yi", "fu"]) == "yi1fu5")
-    }
 }

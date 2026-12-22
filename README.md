@@ -15,7 +15,7 @@
 
 ## Features
 
-- **Chinese** with [librime](https://github.com/rime/librime) and the [rime-wanxiang](https://github.com/amzxyz/rime_wanxiang) dictionary: full pinyin, shuangpin, fuzzy pinyin and Zhuyin; Simplified or Traditional characters; emoji and symbols; rime-ice as an optional download.
+- **Chinese** with Sugu's own engine and the [rime-wanxiang](https://github.com/amzxyz/rime_wanxiang) dictionary: a small neural model on your Mac reads the sentence, and the text before it, as you type; full pinyin, shuangpin, fuzzy pinyin and Zhuyin; Simplified or Traditional characters; emoji and symbols.
 - **Japanese** with [AzooKeyKanaKanjiConverter](https://github.com/azooKey/AzooKeyKanaKanjiConverter): romaji or kana input, clause-by-clause or live conversion, predictions, typo tolerance; the Zenzai neural converter as an optional download.
 - **Foreign words in katakana:** type a word as it is spelled in its own language, such as `computer`, `arbeit` or `beethoven`, and its katakana is offered as a candidate; words no dictionary holds get a best guess. A larger dictionary is an optional download.
 - **Learning you control:** an inspector to search, pin and delete learned words, "forget the last hour", per-app opt-out, and undo of the last commit.
@@ -45,11 +45,10 @@ defaults delete com.zheng-she.inputmethod.Sugu
 
 ## Building
 
-Requires Xcode 27 or later, [XcodeGen](https://github.com/yonaskolb/XcodeGen), CMake and Ninja.
+Requires Xcode 27 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
-scripts/build-librime.sh   # librime → Frameworks/
-scripts/fetch-data.sh      # dictionary and corpus sources
+scripts/fetch-data.sh      # dictionary, model and corpus sources
 scripts/build-data.sh      # dictionaries and language models → Data/
 scripts/generate-project.sh
 xcodebuild -project Sugu.xcodeproj -scheme Sugu -destination 'platform=macOS' build
