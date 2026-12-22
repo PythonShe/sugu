@@ -216,7 +216,7 @@ struct ZhuyinEngineTests {
             }
             #expect(engine.insertLiteral("，"))
         }
-        #expect(most < 60, "\(most)")
+        #expect((1..<60).contains(most), "\(most)")
         #expect(engine.state.markedText.hasSuffix("今天天气很好，"))
         // What was let go of and what is left are the sentence as typed.
         #expect((engine.takeOverflow()?.text ?? "") + engine.state.markedText == String(repeating: "今天天气很好，", count: 8))

@@ -155,7 +155,7 @@ struct ChineseEngineTests {
             most = max(most, converter.charactersRead - read)
             #expect(converter.charactersKept < 2500)
         }
-        #expect(most < 1300)
+        #expect((1..<1300).contains(most))
         #expect(engine.commitConverted()?.reading.count == 201)
     }
 

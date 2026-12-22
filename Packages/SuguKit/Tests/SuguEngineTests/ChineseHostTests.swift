@@ -126,11 +126,12 @@ struct ChineseHostTests {
         #expect(!hub.isFailing(.chinese))
         await hub.waitUntilReady()
         #expect(hub.engine(for: .chinese) == nil && hub.isFailing(.chinese))
-        // A key a moment later does not read them again.
-        hub.prepare(.chinese)
         for name in [ChineseData.wordsFile, ChineseData.modelFile] {
             try FileManager.default.createSymbolicLink(at: folder.appendingPathComponent(name), withDestinationURL: locations.chinese.appendingPathComponent(name))
         }
+        // A key a moment later does not read them again.
+        hub.prepare(.chinese)
+        await hub.waitUntilReady()
         #expect(hub.isFailing(.chinese))
         hub.retryChinese()
         await hub.waitUntilReady()
@@ -175,7 +176,11 @@ struct ChineseHostTests {
         engine.insert("nihao")
         configuration.usesModel = true
         host.apply(configuration)
-        while host.resources?.model == nil { try await Task.sleep(for: .milliseconds(20)) }
+        let started = ContinuousClock.now
+        while host.resources?.model == nil {
+            try #require(ContinuousClock.now - started < .seconds(20))
+            try await Task.sleep(for: .milliseconds(20))
+        }
         #expect(host.engine === engine && engine.state.reading == "nihao")
         engine.clear()
         await host.waitUntilReady()
