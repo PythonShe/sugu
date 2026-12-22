@@ -1,10 +1,12 @@
 name: Release Notes
 
 # Writes a release's notes with Claude from its commit subjects, in English,
-# Japanese, Simplified and Traditional Chinese. Called by release.yml before
-# the build, which signs them into the appcast; dispatched by hand, it
-# previews the notes for a ref without publishing anything. Every failure
-# falls back to fixed notes: a release never fails because of its notes.
+# Japanese, Simplified and Traditional Chinese, unless they are written by
+# hand in docs/release-notes/<version>.md, in the same shape. Called by
+# release.yml before the build, which signs them into the appcast; dispatched
+# by hand, it previews the notes for a ref without publishing anything. Every
+# failure falls back to fixed notes: a release never fails because of its
+# notes.
 
 on:
   workflow_call:
@@ -140,7 +142,17 @@ jobs:
 
           # Only a complete answer in the four-language shape ships.
           DONE=""
-          if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+          WRITTEN="docs/release-notes/${TAG#v}.md"
+          if [ -n "$TAG" ] && [ -f "$WRITTEN" ]; then
+            if python3 -I scripts/release-notes.py split "$WRITTEN" notes; then
+              DONE=1
+            else
+              echo "::warning::$WRITTEN is not in the four-language shape."
+            fi
+          fi
+          if [ -n "$DONE" ]; then
+            echo "Notes from $WRITTEN"
+          elif [ -z "${ANTHROPIC_API_KEY:-}" ]; then
             echo "::warning::secrets.ANTHROPIC_API_KEY is unset; using the fallback notes."
           else
             for LEVEL in "$EFFORT" "$EFFORT" low; do
