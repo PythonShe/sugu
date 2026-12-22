@@ -253,13 +253,14 @@ enum BuildLoanwords {
     /// then their glosses that sound like them.
     private final class JMdictReader: NSObject, XMLParserDelegate {
         var sources: [(key: String, kana: String)] = []
-        var glosses: [(key: String, kana: String)] = []
+        var glosses: [(key: String, kana: String, closeness: Double)] = []
         private var kana: [String] = []
         private var hasKanji = false
         private var text = ""
         private var entrySources: [String] = []
         private var entryGlosses: [String] = []
         private var keepsGloss = false
+        private var keepsSource = false
 
         func parser(_ parser: XMLParser, didStartElement name: String, namespaceURI: String?, qualifiedName: String?, attributes: [String: String] = [:]) {
             text = ""
@@ -271,6 +272,8 @@ enum BuildLoanwords {
                 entryGlosses = []
             case "keb": hasKanji = true
             case "gloss": keepsGloss = attributes["g_type"] == nil
+            // The source of a part is not the word's: シューアイス names ice.
+            case "lsource": keepsSource = attributes["ls_type"] != "part"
             default: break
             }
         }
@@ -280,7 +283,7 @@ enum BuildLoanwords {
         func parser(_ parser: XMLParser, didEndElement name: String, namespaceURI: String?, qualifiedName: String?) {
             switch name {
             case "reb": if let clean = cleanKana(text) { kana.append(clean) }
-            case "lsource": if !text.isEmpty { entrySources.append(text) }
+            case "lsource": if keepsSource, !text.isEmpty { entrySources.append(text) }
             case "gloss": if keepsGloss { entryGlosses.append(text) }
             case "entry":
                 guard !kana.isEmpty, !hasKanji else { return }
@@ -290,9 +293,9 @@ enum BuildLoanwords {
                     }
                     for gloss in entryGlosses {
                         let plain = gloss.replacingOccurrences(of: "\\([^)]*\\)", with: "", options: .regularExpression).trimmingCharacters(in: .whitespaces)
-                        guard plain.split(separator: " ").count <= 3, let pair = clean(spelling: plain, kana: word),
-                              soundsAlike(spelling: pair.key, kana: word) >= 0.6 else { continue }
-                        glosses.append(pair)
+                        guard plain.split(separator: " ").count <= 3, let pair = clean(spelling: plain, kana: word) else { continue }
+                        let closeness = soundsAlike(spelling: pair.key, kana: word)
+                        if closeness >= 0.6 { glosses.append((pair.key, pair.kana, plain.contains(" ") ? closeness : 1)) }
                     }
                 }
             default: break
@@ -337,7 +340,13 @@ enum BuildLoanwords {
         let wiktionaryPairs = try wiktionary(wiktionaryURL)
         let native = try uniDic(uniDicURL).native
         print("pairs: JMdict sources \(reader.sources.count), glosses \(reader.glosses.count), Wiktionary \(wiktionaryPairs.count)")
-        let entries = entries(reader.sources + wiktionaryPairs + reader.glosses, native: native)
+        // A phrase several words share is first of all the one that sounds
+        // like all of it (food delivery: フードデリバリー, then デリバリー). Of
+        // single words the difference is only spelling: JMdict's order stands.
+        let glosses = reader.glosses.enumerated()
+            .sorted { ($1.element.closeness, $0.offset) < ($0.element.closeness, $1.offset) }
+            .map { (key: $0.element.key, kana: $0.element.kana) }
+        let entries = entries(reader.sources + wiktionaryPairs + glosses, native: native)
         let data = LoanwordTable.encode(entries)
         try data.write(to: output)
         print("wrote \(entries.count) keys, \(data.count) bytes")
