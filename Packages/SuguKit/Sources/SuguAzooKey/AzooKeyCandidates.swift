@@ -1,3 +1,4 @@
+import Foundation
 internal import KanaKanjiConverterModuleWithDefaultDictionary
 import SuguCore
 
@@ -7,8 +8,21 @@ extension KanaKanjiConverterModule.Candidate {
     /// The first clause of this sentence: one the converter proposed, or,
     /// when refinement rewrote that clause, the converter's clause of the
     /// same length as this sentence writes it. Lengths are of readings.
+    ///
+    /// Nil for a sentence that is one clause. A clause never ends inside a
+    /// word: the converter lists 坂本 beside the name 坂本龍一, and spelling the
+    /// two halves on their own would undo the name. A particle the converter
+    /// joined to the word after it (はいい) is no such word.
     func firstClause(among clauses: [KanaKanjiConverterModule.Candidate]) -> KanaKanjiConverterModule.Candidate? {
-        let spans = clauses.filter { $0.rubyCount > 0 && $0.rubyCount < rubyCount }
+        var insideWords = IndexSet()
+        if data.map(\.word).joined() == text {
+            var length = 0
+            for word in data {
+                if word.ruby.count > 1, !HomophoneRefiner.isFunctionWord(word.lcid) { insideWords.insert(integersIn: (length + 1)..<(length + word.ruby.count)) }
+                length += word.ruby.count
+            }
+        }
+        let spans = clauses.filter { $0.rubyCount > 0 && $0.rubyCount < rubyCount && !insideWords.contains($0.rubyCount) }
         if let proposed = spans.filter({ text.hasPrefix($0.text) }).max(by: { $0.value < $1.value }) {
             return proposed
         }

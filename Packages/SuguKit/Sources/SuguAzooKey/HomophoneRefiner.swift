@@ -58,7 +58,7 @@ final class HomophoneRefiner {
         // `index` are still the sentence's own.
         var start = 0
         var value = sentence.value
-        var score = value + model.logProbability(of: sentence.text, after: history)
+        var score = value + model.logProbability(of: words, after: history)
         var index = 0
         while index < words.count {
             let word = words[index]
@@ -76,8 +76,8 @@ final class HomophoneRefiner {
             // the four after it.
             let before = (history.isEmpty ? Self.start : history) + words[..<index].map(\.word).joined()
             let after = String(words[(index + 1)...].map(\.word).joined().prefix(model.order - 1))
-            func local(_ text: String) -> Float { model.logProbability(of: text + after, after: String(before.suffix(model.order - 1))) }
-            let baseLocal = local(word.word)
+            func local(_ words: [DicdataElement]) -> Float { model.logProbability(of: words, before: after, after: String(before.suffix(model.order - 1))) }
+            let baseLocal = local([word])
             var choice: (elements: [DicdataElement], value: PValue, score: Float)?
             var candidates = spellings(of: word.ruby)
             // A typo correction the converter read the word through (げにん
@@ -89,9 +89,12 @@ final class HomophoneRefiner {
                 candidates.append([DicdataElement(word: kana, ruby: word.ruby, lcid: word.lcid, rcid: word.rcid, mid: word.mid, value: word.value())])
             }
             for spelling in candidates where spelling.map(\.word).joined() != word.word {
+                // What the converter makes of any kana says nothing against a
+                // name it knows.
+                if word.isWholeName, spelling.count == 1, spelling[0].isUnreadKana { continue }
                 if standIns[index], spelling[0].lcid != word.lcid || spelling[spelling.count - 1].rcid != word.rcid { continue }
                 let trialValue = value - base + cost(of: spelling, between: previous, and: next) + penalty
-                let trialScore = score - value + trialValue - baseLocal + local(spelling.map(\.word).joined())
+                let trialScore = score - value + trialValue - baseLocal + local(spelling)
                 if trialScore > choice?.score ?? score { choice = (spelling, trialValue, trialScore) }
             }
             guard let choice else {
@@ -157,7 +160,7 @@ final class HomophoneRefiner {
     }
 
     /// Particles and auxiliaries, 147...554 in the dictionary's word classes.
-    private static func isFunctionWord(_ cid: Int) -> Bool {
+    nonisolated static func isFunctionWord(_ cid: Int) -> Bool {
         (147...554).contains(cid)
     }
 
@@ -193,4 +196,45 @@ final class HomophoneRefiner {
         spellings.insert(found, for: ruby)
         return found
     }
+}
+
+extension BlendedLanguageModel {
+    /// The model's log probability of a sentence, names as below.
+    @MainActor
+    func logProbability(of sentence: KanaKanjiConverterModule.Candidate, after history: String) -> Float {
+        guard sentence.data.map(\.word).joined() == sentence.text else { return logProbability(of: sentence.text, after: history) }
+        return logProbability(of: sentence.data, after: history)
+    }
+
+    /// The model's log probability of a sentence's words, and of `following`
+    /// after them. A name counts at least as much as its reading in kana:
+    /// the model has read few names, and by their characters alone it would
+    /// write most of them in kana, 今田美桜 as いまだみお. Between a name and its
+    /// kana the converter's own cost decides.
+    @MainActor
+    func logProbability(of words: [DicdataElement], before following: String = "", after history: String) -> Float {
+        let written = logProbability(of: words.map(\.word).joined() + following, after: history)
+        guard words.contains(where: \.isWholeName) else { return written }
+        func spelled(_ kana: (String) -> String) -> Float {
+            logProbability(of: words.map { $0.isWholeName ? kana($0.ruby) : $0.word }.joined() + following, after: history)
+        }
+        return max(written, spelled { $0 }, spelled(WidthConversion.hiragana))
+    }
+}
+
+extension DicdataElement {
+    /// A person's full name, a title, or a name of another kind that is one
+    /// word of the dictionary. In kanji: those in Latin letters are mostly
+    /// everyday words in another spelling, BBQ for バーベキュー.
+    fileprivate var isWholeName: Bool {
+        Self.wholeNames.contains(lcid) && word.unicodeScalars.contains { $0.properties.isIdeographic }
+    }
+
+    /// The reading itself, which the converter offers for whatever is typed
+    /// and also calls a name.
+    fileprivate var isUnreadKana: Bool {
+        lcid == CIDData.固有名詞.cid && WidthConversion.hiragana(word) == WidthConversion.hiragana(ruby)
+    }
+
+    private static let wholeNames: Set<Int> = Set([CIDData.固有名詞, .人名一般, .固有名詞組織].map(\.cid))
 }

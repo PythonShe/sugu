@@ -823,7 +823,7 @@ public final class AzooKeyEngine: CompositionEngine {
         let sentences = results.prefix(5).prefix { typedLength(of: $0, in: input) == length }
         guard !sentences.isEmpty else { return results }
         var reordered = sentences
-            .map { (candidate: $0, score: $0.value + languageModel.logProbability(of: $0.text, after: history)) }
+            .map { (candidate: $0, score: $0.value + languageModel.logProbability(of: $0, after: history)) }
             .enumerated()
             .sorted { $0.element.score != $1.element.score ? $0.element.score > $1.element.score : $0.offset < $1.offset }
             .map(\.element.candidate)

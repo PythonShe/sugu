@@ -407,6 +407,15 @@ import SuguLM
         #expect(engine.state.segments.map(\.text).joined().hasPrefix("行きが"))
     }
 
+    /// こー is a word as well, and the clause list would put it first.
+    @Test(.enabled(if: hasEngineData)) func aWordIsNotSplitIntoClauses() throws {
+        let engine = try makeEngine()
+        engine.languageModel = try bundledLanguageModel("ja")
+        engine.insert("koーhiー")
+        #expect(engine.convert())
+        #expect(engine.state.segments.map(\.text) == ["コーヒー"])
+    }
+
     @Test func theDictionaryInMemoryKeepsTheUsersWords() async throws {
         let engine = try makeEngine()
         engine.setUserWords([.init(reading: "すぐ", text: "数具", isEstablished: true)])
