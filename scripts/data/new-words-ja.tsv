@@ -1,0 +1,19 @@
+# New words people type that Wikipedia has no page for, so refresh-names.py
+# does not find them. Kept by hand, in that script's columns; the views stand
+# for how common a word is, 2000 or 500.
+推し活	おしかつ	2000	-
+最推し	さいおし	2000	-
+推し疲れ	おしづかれ	500	-
+推し旅	おしたび	500	-
+推し色	おしいろ	500	-
+闇堕ち	やみおち	2000	-
+緊急銃猟	きんきゅうじゅうりょう	2000	-
+古古米	ここまい	500	-
+古古古米	こここまい	500	-
+生活感	せいかつかん	2000	-
+風呂キャン	ふろきゃん	500	-
+風呂キャンセル界隈	ふろきゃんせるかいわい	500	-
+物価高騰	ぶっかこうとう	500	-
+備蓄米	びちくまい	500	-
+限界オタク	げんかいおたく	500	-
+自分軸	じぶんじく	500	-
