@@ -78,6 +78,11 @@ which offers its katakana (アルバイト). Known words come from a dictionary;
 others get a guess, which is never the first candidate.
 _Avoid_: loanword (in UI; the data files use it), gairaigo
 
+**Looked-Up Name**:
+A person's name, title or new word that ships with Sugu because people look it
+up on Wikipedia. Refreshed with each release, never while Sugu runs.
+_Avoid_: trending word, hot word, cloud dictionary
+
 **Chinese Keyboard**:
 How Chinese is typed: pinyin (full or a double-pinyin scheme) or Zhuyin on
 one of its layouts.

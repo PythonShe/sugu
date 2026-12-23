@@ -38,8 +38,9 @@ decisions 6 and 8 of ADR 0005.
    runtime keeps what it has read in a tree of characters, so nothing is
    read twice; general runtimes keep one cache per sequence.
 
-6. **The dictionary is rime-wanxiang's**, compiled to one memory-mapped file
-   of 1.74 million words (15.9 MB). Characters shared by a word's entries
+6. **The dictionary is rime-wanxiang's**, with the names and new words of
+   `scripts/data`, compiled to one memory-mapped file of 1.91 million words
+   (17.9 MB). Characters shared by a word's entries
    are found through sorted syllable keys, so there is no trie to hold in
    memory.
 
