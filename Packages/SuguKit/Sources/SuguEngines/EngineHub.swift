@@ -209,7 +209,7 @@ public final class EngineHub: EngineSource {
     public var isZenzaiModelInstalled: Bool { locations.hasZenzaiModel }
 
     private var japaneseConfiguration: AzooKeyEngine.Configuration {
-        var configuration = AzooKeyEngine.Configuration(workingDirectory: locations.azooKey)
+        var configuration = AzooKeyEngine.Configuration(workingDirectory: locations.azooKey, names: locations.japaneseNames)
         configuration.kanaInput = preferences.kanaInput
         configuration.predictions = preferences.japanesePredictions
         configuration.liveConversion = preferences.liveConversion
@@ -295,9 +295,10 @@ public final class EngineHub: EngineSource {
     /// Hands the Japanese engine its dictionary in memory between
     /// compositions; until then it reads the dictionary's files.
     private func loadJapaneseDictionary(for engine: AzooKeyEngine) {
+        let names = locations.japaneseNames
         japaneseDictionaryLoading = Task { [weak self, weak engine] in
             let started = ContinuousClock.now
-            let loaded = await AzooKeyEngine.loadMemoryDictionary()
+            let loaded = await AzooKeyEngine.loadMemoryDictionary(names: names)
             while let engine, !engine.state.isEmpty {
                 try? await Task.sleep(for: .milliseconds(200))
             }

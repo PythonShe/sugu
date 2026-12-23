@@ -6,13 +6,14 @@ import SuguLM
 
 @MainActor
 @Suite struct AzooKeyEngineTests {
-    func makeEngine(phonetic: Bool = false, kanaInput: Bool = false, contextualN: Bool = false) throws -> AzooKeyEngine {
+    func makeEngine(phonetic: Bool = false, kanaInput: Bool = false, contextualN: Bool = false, names: URL? = nil) throws -> AzooKeyEngine {
         let work = FileManager.default.temporaryDirectory.appendingPathComponent("sugu-azookey-tests")
         try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
         var configuration = AzooKeyEngine.Configuration(workingDirectory: work)
         configuration.phoneticRomaji = phonetic
         configuration.kanaInput = kanaInput
         configuration.contextualN = contextualN
+        configuration.names = names
         return AzooKeyEngine(configuration: configuration)
     }
 
@@ -407,6 +408,49 @@ import SuguLM
         #expect(engine.state.segments.map(\.text).joined().hasPrefix("行きが"))
     }
 
+    /// Compiles names as `scripts/build-data.sh` does.
+    func builtNames(_ table: String) throws -> URL {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("sugu-names-\(UUID().uuidString)")
+        #expect(try JapaneseNames.build(JapaneseNames.Name.names(in: table), to: folder) == 3)
+        return folder
+    }
+
+    private static let names = """
+    # a comment
+    坂本龍一\tさかもとりゅういち\t3756\th
+    綾鷺澪凪\tあやさぎみおな\t2000\th
+    鵺塚事変\tぬえづかじへん\t500\t-
+    broken\tline
+    """
+
+    @Test func namesLookedUpConvertWhole() async throws {
+        let folder = try builtNames(Self.names)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let engine = try makeEngine(), named = try makeEngine(names: folder)
+        for (typed, name) in [("ayasagimiona", "綾鷺澪凪"), ("nuedukajihenn", "鵺塚事変")] {
+            engine.insert(typed)
+            _ = engine.convert()
+            #expect(engine.state.markedText != name, "the dictionary has it already; pick another name")
+            engine.clear()
+        }
+        // From the files, and from the dictionary loaded into memory.
+        for _ in 0..<2 {
+            for (typed, name) in [("ayasagimiona", "綾鷺澪凪"), ("nuedukajihenn", "鵺塚事変"), ("sakamotoryuuiti", "坂本龍一")] {
+                named.insert(typed)
+                #expect(named.state.candidates.contains { $0.text == name })
+                _ = named.convert()
+                // One clause, though 坂本 is a word too.
+                #expect(named.state.segments.map(\.text) == [name])
+                named.clear()
+            }
+            named.insert("ayasagimionanoongaku")
+            _ = named.convert()
+            #expect(named.state.markedText == "綾鷺澪凪の音楽")
+            named.clear()
+            named.adopt(await AzooKeyEngine.loadMemoryDictionary(names: folder))
+        }
+    }
+
     /// こー is a word as well, and the clause list would put it first.
     @Test(.enabled(if: hasEngineData)) func aWordIsNotSplitIntoClauses() throws {
         let engine = try makeEngine()
@@ -416,12 +460,35 @@ import SuguLM
         #expect(engine.state.segments.map(\.text) == ["コーヒー"])
     }
 
+    /// The language model has read few names; by their characters it would
+    /// write them in kana.
+    @Test(.enabled(if: hasEngineData)) func theLanguageModelLeavesNamesInKanji() throws {
+        let folder = try builtNames("""
+        今田美桜\tいまだみお\t4000\th
+        池江璃花子\tいけえりかこ\t3000\th
+        目黒蓮\tめぐろれん\t5000\th
+        """)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let engine = try makeEngine(names: folder)
+        engine.languageModel = try bundledLanguageModel("ja")
+        for (typed, name) in [("imadamio", "今田美桜"), ("ikeerikako", "池江璃花子"), ("megurorenn", "目黒蓮")] {
+            engine.insert(typed)
+            _ = engine.convert()
+            #expect(engine.state.markedText == name)
+            engine.clear()
+        }
+        // Everyday words in Latin letters are listed as names too.
+        engine.insert("baーbekyuー")
+        _ = engine.convert()
+        #expect(engine.state.markedText == "バーベキュー")
+    }
+
     @Test func theDictionaryInMemoryKeepsTheUsersWords() async throws {
         let engine = try makeEngine()
         engine.setUserWords([.init(reading: "すぐ", text: "数具", isEstablished: true)])
         engine.insert("sugu")
         engine.clear()
-        engine.adopt(await AzooKeyEngine.loadMemoryDictionary())
+        engine.adopt(await AzooKeyEngine.loadMemoryDictionary(names: nil))
         engine.insert("sugu")
         #expect(engine.convert())
         #expect(engine.state.candidates.contains { $0.text == "数具" })

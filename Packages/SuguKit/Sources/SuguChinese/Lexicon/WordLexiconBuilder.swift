@@ -131,8 +131,9 @@ extension WordLexiconBuilder {
     /// Words from Rime dictionaries, `word TAB marked pinyin TAB weight`
     /// after a header that ends with `...`. A word's probability is its
     /// share of all weight. Lines whose characters and syllables do not
-    /// pair up are left out.
-    public init(rimeDictionaries texts: [String]) {
+    /// pair up are left out. `names` are added to them, read as their
+    /// characters are there.
+    public init(rimeDictionaries texts: [String], names lookedUp: [NameWord] = []) {
         struct Line {
             var word: Substring, reading: Substring, weight: Int
         }
@@ -160,6 +161,13 @@ extension WordLexiconBuilder {
         for line in lines {
             guard let word = Self.characters(line.word, reading: line.reading, syllabary: syllabary) else { continue }
             weights[word] = max(weights[word] ?? 1, line.weight)
+        }
+        if !lookedUp.isEmpty {
+            let reader = NameReader(weights: weights, syllabary: syllabary)
+            for name in lookedUp {
+                guard let word = reader.characters(of: name) else { continue }
+                weights[word] = max(weights[word] ?? 1, name.weight)
+            }
         }
         let total = log(Float(weights.values.reduce(0, +)))
         for (word, weight) in weights { add(word, cost: total - log(Float(weight))) }

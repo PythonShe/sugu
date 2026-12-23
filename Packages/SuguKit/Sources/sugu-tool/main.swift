@@ -1,23 +1,29 @@
 import Foundation
+import SuguAzooKey
 import SuguCore
 
 // sugu-tool: build-time and diagnostic commands. Never touches the
 // installed input method or the user's input sources.
 let arguments = Array(CommandLine.arguments.dropFirst())
 let usage = """
-usage: sugu-tool build-data --wanxiang <dir> --opencc <dir> --cldr <dir> --model <dir> --out <dir>
+usage: sugu-tool build-data --wanxiang <dir> --opencc <dir> --cldr <dir> --model <dir> [--names <tsv>]... --out <dir>
+       sugu-tool build-japanese-names --names <tsv> [--names <tsv>]... --out <dir>
        sugu-tool build-lm --corpus <file> --out <file> [--exclude <bench.tsv>]...
        sugu-tool measure-chinese --data <dir> --input <tsv> [--typing] [--fuzzy <pairs>] [--shard <n> --shards <n>] [--settings <beam,read,word weight>]
        sugu-tool build-loanwords --unidic <lex.csv> --cldr <dir> --wikidata <tsv> --out <dir> [--exclude-from-training <file>] [--min-trigram <n>]
        sugu-tool build-loanword-download --jmdict <xml> --wiktionary <jsonl> --unidic <lex.csv> --out <file>
        sugu-tool check-guesser --model <file> --pairs <tsv> [--show <n>]
        sugu-tool convert --data <dir> [--scheme <name>] [--context <text>] <keys>...
-       sugu-tool convert --japanese <romaji>...
+       sugu-tool convert --japanese [--data <dir>] <romaji>...
 """
 
 func option(_ name: String) -> String? {
     guard let index = arguments.firstIndex(of: name), index + 1 < arguments.count else { return nil }
     return arguments[index + 1]
+}
+
+func files(_ name: String) -> [URL] {
+    arguments.indices.filter { arguments[$0] == name && $0 + 1 < arguments.count }.map { URL(fileURLWithPath: arguments[$0 + 1]) }
 }
 
 func fail(_ message: String) -> Never {
@@ -35,12 +41,17 @@ do {
             openCC: URL(fileURLWithPath: openCC),
             cldr: URL(fileURLWithPath: cldr),
             model: URL(fileURLWithPath: model),
+            names: files("--names"),
             output: URL(fileURLWithPath: out)
         )
+    case "build-japanese-names":
+        guard let out = option("--out"), !files("--names").isEmpty else { fail(usage) }
+        let names = try files("--names").flatMap { JapaneseNames.Name.names(in: try String(contentsOf: $0, encoding: .utf8)) }
+        let count = try JapaneseNames.build(names, to: URL(fileURLWithPath: out))
+        print("\(count) Japanese names")
     case "build-lm":
         guard let corpus = option("--corpus"), let out = option("--out") else { fail(usage) }
-        let excluded = arguments.indices.filter { arguments[$0] == "--exclude" && $0 + 1 < arguments.count }.map { URL(fileURLWithPath: arguments[$0 + 1]) }
-        try BuildLanguageModel.run(corpus: URL(fileURLWithPath: corpus), output: URL(fileURLWithPath: out), excluding: excluded)
+        try BuildLanguageModel.run(corpus: URL(fileURLWithPath: corpus), output: URL(fileURLWithPath: out), excluding: files("--exclude"))
     case "measure-chinese":
         guard let data = option("--data"), let input = option("--input") else { fail(usage) }
         let settings = option("--settings").map { text -> MeasureChinese.Settings in
@@ -73,7 +84,7 @@ do {
         let options = ["--data", "--scheme", "--context"]
         let readings = arguments.indices.dropFirst().filter { !arguments[$0].hasPrefix("--") && !options.contains(arguments[$0 - 1]) }.map { arguments[$0] }
         if arguments.contains("--japanese") {
-            try Convert.japanese(readings: readings)
+            try Convert.japanese(data: option("--data").map { URL(fileURLWithPath: $0) }, readings: readings)
         } else {
             guard let data = option("--data") else { fail(usage) }
             try Convert.chinese(data: URL(fileURLWithPath: data), scheme: option("--scheme").flatMap(PinyinScheme.init(rawValue:)) ?? .fullPinyin,

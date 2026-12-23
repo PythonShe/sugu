@@ -31,9 +31,13 @@ public final class AzooKeyEngine: CompositionEngine {
         /// Where AzooKey may write its own files. Its learning is off (Sugu
         /// owns learning), but the converter still needs a writable path.
         public var workingDirectory: URL
+        /// Names and titles beside AzooKey's dictionary (`JapaneseNames`),
+        /// as they were when the engine was made.
+        public var names: URL?
 
-        public init(workingDirectory: URL) {
+        public init(workingDirectory: URL, names: URL? = nil) {
             self.workingDirectory = workingDirectory
+            self.names = names
         }
     }
 
@@ -63,7 +67,7 @@ public final class AzooKeyEngine: CompositionEngine {
     private var lastRequest: (input: ComposingText, result: ConversionResult?)?
     /// The dictionary the converter and the refiner read: from its files
     /// at each lookup until `adopt(_:)` hands over one held in memory.
-    private var dictionary = DicdataStore.withDefaultDictionary()
+    private var dictionary: DicdataStore
     /// Made on the first ranking, not with the engine.
     private var loadedRefiner: HomophoneRefiner?
     /// Ranks the converter's sentences by how naturally they read
@@ -117,6 +121,7 @@ public final class AzooKeyEngine: CompositionEngine {
 
     public init(configuration: Configuration) {
         self.configuration = configuration
+        dictionary = .withDefaultDictionary(supplementURL: configuration.names)
         self.converter = KanaKanjiConverter(dicdataStore: dictionary)
         prepareConverter()
     }
@@ -224,9 +229,10 @@ public final class AzooKeyEngine: CompositionEngine {
         fileprivate let store: DicdataStore
     }
 
-    public nonisolated static func loadMemoryDictionary() async -> MemoryDictionary {
+    /// `names` as in the engine's configuration.
+    public nonisolated static func loadMemoryDictionary(names: URL?) async -> MemoryDictionary {
         await Task.detached(priority: .utility) {
-            MemoryDictionary(store: DicdataStore.withDefaultDictionary(preloadDictionary: true))
+            MemoryDictionary(store: DicdataStore.withDefaultDictionary(supplementURL: names, preloadDictionary: true))
         }.value
     }
 

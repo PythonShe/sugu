@@ -9,19 +9,28 @@ enum BuildData {
     /// downloads them (`WANXIANG_DICTS`).
     private static let wordTables = ["zi", "jichu", "cuoyin", "duoyin", "diming", "mingren", "yiren"]
 
-    static func run(wanxiang: URL, openCC: URL, cldr: URL, model: URL, output: URL) throws {
+    static func run(wanxiang: URL, openCC: URL, cldr: URL, model: URL, names: [URL], output: URL) throws {
         func table(_ name: String) throws -> String {
             try String(contentsOf: wanxiang.appendingPathComponent("dicts/\(name).dict.yaml"), encoding: .utf8)
         }
         let chinese = output.appendingPathComponent(ChineseData.folder), lists = output.appendingPathComponent("Lexicon")
         for folder in [chinese, lists] { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
 
+        // Names come in the script each region writes them in.
+        let scripts = chinese.appendingPathComponent(ChineseData.scriptsFile)
+        try ScriptTablesBuilder(openCCDictionaries: openCC).data().write(to: scripts, options: .atomic)
+        let converter = try ScriptConverter(contentsOf: scripts)
+        let nameWords = try names.flatMap { NameWord.words(in: try String(contentsOf: $0, encoding: .utf8)) }.map { name in
+            var name = name
+            name.text = converter.convert(name.text, from: nil, to: .simplified)
+            return name
+        }
+
         let words = chinese.appendingPathComponent(ChineseData.wordsFile)
-        try WordLexiconBuilder(rimeDictionaries: wordTables.map(table)).data().write(to: words, options: .atomic)
+        try WordLexiconBuilder(rimeDictionaries: wordTables.map(table), names: nameWords).data().write(to: words, options: .atomic)
         let lexicon = try WordLexicon(contentsOf: words)
-        print("\(lexicon.wordCount) words of up to \(lexicon.longestWord) characters, \(lexicon.syllabary.count) syllables")
+        print("\(lexicon.wordCount) words, \(nameWords.count) of them looked up, of up to \(lexicon.longestWord) characters, \(lexicon.syllabary.count) syllables")
         try BuildTransformer.run(directory: model, output: chinese.appendingPathComponent(ChineseData.modelFile))
-        try ScriptTablesBuilder(openCCDictionaries: openCC).data().write(to: chinese.appendingPathComponent(ChineseData.scriptsFile), options: .atomic)
         let annotations = try ["zh.xml", "zh_Hant.xml"].map { try Data(contentsOf: cldr.appendingPathComponent($0)) }
         try write(EmojiNames.table(fromAnnotations: annotations), to: chinese.appendingPathComponent(ChineseData.emojiFile))
 

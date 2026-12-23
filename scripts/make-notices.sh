@@ -40,9 +40,21 @@ fetch sparkle-LICENSE "https://raw.githubusercontent.com/sparkle-project/Sparkle
 fetch cc-by-2.0-fr.html \
   "https://raw.githubusercontent.com/creativecommons/cc-legal-tools-data/$CC_LEGAL_TOOLS_REF/docs/licenses/by/2.0/fr/legalcode.fr.html" \
   "$CC_BY_2_FR_SHA256"
+fetch sudachi-LEGAL "https://raw.githubusercontent.com/WorksApplications/SudachiDict/$SUDACHI_REF/LEGAL" "$SUDACHI_LEGAL_SHA256"
+fetch sudachi-LICENSE "https://raw.githubusercontent.com/WorksApplications/SudachiDict/$SUDACHI_REF/LICENSE-2.0.txt" "$SUDACHI_LICENSE_SHA256"
+SUDACHI_NOTICE="$CACHE/sudachi-notice.txt"
+{
+  echo "Sugu bundles the readings of names, titles and new words from this"
+  echo "dictionary, compiled. Its own notice, then its license:"
+  echo
+  cat "$CACHE/sudachi-LEGAL"
+  echo
+  cat "$CACHE/sudachi-LICENSE"
+} >"$SUDACHI_NOTICE"
 WIKIDATA_NOTICE="$CACHE/wikidata-notice.txt"
 {
-  echo "Labels of Wikidata items, dedicated to the public domain under CC0 1.0:"
+  echo "Labels and readings of Wikidata items, and how often Wikimedia's pages"
+  echo "about them are viewed, dedicated to the public domain under CC0 1.0:"
   echo "https://creativecommons.org/publicdomain/zero/1.0/"
 } >"$WIKIDATA_NOTICE"
 TATOEBA_NOTICE="$CACHE/tatoeba-notice.txt"
@@ -115,7 +127,8 @@ entry "azooKey emoji dictionary: Unicode emoji data and CLDR annotations" "https
 entry "CLDR $CLDR_ANNOTATIONS_REF Chinese emoji annotations (as emoji after Chinese words)" "https://cldr.unicode.org" "Unicode-DFS-2016" "$ROOT/.vendor/cldr/LICENSE"
 entry "UniDic $UNIDIC_VERSION (foreign spellings and katakana, compiled, and the guesser trained on them)" "https://clrd.ninjal.ac.jp/unidic/" "BSD-3-Clause (chosen from GPL-2.0, LGPL-2.1 or BSD-3-Clause)" "$ROOT/.vendor/unidic/BSD"
 entry "CLDR $CLDR_NAMES_REF names of languages, territories and cities (foreign words)" "https://cldr.unicode.org" "Unicode-3.0" "$ROOT/.vendor/cldr-names/LICENSE"
-entry "Wikidata labels (foreign words, and the guesser trained on them)" "https://www.wikidata.org" "CC0-1.0" "$WIKIDATA_NOTICE"
+entry "Wikidata labels (names and new words, foreign words, and the guesser trained on them)" "https://www.wikidata.org" "CC0-1.0" "$WIKIDATA_NOTICE"
+entry "SudachiDict ${SUDACHI_REF#v} (readings of Japanese names, compiled)" "https://github.com/WorksApplications/SudachiDict" "Apache-2.0 (parts: BSD-3-Clause, below)" "$SUDACHI_NOTICE"
 entry "Tatoeba sentences $TATOEBA_OPUS_VERSION (as the Japanese language model)" "https://tatoeba.org" "CC-BY-2.0-FR" "$TATOEBA_NOTICE"
 entry "llama.cpp $LLAMA_CPP_REF (azooKey build, for Zenzai)" "https://github.com/azooKey/llama.cpp" "MIT" "$CACHE/llama.cpp-LICENSE"
 entry "Sparkle $SPARKLE_VERSION" "https://sparkle-project.org" "MIT (bsdiff and other parts: BSD-style, below)" "$CACHE/sparkle-LICENSE"

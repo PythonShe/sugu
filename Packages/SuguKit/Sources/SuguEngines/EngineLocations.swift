@@ -15,13 +15,16 @@ extension EngineHub {
         public var lexicon: URL
         /// Bundled character language models (`LM`, ADR 0005).
         public var languageModels: URL?
+        /// Bundled names and titles for Japanese (`JapaneseNames`).
+        public var japaneseNames: URL?
 
-        public init(chinese: URL, azooKey: URL, models: URL, lexicon: URL, languageModels: URL? = nil) {
+        public init(chinese: URL, azooKey: URL, models: URL, lexicon: URL, languageModels: URL? = nil, japaneseNames: URL? = nil) {
             self.chinese = chinese
             self.azooKey = azooKey
             self.models = models
             self.lexicon = lexicon
             self.languageModels = languageModels
+            self.japaneseNames = japaneseNames
         }
 
         var scripts: URL { chinese.appendingPathComponent(ChineseData.scriptsFile) }

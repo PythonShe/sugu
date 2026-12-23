@@ -40,7 +40,7 @@ jobs:
           path: |
             .vendor
             Data
-          key: deps-${{ runner.os }}-${{ hashFiles('scripts/versions.sh', 'scripts/build-data.sh', 'Packages/SuguKit/Sources/sugu-tool/**', 'Packages/SuguKit/Sources/SuguChinese/Lexicon/**', 'Packages/SuguKit/Sources/SuguChinese/Script/**', 'Packages/SuguKit/Sources/SuguChinese/Model/TransformerFile.swift', 'Packages/SuguKit/Sources/SuguChinese/Engine/ChineseData.swift', 'Packages/SuguKit/Sources/SuguChinese/Engine/Emoji*.swift', 'Packages/SuguKit/Sources/SuguCore/Lexicon/**', 'Packages/SuguKit/Sources/SuguCore/Loanwords/**', 'scripts/build-loanwords.sh', 'scripts/data/**', 'Packages/SuguKit/Sources/SuguLM/**', 'scripts/fetch-data.sh') }}
+          key: deps-${{ runner.os }}-${{ hashFiles('scripts/versions.sh', 'scripts/build-data.sh', 'Packages/SuguKit/Sources/sugu-tool/**', 'Packages/SuguKit/Sources/SuguChinese/Lexicon/**', 'Packages/SuguKit/Sources/SuguChinese/Script/**', 'Packages/SuguKit/Sources/SuguChinese/Model/TransformerFile.swift', 'Packages/SuguKit/Sources/SuguChinese/Engine/ChineseData.swift', 'Packages/SuguKit/Sources/SuguChinese/Engine/Emoji*.swift', 'Packages/SuguKit/Sources/SuguCore/Lexicon/**', 'Packages/SuguKit/Sources/SuguCore/Loanwords/**', 'scripts/build-loanwords.sh', 'scripts/data/**', 'Packages/SuguKit/Sources/SuguAzooKey/JapaneseNames.swift', 'Packages/SuguKit/Sources/SuguLM/**', 'scripts/fetch-data.sh') }}
 
       - name: Check
         env:

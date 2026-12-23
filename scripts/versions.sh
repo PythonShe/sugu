@@ -77,3 +77,8 @@ SPARKLE_LICENSE_SHA256=389a4e4e9a32f059775b13a06e25a591445ba229d2838d26dd3e7c0c4
 # cc-legal-tools-data repository.
 CC_LEGAL_TOOLS_REF=a0dac18d1a773b4cdb7d8dd5d9bf4efab7901030
 CC_BY_2_FR_SHA256=597d4c64f6606c64da65ba6c079e5cc87e4cce2b5187eda908c939b538e7ab9b
+# SudachiDict's license texts, for the readings of Japanese names in
+# scripts/data. The version is the one scripts/refresh-names.py takes.
+SUDACHI_REF=v20261015
+SUDACHI_LEGAL_SHA256=725a8776b38e058b185e905594bc9a2437dbf3787df022fffeefedb9a84e4665
+SUDACHI_LICENSE_SHA256=cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30

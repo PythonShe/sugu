@@ -8,6 +8,7 @@ struct AppLocations {
     let bundledChinese: URL
     let bundledLexicon: URL
     let bundledLanguageModels: URL
+    let bundledJapaneseNames: URL
 
     static let current: AppLocations = {
         var base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -22,7 +23,8 @@ struct AppLocations {
             support: base.appendingPathComponent("Sugu", isDirectory: true),
             bundledChinese: resources.appendingPathComponent("Chinese", isDirectory: true),
             bundledLexicon: resources.appendingPathComponent("Lexicon", isDirectory: true),
-            bundledLanguageModels: resources.appendingPathComponent("LM", isDirectory: true)
+            bundledLanguageModels: resources.appendingPathComponent("LM", isDirectory: true),
+            bundledJapaneseNames: resources.appendingPathComponent("Japanese", isDirectory: true)
         )
     }()
 
@@ -36,7 +38,8 @@ struct AppLocations {
             azooKey: support.appendingPathComponent("AzooKey", isDirectory: true),
             models: support.appendingPathComponent("Models", isDirectory: true),
             lexicon: bundledLexicon,
-            languageModels: bundledLanguageModels
+            languageModels: bundledLanguageModels,
+            japaneseNames: bundledJapaneseNames
         )
     }
 }

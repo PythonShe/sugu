@@ -63,6 +63,44 @@ import Testing
         #expect(words("xi", "an", in: lexicon) == ["西安"])
     }
 
+    /// Words looked up come without a reading: each is read as the
+    /// dictionary reads its parts, a person's first character as a surname.
+    @Test func namesAreReadAsTheirParts() throws {
+        let names = NameWord.words(in: """
+        # a comment
+        中国时候\t400\t-
+        任爱国\t900\th
+        任爱西\t900\t-
+        儿国\t100\t-
+        犇中\t100\t-
+        中国\t1\t-
+        broken\tline
+        """)
+        #expect(names.count == 6)
+        #expect(names.filter(\.isPerson).map(\.text) == ["任爱国"])
+        let dictionary = Sample.dictionary + "\n任\trèn\t900"
+        let lexicon = try WordLexiconBuilder(rimeDictionaries: [dictionary], names: names).lexicon()
+        func reading(_ text: String) -> String? { lexicon.reading(of: text)?.map { "\($0.name)\($0.tone)" }.joined(separator: " ") }
+        #expect(words("zhong", "guo", "shi", "hou", in: lexicon) == ["中国时候"])
+        #expect(reading("任爱国") == "ren2 ai4 guo2")
+        #expect(reading("任爱西") == "ren4 ai4 xi1")
+        // No reading for a character, no word.
+        #expect(lexicon.wordCount == (try WordLexiconBuilder(rimeDictionaries: [dictionary]).lexicon().wordCount) + 4)
+    }
+
+    /// A word the dictionary has is not made rarer by few looking it up.
+    @Test func namesOnlyAddWeight() throws {
+        func cost(views: Int) throws -> Float {
+            let lexicon = try WordLexiconBuilder(rimeDictionaries: [Sample.dictionary], names: [.init(text: "反感", views: views, isPerson: false)]).lexicon()
+            var found: Float = .infinity
+            lexicon.forEachWord(readAs: [lexicon.syllabary.id(of: "fan")!, lexicon.syllabary.id(of: "gan")!]) { if $0 == "反感" { found = $1 } }
+            return found
+        }
+        let few = try cost(views: 1), many = try cost(views: 10_000)
+        #expect(many < few - 2)
+        #expect(NameWord(text: "反感", views: .max, isPerson: false).weight == 3000)
+    }
+
     @Test func aLexiconHasWords() {
         #expect(throws: WordLexicon.FormatError.malformed) { try WordLexiconBuilder(syllabary: Sample.syllabary).lexicon() }
     }

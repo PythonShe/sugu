@@ -29,7 +29,8 @@ enum Bench {
             azooKey: work.appendingPathComponent("AzooKey"),
             models: work.appendingPathComponent("Models"),
             lexicon: data.appendingPathComponent("Lexicon"),
-            languageModels: languageModels ? data.appendingPathComponent("LM") : nil
+            languageModels: languageModels ? data.appendingPathComponent("LM") : nil,
+            japaneseNames: data.appendingPathComponent("Japanese")
         )
         if let zenzaiModel {
             try FileManager.default.createDirectory(at: locations.models, withIntermediateDirectories: true)

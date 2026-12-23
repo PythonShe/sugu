@@ -33,6 +33,9 @@ targets:
       - path: Data/Chinese
         type: folder
         buildPhase: resources
+      - path: Data/Japanese
+        type: folder
+        buildPhase: resources
       - path: Data/Lexicon
         type: folder
         buildPhase: resources

@@ -2,6 +2,7 @@ import Foundation
 import SuguAzooKey
 import SuguChinese
 import SuguCore
+import SuguLM
 
 /// Prints the candidates each reading produces, for quick checks from the
 /// terminal.
@@ -23,11 +24,14 @@ enum Convert {
         }
     }
 
-    static func japanese(readings: [String]) throws {
+    /// With the language model and the names in `data`, as the app converts;
+    /// without a folder, the converter's own dictionary alone.
+    static func japanese(data: URL?, readings: [String]) throws {
         let work = FileManager.default.temporaryDirectory.appendingPathComponent("sugu-convert-ja")
         try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
         var started = Date()
-        let engine = AzooKeyEngine(configuration: .init(workingDirectory: work))
+        let engine = AzooKeyEngine(configuration: .init(workingDirectory: work, names: data?.appendingPathComponent(JapaneseNames.folder)))
+        if let data { engine.languageModel = BlendedLanguageModel(base: try CharacterLanguageModel(contentsOf: data.appendingPathComponent("LM/ja.lm")), personal: nil) }
         print("loaded converter in \(milliseconds(since: started)) ms")
         for reading in readings {
             started = Date()

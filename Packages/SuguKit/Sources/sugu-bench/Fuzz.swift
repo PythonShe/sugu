@@ -45,7 +45,8 @@ enum Fuzz {
             azooKey: work.appendingPathComponent("AzooKey"),
             models: work.appendingPathComponent("Models"),
             lexicon: lexicon,
-            languageModels: data.appendingPathComponent("LM")
+            languageModels: data.appendingPathComponent("LM"),
+            japaneseNames: data.appendingPathComponent("Japanese")
         )
         if let zenzaiModel {
             try FileManager.default.createDirectory(at: locations.models, withIntermediateDirectories: true)
