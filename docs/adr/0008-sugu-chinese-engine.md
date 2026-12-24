@@ -26,7 +26,7 @@ decisions 6 and 8 of ADR 0005.
    text comes through the same gate as for every other use (`canReadField`),
    is held in memory only, and is never stored.
 
-4. **A small character transformer.** Microsoft's
+4. **A small character transformer.** The MetasequoiaIME project's
    `pinyin-ime-keystroke-reranker-25M` (Apache-2.0): 8 layers, 12,288
    characters. It is bundled, pinned by revision and checksum, and stored at
    8 bits per weight (25.7 MB).
