@@ -68,12 +68,15 @@ PREFIX wd: <http://www.wikidata.org/entity/>
 """
 # As each region writes a name: 特朗普 and 川普 are both typed.
 CHINESE = ["zh", "zh-hans", "zh-cn", "zh-hant", "zh-tw", "zh-hk"]
-# Views in all sampled hours below which a word is left out. Of the titles
-# read in an hour of the month after, by views, the others are 95% in Chinese
-# and 98% in Japanese.
-LEAST_VIEWS = {"zh": 1, "ja": 3}
+# Views in all sampled hours below which a word is left out. In Chinese none
+# is: whoever is in the news tomorrow has an article nobody reads today.
+LEAST_VIEWS = {"zh": 0, "ja": 1}
+# From here on the dot of a title made of everyday words is worth typing:
+# スター・ウォーズ, but not クリスマス・イブ.
+WELL_KNOWN = 500
 TRENDING = {"weibo-trending-hot-search": "title", "zhihu-trending-top-search": "real_query"}
-HAN = re.compile(r"^[\u3400-\u4dbf\u4e00-\u9fff]+$")
+# 妳 is Traditional for 你, and would stand before it.
+HAN = re.compile(r"^(?!.*妳)[\u3400-\u4dbf\u4e00-\u9fff]+$")
 KANJI = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff々]")
 JAPANESE = re.compile(r"^[\u3041-\u30ff\u3400-\u4dbf\u4e00-\u9fff々〆ヶ0-9A-Za-z＝=&!?！？。、☆★♡♪〜～-]+$")
 KANA = re.compile(r"^[ぁ-ゖー]+$")
@@ -553,6 +556,12 @@ class Readings:
             for reading, count in found.items():
                 self.usual[romanized(reading)][reading] += count
 
+    def has_parts(self, name):
+        """Whether a name in parts, クリスマス・イブ, is only words AzooKey has:
+        it writes them as most people do, without the dot."""
+        parts = name.split("・")
+        return len(parts) > 1 and all((part, spoken(part)) in self.known for part in parts)
+
     def of(self, name):
         """As the sources have it."""
         # Both, as Wikidata has 豊臣秀長 only as とよとみのひでなが.
@@ -648,7 +657,7 @@ def japanese(cache, vendor, until, totals):
                         found = readings.of_words(name)
                     add(name, found, count, person)
                 # Hiragana says it all, unless it is what someone is called.
-                elif re.search("[ァ-ヺ]", name) or person and len(name) >= 4:
+                elif (re.search("[ァ-ヺ]", name) or person and len(name) >= 4) and (person or count >= WELL_KNOWN or not readings.has_parts(name)):
                     add(name, {spoken(name)}, count, person)
     dropped = about_people({name for name, _ in words}, (name for (name, _), (_, person) in words.items() if person))
     return sorted((word, "" if reading == spoken(word) else reading, rounded(count), "h" if person else "-") for (word, reading), (count, person) in words.items()

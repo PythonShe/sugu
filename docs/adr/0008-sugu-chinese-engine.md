@@ -39,8 +39,8 @@ decisions 6 and 8 of ADR 0005.
    read twice; general runtimes keep one cache per sequence.
 
 6. **The dictionary is rime-wanxiang's**, with the names and new words of
-   `scripts/data`, compiled to one memory-mapped file of 2.31 million words
-   (22.5 MB). Characters shared by a word's entries
+   `scripts/data`, compiled to one memory-mapped file of 2.89 million words
+   (29.1 MB). Characters shared by a word's entries
    are found through sorted syllable keys, so there is no trie to hold in
    memory.
 
