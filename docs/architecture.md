@@ -110,10 +110,11 @@ checks accuracy and latency budgets.
   trending; `new-words-*.tsv` beside them are kept by hand. New ones reach
   users with a release. The Chinese ones join the engine's dictionary, read by
   `NameReader` as their parts are, and a common word of the same sound stays
-  before them. The character model has read few names, so `SentenceDecoder`
-  bounds how far it can go against a word the dictionary has. The Japanese
-  ones (`JapaneseNames`, `Data/Japanese`) are a second dictionary that the
-  AzooKey fork reads beside its own.
+  before them. The Japanese ones (`JapaneseNames`, `Data/Japanese`) are a
+  second dictionary that the AzooKey fork reads beside its own.
+- The character models have read few names and would write most in other
+  characters or in kana, so both engines bound how far a model can go against
+  the dictionary: `SentenceDecoder` for every word, `HomophoneRefiner` for names.
 - The Chinese engine's dictionary, model, script tables and emoji
   (`Data/Chinese`), the word lists, and the Japanese character language
   model (ADR 0005) are compiled by `scripts/build-data.sh` into `Data/`;
