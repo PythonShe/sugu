@@ -14,7 +14,7 @@ license.
 
 ================================================================================
 
-rime-wanxiang v18.4.1 (dictionary data, compiled)
+rime-wanxiang v18.4.2 (dictionary data, compiled)
 https://github.com/amzxyz/rime_wanxiang
 License: CC-BY-4.0
 
@@ -1759,7 +1759,7 @@ SOFTWARE.
 
 ================================================================================
 
-Sparkle 2.11.0
+Sparkle 2.11.1
 https://sparkle-project.org
 License: MIT (bsdiff and other parts: BSD-style, below)
 

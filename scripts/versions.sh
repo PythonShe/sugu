@@ -1,8 +1,8 @@
 # Pinned versions of everything Sugu builds or bundles from outside the repo.
 # Sourced by the scripts in this directory.
 
-WANXIANG_REF=v18.4.1
-WANXIANG_SHA256=3b4f08e93bd1b50fcc4c816df28710a1178ddd6a971b85d4e1ccf72f2e987633
+WANXIANG_REF=v18.4.2
+WANXIANG_SHA256=f69c3970ddd637a6b59d557348771ee7ec30283e3cba5230b7968da3ff90b8d0
 # The tables BuildData reads: Chinese words, plus en and mixed for the English
 # word list.
 WANXIANG_DICTS="zi jichu cuoyin duoyin diming mingren yiren en mixed"
@@ -70,8 +70,8 @@ CLDR_REF=release-46
 CLDR_LICENSE_SHA256=743308f92225393665b0722b73418b4d4061fd2163e8e9c38b3368904acf19d6
 
 # Sparkle, the updater (Packages/SuguKit/Package.swift pins the same version).
-SPARKLE_VERSION=2.11.0
-SPARKLE_TOOLS_SHA256=34940e60a4f8a0b1c3bcbb8a6ecc15a0708b55d0b667e9a3bfc732df354bb89e
+SPARKLE_VERSION=2.11.1
+SPARKLE_TOOLS_SHA256=d1ab0b72bb04127d1bc3c530a65521a69399149c772d18937e4b5a18a73ade98
 SPARKLE_LICENSE_SHA256=389a4e4e9a32f059775b13a06e25a591445ba229d2838d26dd3e7c0c45127cfe
 # Creative Commons Paternité 2.0 France legal code (Tatoeba), from the
 # cc-legal-tools-data repository.
