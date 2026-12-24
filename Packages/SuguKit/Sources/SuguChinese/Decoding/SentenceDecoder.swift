@@ -25,6 +25,10 @@ final class SentenceDecoder {
         /// Taken from the model's score of a character it does not know:
         /// all of them share one, too high for any.
         var unknownPenalty: Float = 8
+        /// How much less likely than by the dictionary alone the model can
+        /// make a word. It has read few names, and by their characters
+        /// alone it would write nonsense for most, 马加奇 for 马嘉祺.
+        var leastReading: Float = 6
         /// Words looked at for one stretch of keys.
         var words = 48
     }
@@ -351,12 +355,14 @@ final class SentenceDecoder {
         for (index, path) in paths.enumerated() {
             let word = sentences[index].word
             var recent = usesPersonal ? sentence(sentences[index].previous, at: sentences[index].start).recent : []
+            var first: Float = 0, rest: Float = 0
             for (position, node) in path.enumerated() {
                 let character = character(of: word, at: position)
                 score([character], after: node, recent: recent, into: &probabilities)
-                sentences[index].reading += probabilities[0]
+                if position == 0 { first = probabilities[0] } else { rest += probabilities[0] }
                 if usesPersonal { recent = (recent + [character.scalar]).suffix(Self.recentLength).map { $0 } }
             }
+            sentences[index].reading += first + max(rest, unread(word) - settings.leastReading)
             sentences[index].stem = path.last!
         }
     }

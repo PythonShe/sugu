@@ -41,6 +41,8 @@ import Testing
     /// the text before them, however the words divide them.
     @Test func sentencesScoreAsTheirText() throws {
         let model = try Self.model(), tree = TextTree(model: model), decoder = decoder(tree)
+        // But for words the model finds too unlikely.
+        decoder.settings.leastReading = .infinity
         let context = "中国人".unicodeScalars.map { model.token(of: $0) }
         tree.setContext(context)
         decoder.setRoot(tree.root, text: "中国人")

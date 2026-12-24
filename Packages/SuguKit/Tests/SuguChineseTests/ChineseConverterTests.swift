@@ -69,6 +69,15 @@ struct ChineseEngineTests {
         ] { #expect(candidates(reading, in: engine).first == text) }
     }
 
+    /// The model has not read their characters in names, and gives any
+    /// common ones more.
+    @Test func namesTheModelHasNotRead() throws {
+        let engine = try engine()
+        for (keys, name) in [("majiaqi", "马嘉祺"), ("huxianxu", "胡先煦")] {
+            #expect(candidates(keys, in: engine).first == name)
+        }
+    }
+
     @Test func initialsAndUnfinishedSyllables() throws {
         let engine = try engine()
         for (reading, text) in [
