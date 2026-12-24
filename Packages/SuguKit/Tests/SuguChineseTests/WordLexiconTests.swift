@@ -110,6 +110,34 @@ import Testing
         #expect(words("fan", "an", in: lexicon) == ["反安"])
     }
 
+    /// 马里 stays after 玛丽: the dictionary has counted both. A name it only
+    /// lists, or one looked up as much as the words are used, moves up.
+    @Test func countedNamesKeepTheirPlace() throws {
+        /// Above that of a common word that sounds the same.
+        func cost(_ weight: Int, views: Int) throws -> Float {
+            let dictionary = Sample.dictionary + "\n反案\tfǎn àn\t1400\n反按\tfǎn àn\t\(weight)\n按\tàn\t800"
+            let lexicon = try WordLexiconBuilder(rimeDictionaries: [dictionary], names: [.init(text: "反按", views: views, isPerson: false)]).lexicon()
+            var costs: [String: Float] = [:]
+            lexicon.forEachWord(readAs: [lexicon.syllabary.id(of: "fan")!, lexicon.syllabary.id(of: "an")!]) { costs[$0] = $1 }
+            return costs["反按"]! - costs["反案"]!
+        }
+        #expect(try abs(cost(400, views: 20) - log(1400 / 400)) < 0.01)
+        #expect(try abs(cost(250, views: 20) - log(1400 / 1118)) < 0.01)
+        #expect(try abs(cost(400, views: 100) - log(1400 / 1399)) < 0.01)
+    }
+
+    /// However many names begin with 中, 中国 is as likely after it.
+    @Test func namesLeaveTheOtherWordsTheirShare() throws {
+        let names = ["中方", "中爱", "中安", "中英"].map { NameWord(text: $0, views: 1000, isPerson: false) }
+        let lexicon = try WordLexiconBuilder(rimeDictionaries: [Sample.dictionary], names: names).lexicon()
+        func share(_ lexicon: WordLexicon) -> Float {
+            let table = lexicon.tables[1], word = (0..<table.count).first { lexicon.text(length: 2, word: $0) == "中国" }!
+            return lexicon.beginningCost(of: table.pair(word, 0)) - table.cost(word)
+        }
+        #expect(lexicon.wordCount == Sample.words.wordCount + 4)
+        #expect(abs(share(lexicon) - share(Sample.words)) < 0.01)
+    }
+
     @Test func aLexiconHasWords() {
         #expect(throws: WordLexicon.FormatError.malformed) { try WordLexiconBuilder(syllabary: Sample.syllabary).lexicon() }
     }

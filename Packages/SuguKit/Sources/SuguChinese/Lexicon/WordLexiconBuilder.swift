@@ -18,6 +18,10 @@ public struct WordLexiconBuilder {
 
     public let syllabary: Syllabary
     private var words: [[Character]: Float] = [:]
+    /// The probability of the words that begin with a character, of those
+    /// that are not looked-up names: there are so many that a word would
+    /// seem rarer for them, 高兴 for all who are called 高.
+    private var beginningsWithoutNames: [Unicode.Scalar: Float] = [:]
 
     public init(syllabary: Syllabary) {
         self.syllabary = syllabary
@@ -68,6 +72,7 @@ public struct WordLexiconBuilder {
         write(characters.map { $0.scalar.value | UInt32($0.tone) << 24 })
         var beginnings: [Unicode.Scalar: Float] = [:]
         for (word, cost) in words { beginnings[word[0].scalar, default: 0] += exp(-cost) }
+        beginnings.merge(beginningsWithoutNames) { $1 }
         write(characters.map { WordLexicon.stored(cost: beginnings[$0.scalar].map { -log($0) } ?? .infinity) })
 
         struct Entry {
@@ -162,19 +167,31 @@ extension WordLexiconBuilder {
             guard let word = Self.characters(line.word, reading: line.reading, syllabary: syllabary) else { continue }
             weights[word] = max(weights[word] ?? 1, line.weight)
         }
-        if !lookedUp.isEmpty {
-            let reader = NameReader(weights: weights, syllabary: syllabary)
+        let total: Float
+        if lookedUp.isEmpty {
+            total = log(Float(weights.values.reduce(0, +)))
+        } else {
+            let dictionary = weights
+            let reader = NameReader(weights: dictionary, syllabary: syllabary)
             var common: [[Syllabary.ID]: Int] = [:]
             for (word, weight) in weights where word.count > 1 && weight >= NameWord.commonWeight {
                 common[word.map(\.syllable), default: 0] = max(common[word.map(\.syllable)] ?? 0, weight)
             }
             for name in lookedUp {
                 guard let word = reader.characters(of: name) else { continue }
-                let most = common[word.map(\.syllable)].map { $0 - 1 } ?? .max
-                weights[word] = max(weights[word] ?? 1, min(name.weight, most))
+                guard let most = common[word.map(\.syllable)] else {
+                    weights[word] = max(weights[word] ?? 1, name.weight)
+                    continue
+                }
+                // One the dictionary has weighed keeps its place among words
+                // that sound the same, 马里 after 玛丽, unless it is looked up
+                // as much as they are used.
+                if name.weight < most, let weight = dictionary[word], weight >= NameWord.weighedWeight { continue }
+                weights[word] = max(weights[word] ?? 1, min(name.weight, most - 1))
             }
+            total = log(Float(weights.values.reduce(0, +)))
+            for (word, weight) in dictionary { beginningsWithoutNames[word[0].scalar, default: 0] += Float(weight) / exp(total) }
         }
-        let total = log(Float(weights.values.reduce(0, +)))
         for (word, weight) in weights { add(word, cost: total - log(Float(weight))) }
     }
 }

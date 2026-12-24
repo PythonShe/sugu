@@ -62,7 +62,7 @@ public final class PinyinEngine: CompositionEngine {
     private static let alternativeGap: Float = 6
     /// Longer words offered for keys that are only their beginning.
     private static let completions = 2
-    private static let completionGap: Float = 3
+    private static let completionGap: Float = 2.25
 
     /// A word chosen for some of the keys.
     private struct Chosen {

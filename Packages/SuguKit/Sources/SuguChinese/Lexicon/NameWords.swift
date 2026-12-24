@@ -19,11 +19,14 @@ public struct NameWord: Sendable, Hashable {
     /// On the scale of rime-wanxiang's weights, which give the names it has
     /// some 250 and hardly tell a famous one from another. Heavy enough to
     /// hold against two ordinary words inside a sentence.
-    var weight: Int { min(50_000, Int(250 * Double(max(1, views)).squareRoot())) }
+    var weight: Int { min(50_000, Int(250 * max(0.2, Double(views)).squareRoot())) }
 
     /// Words of at least this weight keep their place before a name that
     /// sounds the same, 样子 before 杨紫.
     static let commonWeight = 1000
+    /// From this weight on rime-wanxiang has counted a name, where most have
+    /// the same 250 or so.
+    static let weighedWeight = 300
 
     /// Lines of `word TAB views TAB h` for a person or `-`; others, and
     /// comments, are left out.
