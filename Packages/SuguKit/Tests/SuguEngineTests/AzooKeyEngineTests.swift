@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-import SuguAzooKey
+@testable import SuguAzooKey
 import SuguCore
 import SuguLM
 
@@ -424,8 +424,18 @@ import SuguLM
     """
 
     @Test func namesInKanaNeedNoReading() {
-        let names = JapaneseNames.Name.names(in: "ジャン＝リュック・ゴダール\t\t40\th\nけいおん!\t\t90\t-\nヱヴァ\t\t9\t-\nルイ16世\tるい16せい\t860\th")
-        #expect(names.map(\.reading) == ["じゃんりゅっくごだーる", "けいおん", "ゑゔぁ", "るい16せい"])
+        let names = JapaneseNames.Name.names(in: "ジャン＝リュック・ゴダール\t\t40\th\nけいおん!\t\t90\t-\nヱヴァ\t\t9\t-\nルイ16世\tるい16せい\t860\th\nプレミアリーグ2025\t\t70\t-")
+        #expect(names.map(\.reading) == ["じゃんりゅっくごだーる", "けいおん", "ゑゔぁ", "るい16せい", "ぷれみありーぐ2025"])
+    }
+
+    /// Many short readings are also the end of one word and the beginning of
+    /// the next.
+    @Test func shortNamesCostMore() throws {
+        let names = JapaneseNames.Name.names(in: "斯波氏\tしばし\t50\t-\n今田美桜\tいまだみお\t50\th\n池江璃花子\tいけえりかこ\t50\th\n目黒蓮\tめぐろれん\t9999999\th")
+        try #require(names.count == 4)
+        #expect(names[0].value == names[1].value - 1)
+        #expect(names[1].value == names[2].value)
+        #expect(names[3].value == -10)
     }
 
     @Test func namesLookedUpConvertWhole() async throws {
@@ -483,10 +493,33 @@ import SuguLM
             #expect(engine.state.markedText == name)
             engine.clear()
         }
-        // Everyday words in Latin letters are listed as names too.
-        engine.insert("baーbekyuー")
-        _ = engine.convert()
-        #expect(engine.state.markedText == "バーベキュー")
+        // Everyday words in Latin letters are listed as names too. ゴジラ is
+        // one of the converter's own names, not ご自ら.
+        for (typed, word) in [("baーbekyuー", "バーベキュー"), ("nachuraru", "ナチュラル"), ("gojira", "ゴジラ")] {
+            engine.insert(typed)
+            _ = engine.convert()
+            #expect(engine.state.markedText == word)
+            engine.clear()
+        }
+    }
+
+    /// A short name does not take the place of the kana that end a verb or a
+    /// word of their own: 早く出発し楊.
+    @Test(.enabled(if: hasEngineData)) func namesStayOutOfEverydaySentences() throws {
+        let folder = try builtNames("""
+        楊\tよう\t3000\th
+        使徒\tしと\t2000\t-
+        斯波氏\tしばし\t40\t-
+        """)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let engine = try makeEngine(names: folder)
+        engine.languageModel = try bundledLanguageModel("ja")
+        for (typed, sentence) in [("hayakushuppatsushiyou", "早く出発しよう"), ("sonomonndaiwosaranichousashiyou", "その問題をさらに調査しよう"), ("shibashimatta", "しばし待った")] {
+            engine.insert(typed)
+            _ = engine.convert()
+            #expect(engine.state.markedText == sentence)
+            engine.clear()
+        }
     }
 
     @Test func theDictionaryInMemoryKeepsTheUsersWords() async throws {

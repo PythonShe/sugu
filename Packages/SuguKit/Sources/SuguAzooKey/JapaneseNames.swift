@@ -29,14 +29,17 @@ public enum JapaneseNames {
         }
 
         /// In hiragana, without the marks nobody types: えまわとそん for
-        /// エマ・ワトソン.
+        /// エマ・ワトソン, こなん2 for コナン2.
         private static func kana(of text: String) -> String {
-            WidthConversion.hiragana(text).filter { $0 == "ー" || ("ぁ"..."ゖ").contains($0) }
+            WidthConversion.hiragana(text).filter { $0 == "ー" || ("ぁ"..."ゖ").contains($0) || ("0"..."9").contains($0) }
         }
 
         /// A natural log probability on the scale of AzooKey's dictionary,
-        /// whose words are at about -10 to -17.
-        var value: Float { min(-11, -17.5 + 0.8 * log(Float(max(1, views)))) }
+        /// whose words are at about -10 to -17. Less for a short reading,
+        /// which turns up in everyday text by chance: しばし is seldom 斯波氏.
+        var value: Float {
+            min(-10, -16.5 + 0.8 * log(Float(max(1, views)))) - 0.5 * Float(max(0, 5 - reading.count))
+        }
     }
 
     /// Writes the dictionary for names whose kana AzooKey knows, and returns

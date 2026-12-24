@@ -740,7 +740,7 @@ Sugu bundles the model's weights converted to its own file format.
 
 ================================================================================
 
-AzooKeyKanaKanjiConverter 0.11.2, with Sugu's changes (529b160d73d0)
+AzooKeyKanaKanjiConverter 0.11.2, with Sugu's changes (04ddaf1effad)
 https://github.com/PythonShe/AzooKeyKanaKanjiConverter
 License: MIT
 

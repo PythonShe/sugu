@@ -31,7 +31,7 @@ let package = Package(
         // names (decision.md D-101).
         .package(
             url: "https://github.com/PythonShe/AzooKeyKanaKanjiConverter",
-            revision: "529b160d73d0774ad922b111265bd3b7318b0234",
+            revision: "04ddaf1effad55cea0ce6f8dc1385992470bf223",
             traits: ["Zenzai"]
         ),
         // Keep in step with SPARKLE_VERSION in scripts/versions.sh.
