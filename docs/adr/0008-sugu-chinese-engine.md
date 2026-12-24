@@ -21,7 +21,7 @@ decisions 6 and 8 of ADR 0005.
    A list ranked afterwards cannot recover a sentence the search has already
    dropped; this finds it.
 
-3. **The model reads the text before the caret.** The last 48 characters
+3. **The model reads the text before the caret.** The last 64 characters
    lead every sentence, so 公式 or 公事 follows from what was written. The
    text comes through the same gate as for every other use (`canReadField`),
    is held in memory only, and is never stored.

@@ -11,14 +11,14 @@ import Testing
             return window.isEmpty ? 0..<0 : window.first!..<(window.last! + 1)
         }
         #expect(window(0..<10, 0..<0) == 0..<10)
-        #expect(window(0..<200, 0..<0) == 152..<200)
+        #expect(window(0..<200, 0..<0) == 136..<200)
         // Typed on: the same beginning, until it is too long.
-        #expect(window(0..<202, 152..<200) == 152..<202)
-        #expect(window(0..<232, 152..<202) == 152..<232)
-        #expect(window(0..<233, 152..<232) == 185..<233)
+        #expect(window(0..<202, 136..<200) == 136..<202)
+        #expect(window(0..<232, 136..<202) == 136..<232)
+        #expect(window(0..<233, 136..<232) == 169..<233)
         // Deleted: shorter, down to the usual length.
-        #expect(window(0..<201, 152..<202) == 152..<201)
-        #expect(window(0..<190, 152..<202) == 142..<190)
+        #expect(window(0..<201, 136..<202) == 136..<201)
+        #expect(window(0..<190, 136..<202) == 126..<190)
     }
 
     /// The model reads a context once, not again for each word chosen or

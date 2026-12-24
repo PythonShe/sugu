@@ -30,12 +30,12 @@ public final class ChineseResources: Sendable {
 /// Simplified, the dictionary's script.
 @MainActor
 public final class ChineseConverter {
-    /// Characters of context the model reads. More makes it worse as well
-    /// as slower: it learned from short passages. The context may grow to
-    /// `longestContext` as text is committed, before it is cut to this
-    /// again and read afresh.
-    static let contextLength = 48
-    static let longestContext = 80
+    /// Characters of context the model reads, as many as it learned from:
+    /// fewer lose some of what came before, more are slower and no better.
+    /// The context may grow to `longestContext` as text is committed,
+    /// before it is cut to this again and read afresh.
+    static let contextLength = 64
+    static let longestContext = 96
 
     private(set) var decoder: SentenceDecoder
     private let resources: ChineseResources
