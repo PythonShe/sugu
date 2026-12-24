@@ -98,7 +98,16 @@ import Testing
         }
         let few = try cost(views: 1), many = try cost(views: 10_000)
         #expect(many < few - 2)
-        #expect(NameWord(text: "反感", views: .max, isPerson: false).weight == 3000)
+        #expect(NameWord(text: "反感", views: .max, isPerson: false).weight == 50_000)
+    }
+
+    /// 样子 stays before 杨紫, however many look them up.
+    @Test func namesYieldToCommonWords() throws {
+        let names = [NameWord(text: "方安", views: 100_000, isPerson: false), NameWord(text: "反安", views: 100_000, isPerson: false)]
+        let lexicon = try WordLexiconBuilder(rimeDictionaries: [Sample.dictionary], names: names).lexicon()
+        #expect(words("fang", "an", in: lexicon) == ["方案", "方安"])
+        // 反感 is not common enough to matter, nor does it sound the same.
+        #expect(words("fan", "an", in: lexicon) == ["反安"])
     }
 
     @Test func aLexiconHasWords() {

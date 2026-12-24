@@ -224,10 +224,11 @@ extension BlendedLanguageModel {
 
 extension DicdataElement {
     /// A person's full name, a title, or a name of another kind that is one
-    /// word of the dictionary. In kanji: those in Latin letters are mostly
-    /// everyday words in another spelling, BBQ for バーベキュー.
+    /// word of the dictionary. In kanji, or in parts, エマ・ワトソン: those in
+    /// Latin letters are mostly everyday words in another spelling, BBQ for
+    /// バーベキュー, and many in katakana are too, アイマス for 会います.
     fileprivate var isWholeName: Bool {
-        Self.wholeNames.contains(lcid) && word.unicodeScalars.contains { $0.properties.isIdeographic }
+        Self.wholeNames.contains(lcid) && word.unicodeScalars.contains { $0.properties.isIdeographic || $0 == "・" }
     }
 
     /// The reading itself, which the converter offers for whatever is typed

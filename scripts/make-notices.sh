@@ -51,6 +51,7 @@ SUDACHI_NOTICE="$CACHE/sudachi-notice.txt"
   echo
   cat "$CACHE/sudachi-LICENSE"
 } >"$SUDACHI_NOTICE"
+fetch trending-LICENSE "https://raw.githubusercontent.com/justjavac/weibo-trending-hot-search/$TRENDING_REF/LICENSE" "$TRENDING_LICENSE_SHA256"
 WIKIDATA_NOTICE="$CACHE/wikidata-notice.txt"
 {
   echo "Labels and readings of Wikidata items, and how often Wikimedia's pages"
@@ -129,6 +130,7 @@ entry "UniDic $UNIDIC_VERSION (foreign spellings and katakana, compiled, and the
 entry "CLDR $CLDR_NAMES_REF names of languages, territories and cities (foreign words)" "https://cldr.unicode.org" "Unicode-3.0" "$ROOT/.vendor/cldr-names/LICENSE"
 entry "Wikidata labels (names and new words, foreign words, and the guesser trained on them)" "https://www.wikidata.org" "CC0-1.0" "$WIKIDATA_NOTICE"
 entry "SudachiDict ${SUDACHI_REF#v} (readings of Japanese names, compiled)" "https://github.com/WorksApplications/SudachiDict" "Apache-2.0 (parts: BSD-3-Clause, below)" "$SUDACHI_NOTICE"
+entry "weibo-trending-hot-search and zhihu-trending-top-search (words found in trending searches)" "https://github.com/justjavac/weibo-trending-hot-search" "MIT" "$CACHE/trending-LICENSE"
 entry "Tatoeba sentences $TATOEBA_OPUS_VERSION (as the Japanese language model)" "https://tatoeba.org" "CC-BY-2.0-FR" "$TATOEBA_NOTICE"
 entry "llama.cpp $LLAMA_CPP_REF (azooKey build, for Zenzai)" "https://github.com/azooKey/llama.cpp" "MIT" "$CACHE/llama.cpp-LICENSE"
 entry "Sparkle $SPARKLE_VERSION" "https://sparkle-project.org" "MIT (bsdiff and other parts: BSD-style, below)" "$CACHE/sparkle-LICENSE"

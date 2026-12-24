@@ -20,7 +20,7 @@ enum BuildData {
         let scripts = chinese.appendingPathComponent(ChineseData.scriptsFile)
         try ScriptTablesBuilder(openCCDictionaries: openCC).data().write(to: scripts, options: .atomic)
         let converter = try ScriptConverter(contentsOf: scripts)
-        let nameWords = try names.flatMap { NameWord.words(in: try String(contentsOf: $0, encoding: .utf8)) }.map { name in
+        let nameWords = try names.flatMap { NameWord.words(in: try list($0)) }.map { name in
             var name = name
             name.text = converter.convert(name.text, from: nil, to: .simplified)
             return name
@@ -39,6 +39,12 @@ enum BuildData {
         let english = Lexicon.englishWords(fromRimeDictionary: try table("en"), abbreviations: try table("mixed"), limit: 30_000)
         try write(english.joined(separator: "\n") + "\n", to: lists.appendingPathComponent(Lexicon.englishWordsFile))
         print("word lists: \(syllables.count) syllables, \(english.count) English words")
+    }
+
+    /// A tracked word list, compressed when its name ends in `xz`.
+    static func list(_ url: URL) throws -> String {
+        guard url.pathExtension == "xz" else { return try String(contentsOf: url, encoding: .utf8) }
+        return String(decoding: try (try NSData(contentsOf: url)).decompressed(using: .lzma), as: UTF8.self)
     }
 
     private static func write(_ text: String, to url: URL) throws { try text.write(to: url, atomically: true, encoding: .utf8) }

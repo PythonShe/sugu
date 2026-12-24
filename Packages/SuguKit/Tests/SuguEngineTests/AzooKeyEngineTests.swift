@@ -409,9 +409,9 @@ import SuguLM
     }
 
     /// Compiles names as `scripts/build-data.sh` does.
-    func builtNames(_ table: String) throws -> URL {
+    func builtNames(_ table: String, count: Int = 3) throws -> URL {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent("sugu-names-\(UUID().uuidString)")
-        #expect(try JapaneseNames.build(JapaneseNames.Name.names(in: table), to: folder) == 3)
+        #expect(try JapaneseNames.build(JapaneseNames.Name.names(in: table), to: folder) == count)
         return folder
     }
 
@@ -422,6 +422,11 @@ import SuguLM
     鵺塚事変\tぬえづかじへん\t500\t-
     broken\tline
     """
+
+    @Test func namesInKanaNeedNoReading() {
+        let names = JapaneseNames.Name.names(in: "ジャン＝リュック・ゴダール\t\t40\th\nけいおん!\t\t90\t-\nヱヴァ\t\t9\t-\nルイ16世\tるい16せい\t860\th")
+        #expect(names.map(\.reading) == ["じゃんりゅっくごだーる", "けいおん", "ゑゔぁ", "るい16せい"])
+    }
 
     @Test func namesLookedUpConvertWhole() async throws {
         let folder = try builtNames(Self.names)
@@ -467,11 +472,12 @@ import SuguLM
         今田美桜\tいまだみお\t4000\th
         池江璃花子\tいけえりかこ\t3000\th
         目黒蓮\tめぐろれん\t5000\th
-        """)
+        エマ・ワトソン\t\t1300\th
+        """, count: 4)
         defer { try? FileManager.default.removeItem(at: folder) }
         let engine = try makeEngine(names: folder)
         engine.languageModel = try bundledLanguageModel("ja")
-        for (typed, name) in [("imadamio", "今田美桜"), ("ikeerikako", "池江璃花子"), ("megurorenn", "目黒蓮")] {
+        for (typed, name) in [("imadamio", "今田美桜"), ("ikeerikako", "池江璃花子"), ("megurorenn", "目黒蓮"), ("emawatoson", "エマ・ワトソン")] {
             engine.insert(typed)
             _ = engine.convert()
             #expect(engine.state.markedText == name)

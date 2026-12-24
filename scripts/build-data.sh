@@ -20,20 +20,17 @@ rm -rf "${ROOT:?}/Data"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-for language in zh ja; do
-  gunzip -c "$ROOT/scripts/data/names-$language.tsv.gz" >"$TMP/names-$language.tsv"
-done
 
 "$TOOL" build-data \
   --wanxiang "$ROOT/.vendor/wanxiang" \
   --opencc "$ROOT/.vendor/opencc" \
   --cldr "$ROOT/.vendor/cldr" \
   --model "$ROOT/.vendor/chinese-model" \
-  --names "$TMP/names-zh.tsv" --names "$ROOT/scripts/data/new-words-zh.tsv" \
+  --names "$ROOT/scripts/data/names-zh.tsv.xz" --names "$ROOT/scripts/data/new-words-zh.tsv" \
   --out "$ROOT/Data"
 
 "$TOOL" build-japanese-names \
-  --names "$TMP/names-ja.tsv" --names "$ROOT/scripts/data/new-words-ja.tsv" \
+  --names "$ROOT/scripts/data/names-ja.tsv.xz" --names "$ROOT/scripts/data/new-words-ja.tsv" \
   --out "$ROOT/Data/Japanese"
 
 # Bench sentences are left out, so the bench measures unseen text.

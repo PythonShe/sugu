@@ -16,14 +16,22 @@ public enum JapaneseNames {
         public var views: Int
         public var isPerson: Bool
 
-        /// Lines of `word TAB reading TAB views TAB h` for a person or `-`;
+        /// Lines of `word TAB reading TAB views TAB h` for a person or `-`,
+        /// the reading empty for a word in kana that is read as it stands;
         /// others, and comments, are left out.
         public static func names(in table: String) -> [Name] {
             table.split(whereSeparator: \.isNewline).compactMap { line in
-                let columns = line.split(separator: "\t")
+                let columns = line.split(separator: "\t", omittingEmptySubsequences: false)
                 guard columns.count == 4, let views = Int(columns[2]) else { return nil }
-                return Name(text: String(columns[0]), reading: String(columns[1]), views: views, isPerson: columns[3] == "h")
+                let text = String(columns[0]), reading = columns[1].isEmpty ? kana(of: text) : String(columns[1])
+                return Name(text: text, reading: reading, views: views, isPerson: columns[3] == "h")
             }
+        }
+
+        /// In hiragana, without the marks nobody types: えまわとそん for
+        /// エマ・ワトソン.
+        private static func kana(of text: String) -> String {
+            WidthConversion.hiragana(text).filter { $0 == "ー" || ("ぁ"..."ゖ").contains($0) }
         }
 
         /// A natural log probability on the scale of AzooKey's dictionary,

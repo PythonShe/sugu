@@ -6,8 +6,8 @@ import SuguCore
 // installed input method or the user's input sources.
 let arguments = Array(CommandLine.arguments.dropFirst())
 let usage = """
-usage: sugu-tool build-data --wanxiang <dir> --opencc <dir> --cldr <dir> --model <dir> [--names <tsv>]... --out <dir>
-       sugu-tool build-japanese-names --names <tsv> [--names <tsv>]... --out <dir>
+usage: sugu-tool build-data --wanxiang <dir> --opencc <dir> --cldr <dir> --model <dir> [--names <tsv or tsv.xz>]... --out <dir>
+       sugu-tool build-japanese-names --names <tsv or tsv.xz>... --out <dir>
        sugu-tool build-lm --corpus <file> --out <file> [--exclude <bench.tsv>]...
        sugu-tool measure-chinese --data <dir> --input <tsv> [--typing] [--fuzzy <pairs>] [--shard <n> --shards <n>] [--settings <beam,read,word weight>]
        sugu-tool build-loanwords --unidic <lex.csv> --cldr <dir> --wikidata <tsv> --out <dir> [--exclude-from-training <file>] [--min-trigram <n>]
@@ -46,7 +46,7 @@ do {
         )
     case "build-japanese-names":
         guard let out = option("--out"), !files("--names").isEmpty else { fail(usage) }
-        let names = try files("--names").flatMap { JapaneseNames.Name.names(in: try String(contentsOf: $0, encoding: .utf8)) }
+        let names = try files("--names").flatMap { JapaneseNames.Name.names(in: try BuildData.list($0)) }
         let count = try JapaneseNames.build(names, to: URL(fileURLWithPath: out))
         print("\(count) Japanese names")
     case "build-lm":

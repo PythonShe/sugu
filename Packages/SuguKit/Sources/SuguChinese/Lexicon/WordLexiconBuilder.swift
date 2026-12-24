@@ -164,9 +164,14 @@ extension WordLexiconBuilder {
         }
         if !lookedUp.isEmpty {
             let reader = NameReader(weights: weights, syllabary: syllabary)
+            var common: [[Syllabary.ID]: Int] = [:]
+            for (word, weight) in weights where word.count > 1 && weight >= NameWord.commonWeight {
+                common[word.map(\.syllable), default: 0] = max(common[word.map(\.syllable)] ?? 0, weight)
+            }
             for name in lookedUp {
                 guard let word = reader.characters(of: name) else { continue }
-                weights[word] = max(weights[word] ?? 1, name.weight)
+                let most = common[word.map(\.syllable)].map { $0 - 1 } ?? .max
+                weights[word] = max(weights[word] ?? 1, min(name.weight, most))
             }
         }
         let total = log(Float(weights.values.reduce(0, +)))
