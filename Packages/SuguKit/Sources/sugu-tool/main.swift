@@ -14,7 +14,9 @@ usage: sugu-tool build-data --wanxiang <dir> --opencc <dir> --cldr <dir> --model
        sugu-tool build-loanword-download --jmdict <xml> --wiktionary <jsonl> --unidic <lex.csv> --out <file>
        sugu-tool check-guesser --model <file> --pairs <tsv> [--show <n>]
        sugu-tool convert --data <dir> [--scheme <name>] [--context <text>] <keys>...
+       sugu-tool convert --data <dir> [--scheme <name>] --cases <tsv of context TAB keys>
        sugu-tool convert --japanese [--data <dir>] <romaji>...
+       sugu-tool convert --japanese [--data <dir>] --cases <tsv of context TAB romaji>
 """
 
 func option(_ name: String) -> String? {
@@ -81,14 +83,16 @@ do {
         guard let model = option("--model"), let pairs = option("--pairs") else { fail(usage) }
         try BuildLoanwords.checkGuesser(model: URL(fileURLWithPath: model), pairs: URL(fileURLWithPath: pairs), showing: option("--show").flatMap(Int.init) ?? 0, beam: option("--beam").flatMap(Int.init) ?? KatakanaGuesser.defaultBeam)
     case "convert":
-        let options = ["--data", "--scheme", "--context"]
+        let options = ["--data", "--scheme", "--context", "--cases"]
         let readings = arguments.indices.dropFirst().filter { !arguments[$0].hasPrefix("--") && !options.contains(arguments[$0 - 1]) }.map { arguments[$0] }
+        let cases = option("--cases").map { URL(fileURLWithPath: $0) }
         if arguments.contains("--japanese") {
-            try Convert.japanese(data: option("--data").map { URL(fileURLWithPath: $0) }, readings: readings)
+            let data = option("--data").map { URL(fileURLWithPath: $0) }
+            if let cases { try Convert.japanese(data: data, cases: cases) } else { try Convert.japanese(data: data, readings: readings) }
         } else {
-            guard let data = option("--data") else { fail(usage) }
-            try Convert.chinese(data: URL(fileURLWithPath: data), scheme: option("--scheme").flatMap(PinyinScheme.init(rawValue:)) ?? .fullPinyin,
-                                context: option("--context") ?? "", readings: readings)
+            guard let data = option("--data").map({ URL(fileURLWithPath: $0) }) else { fail(usage) }
+            let scheme = option("--scheme").flatMap(PinyinScheme.init(rawValue:)) ?? .fullPinyin
+            if let cases { try Convert.chinese(data: data, scheme: scheme, cases: cases) } else { try Convert.chinese(data: data, scheme: scheme, context: option("--context") ?? "", readings: readings) }
         }
     default:
         fail(usage)
