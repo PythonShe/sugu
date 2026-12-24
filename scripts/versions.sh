@@ -86,3 +86,10 @@ SUDACHI_LICENSE_SHA256=cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417b
 # scripts/refresh-names.py finds Chinese words in; both have the same.
 TRENDING_REF=87d53484bcf9392a044e4ad69985bfe67b1124d2
 TRENDING_LICENSE_SHA256=0f2fde1e0cf5ebf5afb9caed272f0c65b4a5c19783bf0a8097745a6d220ef90d
+# Sets scripts/fetch-accuracy-sets.py measures with, never bundled: the
+# MetasequoiaIME project's Chinese cases with the text before them, and
+# AJIMEE-Bench's Japanese ones.
+ACCURACY_MSIME_REF=b51c40196a962b1242addc0744b23ff945e75e93
+ACCURACY_MSIME_SHA256=00687bff34192338ea27a9fadb4f621ddab17ab1665b50da56bcaf0e68eeadda
+ACCURACY_AJIMEE_REF=401666cd56d1a570c2021798b64b6da4396bfd45
+ACCURACY_AJIMEE_SHA256=e9eb668fd6aa14b1e26436f429b5550108af0a1dfd443b8cea0bcb3ab3028fca

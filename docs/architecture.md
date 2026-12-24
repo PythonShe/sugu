@@ -131,5 +131,11 @@ checks accuracy and latency budgets.
   learned words in sentences, and long input (`--zenzai` for that model);
   `--fuzz` types at random through the whole pipeline.
 - `Sugu --measure-draw`: candidate-window layout and drawing time, offscreen.
+- `scripts/measure-accuracy.py`: accuracy on sets that are never bundled,
+  typed after the text before each case through `sugu-tool convert --cases`:
+  public Chinese and Japanese conversion sets, and clauses of Wikipedia
+  articles newer than every model, so no model can have learned them.
+  `scripts/fetch-accuracy-sets.py` builds them into `.vendor/accuracy`;
+  `--save` and `--against` count the cases two builds disagree on.
 - `scripts/ci.sh` runs all of these. Hosted CI leaves out what is timed
   (`SUGU_TIMINGS=off`), as its machines are no measure of a Mac.
