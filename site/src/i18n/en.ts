@@ -68,5 +68,5 @@ export default {
     license: 'GNU General Public License',
     notices: 'Third-party notices',
   },
-  footer: { copyright: '© 2026 Zheng She' },
+  footer: { copyright: '© 2026-2027 Zheng She' },
 };

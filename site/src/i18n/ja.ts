@@ -66,5 +66,5 @@ export default {
     license: 'GNU 一般公衆利用許諾書',
     notices: 'サードパーティのライセンス表記',
   },
-  footer: { copyright: '© 2026 Zheng She' },
+  footer: { copyright: '© 2026-2027 Zheng She' },
 } satisfies Messages;
